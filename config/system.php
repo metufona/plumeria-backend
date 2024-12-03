@@ -148,7 +148,7 @@ return [
     |
     */
 
-    'auto_mirror_public' => env('AUTO_MIRROR_PUBLIC', false),
+    'auto_mirror_public' => env('AUTO_MIRROR_PUBLIC', true),
 
     /*
     |--------------------------------------------------------------------------
