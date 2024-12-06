@@ -1,0 +1,7 @@
+{% for item in items %}
+{% if not item.viewBag.isHidden %}
+<li class="header__item {{ item.viewBag.cssClass }}">
+    <a class="header__link" href="{{ item.url }}" {{ item.viewBag.isExternal ? 'target="_blank"' }}>{{ item.title }}</a>
+</li>
+{% endif %}
+{% endfor %}

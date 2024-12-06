@@ -1,0 +1,20 @@
+plugin:
+    name: 'cedro.plumeria::lang.plugin.name'
+    description: 'cedro.plumeria::lang.plugin.description'
+    author: Cedro
+    icon: oc-icon-globe
+    homepage: ''
+navigation:
+    plumeria:
+        label: Plumeria
+        url: /
+        icon: icon-globe
+        sideMenu:
+            currencies:
+                label: Currencies
+                url: cedro/plumeria/currenciescontroller
+                icon: icon-usd
+            faq:
+                label: FAQ
+                url: cedro/plumeria/faqcontroller
+                icon: icon-question

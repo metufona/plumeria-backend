@@ -1,0 +1,7 @@
+<div class="modal-menu__wrapper">
+    {% if __SELF__.menuItems %}
+    <ul class="modal-menu__nav">
+        {% partial 'modalMenu/items' items=__SELF__.menuItems %}
+    </ul>
+    {% endif %}
+</div>

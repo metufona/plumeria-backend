@@ -1,0 +1,8 @@
+v1.0.1:
+    - 'Initialize plugin'
+v1.0.2:
+    - 'Created table cedro_plumeria_currencies'
+    - builder_table_create_cedro_plumeria_currencies.php
+v1.0.3:
+    - 'Created table cedro_plumeria_faq'
+    - builder_table_create_cedro_plumeria_faq.php

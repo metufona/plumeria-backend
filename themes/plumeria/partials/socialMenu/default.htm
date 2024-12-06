@@ -1,0 +1,11 @@
+<div class="footer__contacts footer__contacts--social contacts">
+    {% if __SELF__.menuItems %}
+    <div class="contacts__name">{{ 'соц.сети'|_ }}</div>
+    <ul class="contacts__list contacts__list--desktop">
+        {% partial 'socialMenu/items' items=__SELF__.menuItems %}
+    </ul>
+    <ul class="contacts__list contacts__list--mobile">
+        {% partial 'socialMenu/mobile-items' items=__SELF__.menuItems %}
+    </ul>
+    {% endif %}
+</div>

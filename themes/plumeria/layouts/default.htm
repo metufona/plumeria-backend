@@ -1,40 +1,66 @@
 ##
 description = "Default layout"
+[contenteditor]
+[sitePicker]
+[staticMenu footerMenu]
+[staticMenu headerMenu]
+[staticMenu socialMenu]
+[currencyPicker]
+==
+use Cedro\SiteSettings\Models\SiteSetting;
+function onStart()
+{
+    $this['currentCurrency'] = Cookie::get('currency', SiteSetting::get('default_currency'));
+}
 ==
 <!DOCTYPE html>
-<html>
-    <head>
-        {% partial 'site/head/head-meta' %}
-        <title>October CMS - {{ this.page.meta_title ?: placeholder('pageTitle') }}</title>
-        <meta name="description" content="{{ this.page.meta_description }}">
-        <meta name="title" content="{{ this.page.meta_title }}">
-        {% partial 'site/head/head-links' %}
-        {% partial 'site/head/head-scripts' %}
-        {% partial 'site/head/analytics-code' %}
-    </head>
-    <body class="{{ 'page-'~this.page.id }}">
-
-        <!-- Header -->
-        <header id="layout-header">
-            {% partial 'site/header' %}
+<html lang="{{ this.site.locale }}">
+<head>
+    {% partial 'head/meta' %}
+    {% partial 'head/links' %}
+    {% partial 'head/scripts' %}
+</head>
+<body>
+<noscript>
+    <div class="noscript">{{ 'Для полноценной работы сайта, необходимо включить JavaScript!'|_ }}</div>
+</noscript>
+{% partial 'body/sprite-insertion-script.htm' %}
+<div class="page page--padding">
+    <div class="page__core">
+        <header class="header header--invert header--bg" id="header">
+            <div class="width">
+                <div class="header__core">
+                    {% partial 'header/logo' %}
+                    {% component 'headerMenu' code='main-menu' %}
+                    <div class="header__right">
+                        {% component 'sitePicker' %}
+                        {% component 'currencyPicker' type='regular' currentCurrency=this.page.currentCurrency %}
+                        {% partial 'header/buttons' %}
+                    </div>
+                </div>
+            </div>
         </header>
+        {% page %}
+    </div>
+    <footer class="footer">
+        <div class="footer__width">
+            <div class="footer__core">
+                <div class="footer__left">
+                    {% component 'socialMenu' code='socnets' %}
+                    {% partial 'footer/contacts' %}
+                </div>
+                <div class="footer__right">
+                    {% component 'footerMenu' code='main-menu' %}
+                </div>
+                {% partial 'footer/logo' %}
+            </div>
+            {% partial 'footer/bottom' %}
+        </div>
+    </footer>
+</div>
+{% partial 'body/cookie-consent' %}
+{% partial 'modals/modal-menu' %}
+{% partial 'modals/modal-get' %}
+</body>
 
-        {% partial 'site/flash-messages' %}
-
-        <!-- Content -->
-        <section id="layout-content">
-            {% page %}
-        </section>
-
-        <!-- Footer -->
-        <footer id="layout-footer">
-            {% partial 'site/footer' %}
-        </footer>
-
-        <!-- Mobile -->
-        {% partial 'site/nav-mobile' %}
-
-        <!-- How the page is made -->
-        {% partial 'site/how-its-made' %}
-    </body>
 </html>

@@ -1,0 +1,42 @@
+<div class="choice modal-menu__choice" data-elem-toggle="toggle-choice">
+    <div class="choice__name link link--primary modal-menu__choice-mobile" data-btn-toggle="toggle-choice">
+    {% set currentSiteLabel = '' %}
+    {% for site in __SELF__.sites %}
+    {% if this.site.code == site.code %}
+        {% set currentSiteLabel = str_upper(site.name) %}
+        <div class="link__text">{{ currentSiteLabel }}</div>
+    {% endif %}
+    {% endfor %}
+        <svg class="icn link__icn choice__icn" width="16" height="16" aria-hidden="true" role="img">
+            <use href="#icn-arrow-down"></use>
+        </svg>
+    </div>
+    <button class="choice__name modal-menu__choice-tablet">
+        <div class="choice__text">{{ currentSiteLabel }}</div>
+        <svg class="icn choice__icn" width="16" height="16" aria-hidden="true" role="img">
+            <use href="#icn-arrow-down"></use>
+        </svg>
+    </button>
+    <div class="choice__body modal-menu__choice-body">
+        <div class="choice__box modal-menu__choice-box">
+            <div class="modal-menu__choice-top">
+                <div class="choice__title modal-menu__choice-title">{{ 'выберите язык'|_ }}</div>
+                <button class="btn-circle btn-circle--var-secondary modal-menu__choice-close" type="button" data-btn-toggle="toggle-choice">
+                    <svg class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-menu-close"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="choice__list" data-body-toggle="toggle-choice">
+            {% for site in __SELF__.sites %}
+                <a class="radio {{ this.site.code == site.code ? 'is-checked' }}" href="{{ site.url }}">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">{{ site.name|capitalize }}</span>
+                    </div>
+                </a>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

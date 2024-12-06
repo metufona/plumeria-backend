@@ -1,0 +1,10 @@
+name: FaqController
+modelClass: Cedro\Plumeria\Models\QuestionAnswer
+form: $/cedro/plumeria/models/questionanswer/fields.yaml
+defaultRedirect: cedro/plumeria/faqcontroller
+create:
+    redirect: 'cedro/plumeria/faqcontroller/update/:id'
+    redirectClose: cedro/plumeria/faqcontroller
+update:
+    redirect: cedro/plumeria/faqcontroller
+    redirectClose: cedro/plumeria/faqcontroller

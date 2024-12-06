@@ -1,0 +1,11 @@
+name: CurrenciesController
+modelClass: Cedro\Plumeria\Models\Currency
+form: $/cedro/plumeria/models/currency/fields.yaml
+defaultRedirect: cedro/plumeria/currenciescontroller
+create:
+    redirect: 'cedro/plumeria/currenciescontroller/update/:id'
+    redirectClose: cedro/plumeria/currenciescontroller
+update:
+    redirect: cedro/plumeria/currenciescontroller
+    redirectClose: cedro/plumeria/currenciescontroller
+preview: {  }

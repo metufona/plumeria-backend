@@ -1,0 +1,5 @@
+{% if __SELF__.type == 'modal' %}
+    {% partial __SELF__ ~ '::modal' %}
+{% else %}
+    {% partial __SELF__ ~ '::regular' %}
+{% endif %}

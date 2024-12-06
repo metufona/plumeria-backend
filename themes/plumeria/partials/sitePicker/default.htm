@@ -1,0 +1,27 @@
+<div class="choice header__choice">
+    <button class="choice__name" type="button" aria-label="{{ 'выберите язык'|_ }}">
+    {% for site in __SELF__.sites %}
+        {% if this.site.code == site.code %}
+        <div class="choice__text">{{ site.name|capitalize }}</div>
+        {% endif %}
+    {% endfor %}
+        <svg class="icn choice__icn" width="16" height="16" aria-hidden="true" role="img">
+            <use href="#icn-arrow-down"></use>
+        </svg>
+    </button>
+    <div class="choice__body">
+        <div class="choice__box">
+            <div class="choice__title">{{ 'выберите язык'|_ }}</div>
+            <div class="choice__list">
+            {% for site in __SELF__.sites %}
+                <a class="radio {{ this.site.code == site.code ? 'is-checked' }}" href="{{ site.url }}">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">{{ site.name|capitalize }}</span>
+                    </div>
+                </a>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

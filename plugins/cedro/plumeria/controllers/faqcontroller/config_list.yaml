@@ -1,0 +1,12 @@
+title: FaqController
+modelClass: Cedro\Plumeria\Models\QuestionAnswer
+list: $/cedro/plumeria/models/questionanswer/columns.yaml
+recordUrl: 'cedro/plumeria/faqcontroller/update/:id'
+noRecordsMessage: 'backend::lang.list.no_records'
+recordsPerPage: 20
+showSetup: true
+showCheckboxes: true
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'

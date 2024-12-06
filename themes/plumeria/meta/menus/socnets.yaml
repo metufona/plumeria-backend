@@ -1,0 +1,70 @@
+items:
+    -
+        title: Instagram
+        nesting: null
+        type: url
+        url: 'https://www.instagram.com/'
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '1'
+            iconID: icn-inst
+            locale:
+                en:
+                    title: Instagram
+                    url: 'https://www.instagram.com/'
+    -
+        title: Twitter
+        type: url
+        url: 'https://x.com/'
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '1'
+            iconID: icn-tw
+    -
+        title: Telegram
+        type: url
+        url: 'https://telegram.org/'
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '1'
+            iconID: icn-telegram
+    -
+        title: YouTube
+        type: url
+        url: 'https://www.youtube.com/'
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '1'
+            iconID: icn-yt
+    -
+        title: WhatsApp
+        type: url
+        url: 'https://web.whatsapp.com/'
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '1'
+            iconID: icn-wats
+    -
+        title: Facebook
+        type: url
+        url: 'https://www.facebook.com'
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '1'
+            iconID: icn-f
+name: 'Социальные сети'

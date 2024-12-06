@@ -1,0 +1,23 @@
+url = "/faq"
+layout = "default"
+title = "Вопрос-ответ"
+meta_title = "Вопрос-ответ"
+[faqList]
+
+[viewBag]
+localeTitle[en] = "Question-answer"
+localeMeta_title[en] = "Question-answer"
+==
+<main class="faq-page page__main">
+    <section class="head-section">
+        <div class="width">
+            <div class="head-section__core">
+                <span class="tag tag--var-black tag--size-l head-section__tag">{{ 'поможем разобраться'|_ }}</span>
+                <h1 class="head-section__title">{{ this.page.title }}</h1>
+                {% component 'contenteditor' file='faq/section-text' fixture='div' class='head-section__text' %}
+                <div class="head-section__block"></div>
+            </div>
+        </div>
+    </section>
+    {% component 'faqList' %}
+</main>

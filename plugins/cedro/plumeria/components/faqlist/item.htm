@@ -1,0 +1,11 @@
+<div class="faq-section__item {{ isFirst ? 'is-active' }}" data-accordion-item>
+    <div class="faq-section__head" data-accordion-btn>
+        <b class="faq-section__title">{{ item.question }}</b>
+        <svg class="icn faq-section__head-icn" width="24" height="24" aria-hidden="true" role="img">
+            <use href="#icn-arrow-down"></use>
+        </svg>
+    </div>
+    <div class="faq-section__body" data-accordion-block>
+        <div class="faq-section__text">{{ item.answer }}</div>
+    </div>
+</div>

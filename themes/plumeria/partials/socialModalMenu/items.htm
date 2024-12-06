@@ -1,0 +1,9 @@
+{% for item in items %}
+{% if not item.viewBag.isHidden and item.viewBag.iconID %}
+<a class="social" href="{{ item.url }}" title="{{ item.title }}" {{ item.viewBag.isExternal ? 'target="_blank"' }}>
+<svg class="icn social__img" width="24" height="24" aria-hidden="true" role="img">
+    <use href="#{{ item.viewBag.iconID }}"></use>
+</svg>
+</a>
+{% endif %}
+{% endfor %}

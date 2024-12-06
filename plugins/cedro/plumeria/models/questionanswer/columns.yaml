@@ -1,0 +1,15 @@
+columns:
+    question:
+        label: Question
+        type: text
+        searchable: true
+    answer:
+        label: Answer
+        type: text
+        searchable: true
+    order:
+        label: Order/Sort
+        type: number
+    active:
+        label: Active
+        type: switch

@@ -1,0 +1,20 @@
+fields:
+    question:
+        label: Question
+        size: ''
+        span: full
+        type: textarea
+    answer:
+        label: Answer
+        size: ''
+        span: full
+        type: textarea
+    order:
+        label: Order/Sort
+        span: auto
+        type: number
+    active:
+        label: Active
+        span: full
+        default: 1
+        type: switch

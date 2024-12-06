@@ -190,6 +190,24 @@ class Plugin extends PluginBase
                 Classes\Page::class,
             ];
         });
+
+        Event::listen('backend.form.extendFields', function ($widget) {
+            if (
+                !$widget->getController() instanceof \RainLab\Pages\Controllers\Index ||
+                !$widget->model instanceof \RainLab\Pages\Classes\MenuItem
+            ) {
+                return;
+            }
+
+            $widget->addTabFields([
+                'viewBag[iconID]' => [
+                    'tab' => 'Custom',
+                    'label' => 'Icon ID',
+                    'comment' => 'Icon ID for this menu item',
+                    'type' => 'text'
+                ]
+            ]);
+        });
     }
 
     /**

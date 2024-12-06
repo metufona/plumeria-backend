@@ -1,0 +1,30 @@
+title = "Произошла ошибка"
+layout = "default"
+url = "/404"
+meta_title = "Ошибка 404"
+
+[viewBag]
+localeUrl[en] = ""
+localeTitle[en] = "An error occurred"
+localeMeta_title[en] = "Error 404"
+==
+<section class="error-section">
+    <div class="width">
+        <div class="error-section__core">
+            <h1 class="error-section__head">
+                <span class="tag tag--var-black tag--size-l error-section__tag">{{ this.page.title }}</span>
+            </h1>
+            <img class="error-section__img" src="{{ 'assets/images/bg/404.svg'|theme }}" alt="{{ 'Ошибка'|_ }} 404" draggable="false">
+            {% component 'contenteditor' file='404/text' fixture='div' class='error-section__text' %}
+            <div class="error-section__footer">
+                <a class="btn btn--size-l btn--var-primary" href="{{ 'selling'|page }}">
+                    <div class="btn__text">{{ 'в каталог'|_ }}</div>
+                    <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-arrow-link"></use>
+                    </svg>
+                </a>
+                <a class="btn btn--size-l btn--var-secondary" href="{{ 'main'|page }}">{{ 'на главную'|_ }}</a>
+            </div>
+        </div>
+    </div>
+</section>

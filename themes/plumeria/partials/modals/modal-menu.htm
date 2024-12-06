@@ -1,0 +1,30 @@
+##
+[sitePicker modalSitePicker]
+[staticMenu modalMenu]
+[staticMenu socialModalMenu]
+==
+<div class="hystmodal modal hystmodal--menu modal--menu" id="modal-menu" aria-hidden="true">
+    <div class="hystmodal__wrap modal__wrap">
+        <div class="hystmodal__window modal__window" role="dialog" aria-modal="true">
+            <div class="modal-menu">
+                <div class="modal-menu__box">
+                    <div class="modal-menu__head">
+                        {% partial 'modals/modal-menu-logo' %}
+                        <div class="modal-menu__head-right">
+                            {% component 'modalSitePicker' %}
+                            {% component 'currencyPicker' type='modal' currentCurrency=this.page.currentCurrency %}
+                            {% partial 'modals/modal-menu-buttons' %}
+                        </div>
+                    </div>
+                    <div class="modal-menu__body">
+                        {% component 'modalMenu' code='main-menu' %}
+                        <div class="modal-menu__bottom">
+                            {% partial 'modals/modal-menu-contacts' %}
+                            {% component 'socialModalMenu' code='socnets' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

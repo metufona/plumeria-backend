@@ -1,0 +1,68 @@
+items:
+    -
+        title: Продажа
+        type: url
+        url: /selling
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: header__item--tablet
+            isExternal: '0'
+    -
+        title: Аренда
+        type: url
+        url: /rent
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: header__item--tablet
+            isExternal: '0'
+    -
+        title: Управление
+        type: url
+        url: /management
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: header__item--tablet
+            isExternal: '0'
+    -
+        title: Контакты
+        nesting: null
+        type: url
+        url: /contacts
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: Вопрос-ответ
+        nesting: null
+        type: url
+        url: /question-answer
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: 'О компании'
+        nesting: null
+        type: url
+        url: /about
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+name: 'Main Menu'

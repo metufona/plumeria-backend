@@ -1,0 +1,8 @@
+{% if __SELF__.menuItems %}
+<div class="modal-menu__contact-box">
+    <div class="modal-menu__name">{{ 'соцсети'|_ }}</div>
+    <div class="modal-menu__socials">
+        {% partial 'socialModalMenu/items' items=__SELF__.menuItems %}
+    </div>
+</div>
+{% endif %}

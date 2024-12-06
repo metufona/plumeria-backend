@@ -1,0 +1,5 @@
+<nav class="footer__nav">
+    {% if __SELF__.menuItems %}
+        {% partial 'footerMenu/items' items=__SELF__.menuItems %}
+    {% endif %}
+</nav>

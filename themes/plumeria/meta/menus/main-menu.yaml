@@ -1,0 +1,105 @@
+items:
+    -
+        title: Продажа
+        nesting: null
+        type: url
+        url: /selling
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: header__item--tablet
+            isExternal: '0'
+            locale:
+                en:
+                    title: Selling
+                    url: /selling
+    -
+        title: Аренда
+        nesting: null
+        type: url
+        url: /rent
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: header__item--tablet
+            isExternal: '0'
+            iconID: ''
+            locale:
+                en:
+                    title: Rent
+                    url: /rent
+    -
+        title: Управление
+        nesting: null
+        type: url
+        url: /management
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: header__item--tablet
+            isExternal: '0'
+            iconID: ''
+            locale:
+                en:
+                    title: Management
+                    url: /management
+    -
+        title: Контакты
+        nesting: null
+        type: url
+        url: /contacts
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+            iconID: ''
+            locale:
+                en:
+                    title: Contacts
+                    url: /contacts
+    -
+        title: Вопрос-ответ
+        type: url
+        url: /faq
+        code: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+            iconID: ''
+            locale:
+                en:
+                    title: FAQ
+                    url: /faq
+    -
+        title: 'О компании'
+        nesting: null
+        type: url
+        url: /about
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+            iconID: ''
+            locale:
+                en:
+                    title: About
+                    url: /about
+name: 'Главное меню'

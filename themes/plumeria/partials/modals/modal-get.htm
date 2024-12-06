@@ -1,0 +1,95 @@
+<div class="hystmodal modal" id="modal-get" aria-hidden="true">
+    <div class="modal__cursor js-cursor">Закрыть</div>
+    <div class="hystmodal__wrap modal__wrap">
+        <div class="hystmodal__window modal__window" role="dialog" aria-modal="true">
+            <div class="modal__head">
+                <button class="btn-circle btn-circle--var-secondary modal__close" type="button" data-hystclose aria-label="Закрыть окно">
+                    <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                         <use href="#icn-menu-close"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-content modal-content--ask">
+                <div class="form-result js-result modal-content__result">
+                    <div class="form-result__head">
+                        <svg class="icn form-result__icn" width="44" height="44" aria-hidden="true" role="img">
+                            <use href="#icn-decor-1"></use>
+                        </svg>
+                        <b class="form-result__title">Ваша заявка отправлена</b>
+                    </div>
+                    <div class="form-result__content">Мы свяжемся с вами в ближайшее время, чтобы уточнить все детали</div>
+                    <div class="form-result__footer">
+                        <a class="btn btn--size-l btn--var-primary" href="./catalog.html">
+                            <span class="btn__text">В каталог</span>
+                            <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                                <use href="#icn-arrow-link"></use>
+                            </svg>
+                        </a>
+                        <a class="btn btn--size-l btn--var-secondary" href="/">
+                            <span class="btn__text">на главную</span>
+                        </a>
+                    </div>
+                </div>
+                <form class="modal-content__core" action="#">
+                    <div class="modal-content__head">
+                        <svg class="icn modal-content__icn" width="46" height="40" aria-hidden="true" role="img">
+                            <use href="#icn-decor-3"></use>
+                        </svg>
+                        <div class="modal-content__text">Подберем идеальное предложение и сопроводим на всех этапах сделки</div>
+                        <div class="modal-content__error js-send-error">произошла ошибка при отправке. повторите попытку</div>
+                    </div>
+                    <div class="modal-content__form">
+                        <div class="field">
+                            <label class="field__wrapper">
+                                <input class="input" type="text" placeholder="имя*">
+                            </label>
+                        </div>
+                        <div class="field">
+                            <label class="field__wrapper">
+                                <input class="input js-mail" type="text" placeholder="e-mail*">
+                            </label>
+                        </div>
+                        <div class="field">
+                            <label class="field__wrapper">
+                                <input class="input js-tel" type="text" placeholder="телефон*">
+                            </label>
+                        </div>
+                        <div class="field">
+                            <label class="field__wrapper">
+                                <textarea class="textarea" placeholder="сообщение"></textarea>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-content__footer">
+                        <button class="btn btn--size-l btn--var-primary btn--fluid has-load modal-content__btn" type="button">
+                            <span class="btn__text">Забронировать</span>
+                            <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                                <use href="#icn-arrow-link"></use>
+                            </svg>
+                            <svg class="icn btn__load" width="16" height="16" aria-hidden="true" role="img">
+                                <use href="#icn-loading"></use>
+                            </svg>
+                        </button>
+                        <p class="modal-content__policy">Нажимая на кнопку «Забронировать» я соглашаюсь на обработку персональных данных</p>
+                    </div>
+                    <ul class="socials modal-content__soc">
+                        <li class="socials__item">
+                            <a class="socials__el" href="#" aria-label="Присоедениться к нам в undefined">
+                                <svg class="icn socials__icn" width="24" height="24" aria-hidden="true" role="img">
+                                    <use href="#icn-telegram"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="socials__item">
+                            <a class="socials__el" href="#" aria-label="Присоедениться к нам в undefined">
+                                <svg class="icn socials__icn" width="24" height="24" aria-hidden="true" role="img">
+                                    <use href="#icn-wats"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

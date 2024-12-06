@@ -1,0 +1,10 @@
+columns:
+    code:
+        label: Code
+        type: text
+    sign:
+        label: Sign
+        type: text
+    active:
+        label: Active
+        type: switch

@@ -1,0 +1,27 @@
+{% if __SELF__.items %}
+<div class="faq-section">
+    <div class="width width--sm">
+        <div class="faq-section__core">
+            <div class="faq-section__list js-accordion">
+            {% for item in __SELF__.items %}
+                {% if loop.index <= __SELF__.initiallyDisplayedItemsNum %}
+                    {% partial __SELF__ ~ "::item" item=item isFirst=loop.first %}
+                {% endif %}
+            {% endfor %}
+            {% if __SELF__.showMore %}
+                <div class="faq-section__more" data-showhide-target>
+                {% for item in __SELF__.items %}
+                {% if loop.index > __SELF__.initiallyDisplayedItemsNum %}
+                    {% partial __SELF__ ~ "::item" item=item isFirst=false %}
+                {% endif %}
+                {% endfor %}
+                </div>
+            {% endif %}
+            </div>
+        {% if __SELF__.showMore %}
+            {% partial __SELF__ ~ "::footer" item=item isFirst=false %}
+        {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}

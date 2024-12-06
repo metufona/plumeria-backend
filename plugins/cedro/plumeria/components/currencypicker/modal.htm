@@ -1,0 +1,38 @@
+<div class="choice modal-menu__choice" data-elem-toggle="toggle-choice">
+    <div class="choice__name modal-menu__choice-mobile" data-btn-toggle="toggle-choice">
+        <div class="choice__text">{{ currentCurrency }}</div>
+        <svg class="icn choice__icn" width="16" height="16" aria-hidden="true" role="img">
+            <use href="#icn-arrow-down"></use>
+        </svg>
+    </div>
+    <button class="choice__name link link--primary modal-menu__choice-tablet">
+        <div class="link__text">{{ currentCurrency }}</div>
+        <svg class="icn choice__icn" width="16" height="16" aria-hidden="true" role="img">
+            <use href="#icn-arrow-down"></use>
+        </svg>
+    </button>
+    <div class="choice__body modal-menu__choice-body">
+        <div class="choice__box modal-menu__choice-box">
+            <div class="modal-menu__choice-top">
+                <div class="choice__title modal-menu__choice-title">{{ 'Выберите валюту'|_ }}</div>
+                <button class="btn-circle btn-circle--var-secondary modal-menu__choice-close" type="button" data-btn-toggle="toggle-choice">
+                    <svg class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-menu-close"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="choice__list" data-body-toggle="toggle-choice">
+                {% set handler = __SELF__ ~ '::onCurrencyButtonClick' %}
+                {% set dataRequestAttribute = 'data-request=' ~ handler %}
+                {% for currency in currencies %}
+                <a class="radio {{ currentCurrency == currency.code ? 'is-checked' : '' }}" {{ not isCurrentCurrency ? dataRequestAttribute }} data-request-data="code: '{{ currency.code }}'">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">{{ currency.code }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

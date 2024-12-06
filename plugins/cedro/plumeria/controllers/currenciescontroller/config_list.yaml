@@ -1,0 +1,12 @@
+list: $/cedro/plumeria/models/currency/columns.yaml
+modelClass: Cedro\Plumeria\Models\Currency
+title: CurrenciesController
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'cedro/plumeria/currenciescontroller/update/:id'

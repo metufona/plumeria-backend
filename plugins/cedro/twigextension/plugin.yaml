@@ -1,0 +1,6 @@
+plugin:
+    name: 'cedro.twigextension::lang.plugin.name'
+    description: 'cedro.twigextension::lang.plugin.description'
+    author: Cedro
+    icon: oc-icon-arrows-alt
+    homepage: ''

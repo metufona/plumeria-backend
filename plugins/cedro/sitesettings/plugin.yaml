@@ -1,0 +1,6 @@
+plugin:
+    name: 'cedro.sitesettings::lang.plugin.name'
+    description: 'cedro.sitesettings::lang.plugin.description'
+    author: Cedro
+    icon: oc-icon-cog
+    homepage: ''
