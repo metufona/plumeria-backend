@@ -9,6 +9,9 @@ fields:
     email:
         label: E-mail
         type: email
+    address:
+        label: Address
+        type: text
     default_currency:
         label: Default Currency
         type: text
@@ -16,3 +19,12 @@ fields:
         label: Number of initially displayed FAQ elements
         type: number
         default: 7
+    telegram:
+        label: Telegram
+        type: text
+    whatsapp:
+        label: WhatsApp
+        type: text
+    facebook:
+        label: Facebook
+        type: text

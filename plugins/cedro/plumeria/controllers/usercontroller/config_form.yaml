@@ -1,0 +1,10 @@
+name: UserController
+form: $/cedro/plumeria/models/user/fields.yaml
+modelClass: Cedro\Plumeria\Models\User
+defaultRedirect: cedro/plumeria/usercontroller
+create:
+    redirect: 'cedro/plumeria/usercontroller/update/:id'
+    redirectClose: cedro/plumeria/usercontroller
+update:
+    redirect: cedro/plumeria/usercontroller
+    redirectClose: cedro/plumeria/usercontroller

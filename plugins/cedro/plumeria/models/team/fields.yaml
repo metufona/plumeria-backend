@@ -1,0 +1,28 @@
+fields:
+    name:
+        label: Фио
+        size: ''
+        span: auto
+        type: textarea
+    position:
+        label: Должность
+        size: ''
+        span: auto
+        type: textarea
+    order:
+        label: Order
+        span: auto
+        type: number
+    photo:
+        label: Фото
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    active:
+        label: Active
+        span: auto
+        type: switch

@@ -1,0 +1,15 @@
+columns:
+    name:
+        label: name
+        type: text
+        searchable: true
+    position:
+        label: position
+        type: text
+        searchable: true
+    active:
+        label: active
+        type: switch
+    order:
+        label: Order/Sort
+        type: number

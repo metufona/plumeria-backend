@@ -18,3 +18,7 @@ navigation:
                 label: FAQ
                 url: cedro/plumeria/faqcontroller
                 icon: icon-question
+            side-menu-item:
+                label: Team
+                url: cedro/plumeria/teamcontroller
+                icon: icon-users

@@ -7,3 +7,354 @@ meta_title = "Контакты"
 localeTitle[en] = "Contacts"
 localeMeta_title[en] = "Contacts"
 ==
+
+<main class="contacts-page page__main js-box-popover">
+    <section class="head-section">
+        <div class="width">
+            <div class="head-section__core"><span class="tag tag--var-black tag--size-l head-section__tag">{{ 'свяжитесь с нами'|_ }}</span>
+                <h1 class="head-section__title"><a href="mailto:{{ siteSetting('email') }}">{{ siteSetting('email') }}</a></h1>
+                {% component 'contenteditor' file='contacs/section-text' fixture='div' class='head-section__text' %}
+                <div class="head-section__block"></div>
+            </div>
+        </div>
+    </section>
+    <section class="section-map">
+        <div class="width">
+            <div class="map js-map" data-map="contacts">
+                <div class="map__map" id="map"></div>
+                <div class="map__controls">
+                    <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomIn"><span
+                        class="visually-hidden-pz">{{ 'увеличить зум карты'|_ }}</span>
+                        <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-plus"></use>
+                        </svg>
+                    </button>
+                    <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomOut"><span
+                        class="visually-hidden-pz">{{ 'уменьшить зум карты'|_ }}</span>
+                        <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-minus"></use>
+                        </svg>
+                    </button>
+                </div>
+                <template class="js-template-marker">
+                    <div class="map-marker">
+                        <div class="map-marker__img"><img src width="80" height="88" alt=""></div>
+                        <div class="map-marker__body">
+                            <div class="map-marker__heading"></div>
+                            <div class="map-marker__descript"></div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+    <div class="section-contacts">
+        <div class="width">
+            <div class="section-contacts__body">
+                <div class="section-contacts__bg" aria-hidden="true"><img src="{{ 'assets/images/bg/flower/1.svg'|theme }}"
+                                                                          width="602" height="635" alt=" "
+                                                                          draggable="false"></div>
+                <div class="section-contacts__contacts">
+                    <ul class="list-contacts">
+                        <li class="list-contacts__item">
+                            <div class="list-contacts__icon">
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-mail"></use>
+                                </svg>
+                            </div>
+                            <a class="list-contacts__text"
+                               href="mailto:{{ siteSetting('email') }}">{{ siteSetting('email') }}</a></li>
+                        <li class="list-contacts__item">
+                            <div class="list-contacts__icon">
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-phone"></use>
+                                </svg>
+                            </div>
+                            <a class="list-contacts__text" href="tel:+{{ siteSetting('phone_number')|digits }}">
+                                {{ siteSetting('phone_number')|trim('+7', side: 'left') }}</a></li>
+                        <li class="list-contacts__item">
+                            <div class="list-contacts__icon">
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-map"></use>
+                                </svg>
+                            </div>
+                            <span class="list-contacts__text">{{ siteSetting('address') }}</span></li>
+                    </ul>
+                </div>
+                <div class="section-contacts__form">
+                    <div class="form-contacts">
+                        <div class="form-contacts__header">
+                            <div class="form-contacts__icon" aria-hidden="true"><img src="{{ 'assets/images/bg/flower/2.svg'|theme }}"
+                                                                                     width="46" height="40"
+                                                                                     alt=" " draggable="false">
+                            </div>
+                            {% component 'contenteditor' file='contacs/form-heading' fixture='div' class='form-contacts__heading' %}
+                        </div>
+                        <div class="form-contacts__form">
+                            <form class="form" data-form="form-contacts" action="#" method="post">
+                                <div class="form__group-inputs">
+                                    <div class="input-main js-input-reset">
+                                        <div class="input-main__field"><input class="input-main__input js-name"
+                                                                              type="text" placeholder="имя">
+                                            <div class="input-main__controls">
+                                                <div class="input-main__control">
+                                                    <div class="input-main__control-inner">
+                                                        <div class="input-main__control-btn">
+                                                            <button class="btn-icon btn-icon--bare btn-icon--xs"
+                                                                    type="button"
+                                                                    data-controller-type="reset-input"><span
+                                                                class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                                <svg class="icn" width="16" height="16"
+                                                                     aria-hidden="true" role="img">
+                                                                    <use href="#icn-close"></use>
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="input-main__aside">
+                                            <div class="input-main__error">
+                                                <div class="input-main__error-inner"><span
+                                                    class="input-main__error-text"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="input-main js-input-reset">
+                                        <div class="input-main__field"><input class="input-main__input js-mail"
+                                                                              type="text" placeholder="e-mail">
+                                            <div class="input-main__controls">
+                                                <div class="input-main__control">
+                                                    <div class="input-main__control-inner">
+                                                        <div class="input-main__control-btn">
+                                                            <button class="btn-icon btn-icon--bare btn-icon--xs"
+                                                                    type="button"
+                                                                    data-controller-type="reset-input"><span
+                                                                class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                                <svg class="icn" width="16" height="16"
+                                                                     aria-hidden="true" role="img">
+                                                                    <use href="#icn-close"></use>
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="input-main__aside">
+                                            <div class="input-main__error">
+                                                <div class="input-main__error-inner"><span
+                                                    class="input-main__error-text"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="input-main js-input-reset">
+                                        <div class="input-main__field"><input class="input-main__input js-tel"
+                                                                              type="text" placeholder="телефон">
+                                            <div class="input-main__controls">
+                                                <div class="input-main__control">
+                                                    <div class="input-main__control-inner">
+                                                        <div class="input-main__control-btn">
+                                                            <button class="btn-icon btn-icon--bare btn-icon--xs"
+                                                                    type="button"
+                                                                    data-controller-type="reset-input"><span
+                                                                class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                                <svg class="icn" width="16" height="16"
+                                                                     aria-hidden="true" role="img">
+                                                                    <use href="#icn-close"></use>
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="input-main__aside">
+                                            <div class="input-main__error">
+                                                <div class="input-main__error-inner"><span
+                                                    class="input-main__error-text"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="input-main js-input-reset">
+                                        <div class="input-main__field"><input class="input-main__input"
+                                                                              type="text"
+                                                                              placeholder="{{ 'сообщение'|_ }}">
+                                            <div class="input-main__controls">
+                                                <div class="input-main__control">
+                                                    <div class="input-main__control-inner">
+                                                        <div class="input-main__control-btn">
+                                                            <button class="btn-icon btn-icon--bare btn-icon--xs"
+                                                                    type="button"
+                                                                    data-controller-type="reset-input"><span
+                                                                class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                                <svg class="icn" width="16" height="16"
+                                                                     aria-hidden="true" role="img">
+                                                                    <use href="#icn-close"></use>
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="input-main__aside">
+                                            <div class="input-main__error">
+                                                <div class="input-main__error-inner"><span
+                                                    class="input-main__error-text"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form__bottom">
+                                    <button class="btn btn--size-l btn--var-primary" type="submit">
+                                        <div class="btn__text">{{ 'отправить'|_ }}</div>
+                                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true"
+                                             role="img">
+                                            <use href="#icn-arrow-link"></use>
+                                        </svg>
+                                    </button>
+                                    <div class="form__note">Нажимая на кнопку «отправить» я соглашаюсь на&nbsp;обработку
+                                        <a href="#">персональных данных</a></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-contacts__social">
+                    <ul class="list-social">
+                        {% if siteSetting('telegram') %}
+                        <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('telegram') }}"><span
+                            class="visually-hidden-pz">{{ 'ссылка на telegram'|_ }}</span>
+                            <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                                <use href="#icn-telegram"></use>
+                            </svg>
+                        </a></li>
+                        {% endif %}
+                        {% if siteSetting('whatsapp') %}
+                        <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('whatsapp') }}"><span
+                            class="visually-hidden-pz">{{ 'ссылка на whatsapp'|_ }}</span>
+                            <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                                <use href="#icn-wats"></use>
+                            </svg>
+                        </a></li>
+                        {% endif %}
+                        {% if siteSetting('facebook') %}
+                        <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('facebook') }}"><span
+                            class="visually-hidden-pz">{{ 'ссылка на facebook'|_ }}</span>
+                            <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                                <use href="#icn-f"></use>
+                            </svg>
+                        </a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section-subscribe">
+        <div class="width">
+            <div class="section-subscribe__body">
+                <div class="section-subscribe__petals" data-animation-list>
+                    <div class="section-subscribe__petals-item js-animation-slow" aria-hidden="true">
+                        <picture>
+                            <source type="image/webp"
+                                    srcset="{{ 'assets/images/bg/petals/1-173w.webp'|theme }} 173w, {{ 'assets/images/bg/petals/1-346w.webp'|theme }} 346w">
+                            <source type="image/png"
+                                    srcset="{{ 'assets/images/bg/petals/1-173w.png'|theme }} 173w, {{ 'assets/images/bg/petals/1-346w.png'|theme }} 346w">
+                            <img src="{{ 'assets/images/bg/petals/1-173w.png'|theme }}" width="173" height="175" alt=""></picture>
+                    </div>
+                    <div class="section-subscribe__petals-item" aria-hidden="true">
+                        <picture>
+                            <source type="image/webp"
+                                    srcset="{{ 'assets/images/bg/petals/2-138w.webp'|theme }} 138w, {{ 'assets/images/bg/petals/2-276w.webp'|theme }} 276w">
+                            <source type="image/png"
+                                    srcset="{{ 'assets/images/bg/petals/2-138w.png'|theme }} 138w, {{ 'assets/images/bg/petals/2-276w.png'|theme }} 276w">
+                            <img src="{{ 'assets/images/bg/petals/2-138w.png'|theme }}" width="138" height="140" alt=""></picture>
+                    </div>
+                    <div class="section-subscribe__petals-item" aria-hidden="true">
+                        <picture>
+                            <source type="image/webp"
+                                    srcset="{{ 'assets/images/bg/petals/3-102w.webp'|theme }} 102w, {{ 'assets/images/bg/petals/3-204w.webp'|theme }} 204w">
+                            <source type="image/png"
+                                    srcset="{{ 'assets/images/bg/petals/3-102w.png'|theme }} 102w, {{ 'assets/images/bg/petals/3-204w.png'|theme }} 204w">
+                            <img src="{{ 'assets/images/bg/petals/3-102w.png'|theme }}" width="102" height="98" alt=""></picture>
+                    </div>
+                </div>
+                {% component 'contenteditor' file='contacs/subscribe-form' fixture='div' class='section-subscribe__heading' attr='data-fade-in-up' %}
+                <div class="section-subscribe__form">
+                    <form class="form-subscribe" data-form="form-subscribe" action="#" method="post">
+                        <div class="input-main js-input-reset input-main--second">
+                            <div class="input-main__field"><input class="input-main__input" type="text"
+                                                                  placeholder="ваш e-mail">
+                                <div class="input-main__controls">
+                                    <div class="input-main__control">
+                                        <div class="input-main__control-inner">
+                                            <div class="input-main__control-btn">
+                                                <button class="btn-icon btn-icon--bare btn-icon--xs"
+                                                        type="button" data-controller-type="reset-input"><span
+                                                    class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                    <svg class="icn" width="16" height="16" aria-hidden="true"
+                                                         role="img">
+                                                        <use href="#icn-close"></use>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="input-main__aside">
+                                <div class="input-main__error">
+                                    <div class="input-main__error-inner"><span
+                                        class="input-main__error-text"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn--size-l btn--var-primary" type="button" data-toast="trigger"
+                                data-toast-text="Вы успешно подписались на рассылку PLUMERIA">
+                            <div class="btn__text">{{ 'подписаться'|_ }}</div>
+                            <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                                <use href="#icn-arrow-link"></use>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="popover-contacts" data-popover>
+        <div class="popover-contacts__box">
+            <button class="btn btn--size-xl btn--var-primary popover-contacts__btn" type="button">
+                <div class="btn__text">{{ 'Написать нам'|_ }}</div>
+                <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-arrow-link"></use>
+                </svg>
+            </button>
+            <ul class="list-social">
+                {% if siteSetting('telegram') %}
+                <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('telegram') }}"><span
+                    class="visually-hidden-pz">{{ 'ссылка на telegram'|_ }}</span>
+                    <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                        <use href="#icn-telegram"></use>
+                    </svg>
+                </a></li>
+                {% endif %}
+                {% if siteSetting('whatsapp') %}
+                <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('whatsapp') }}"><span
+                    class="visually-hidden-pz">{{ 'ссылка на whatsapp'|_ }}</span>
+                    <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                        <use href="#icn-wats"></use>
+                    </svg>
+                </a></li>
+                {% endif %}
+            </ul>
+        </div>
+        <button class="popover-contacts__chat popover-contacts__chat-btn" type="button">
+            <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                <use href="#icn-chat"></use>
+            </svg>
+        </button>
+    </div>
+</main>

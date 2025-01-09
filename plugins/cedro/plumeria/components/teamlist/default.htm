@@ -1,0 +1,22 @@
+{% if __SELF__.items %}
+    <section class="team-section">
+        <div class="width"><h2 class="team-section__title" data-fade-in-up>{{ 'наша команда'|_ }}</h2>
+            <div class="team-section__wrapper js-team">
+                <div class="team-section__list" data-box-toggle="cut-team">
+                    <div class="team-section__photos">
+                        <div class="team-section__people-box">
+                            {% for item in __SELF__.items %}
+                            {% partial __SELF__ ~ "::photo" item=item isFirst=loop.first index=loop.index %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="team-section__people">
+                        {% for item in __SELF__.items %}
+                        {% partial __SELF__ ~ "::item" item=item isFirst=loop.first index=loop.index %}
+                        {% endfor %}
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}

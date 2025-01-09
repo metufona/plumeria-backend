@@ -6,3 +6,18 @@ v1.0.2:
 v1.0.3:
     - 'Created table cedro_plumeria_faq'
     - builder_table_create_cedro_plumeria_faq.php
+v1.0.4:
+    - 'Created table cedro_plumeria_users'
+    - builder_table_create_cedro_plumeria_users.php
+v1.0.5:
+    - 'Created table cedro_plumeria_team'
+    - builder_table_create_cedro_plumeria_team.php
+v1.0.6:
+    - 'Updated table cedro_plumeria_users'
+    - builder_table_update_cedro_plumeria_users.php
+v1.0.7:
+    - 'Updated table cedro_plumeria_team'
+    - builder_table_update_cedro_plumeria_team.php
+v1.0.8:
+    - 'Drop table cedro_plumeria_users'
+    - builder_table_delete_cedro_plumeria_users.php

@@ -20,6 +20,7 @@ class ContentEditor extends ComponentBase
     public $class;
     public $buttons;
     public $palettes;
+    public $attr;
 
     public $renderCount;
 
@@ -53,6 +54,11 @@ class ContentEditor extends ComponentBase
             'class' => [
                 'title' => 'CSS classes',
                 'description' => 'CSS class or classes that should be applied to the content block when rendered',
+                'default' => ''
+            ],
+            'attr' => [
+                'title' => 'Attribute',
+                'description' => 'Custom attribute',
                 'default' => ''
             ],
         ];
@@ -90,6 +96,7 @@ class ContentEditor extends ComponentBase
         $this->fixture = $this->property('fixture');
         $this->tools = $this->property('tools');
         $this->class = $this->property('class');
+        $this->attr = $this->property('attr');
 
         $content = $this->getFile();
 

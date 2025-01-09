@@ -1,0 +1,107 @@
+url = "/management"
+layout = "default"
+title = "Управление недвижимостью"
+title = "Управление недвижимостью"
+[teamlist]
+
+[viewBag]
+localeTitle[en] = "Property managment"
+localeMeta_title[en] = "Property managment"
+==
+<main class="management-page page__main">
+    <section class="head-section head-section--width">
+        <div class="width">
+            <div class="head-section__core"><span class="tag tag--var-black tag--size-l head-section__tag">{{ 'возьмём на себя всю работу'|_ }}</span>
+                <h1 class="head-section__title">{{ this.page.title }}</h1>
+                    {% component 'contenteditor' file='management/section-text' fixture='div' class='head-section__text' %}
+                <div class="head-section__block"></div>
+            </div>
+        </div>
+    </section>
+    <div class="js-box-popover">
+        <div class="popover-contacts" data-popover>
+            <div class="popover-contacts__box">
+                <button class="btn btn--size-xl btn--var-primary popover-contacts__btn" type="button">
+                    <div class="btn__text">Написать нам</div>
+                    <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-arrow-link"></use>
+                    </svg>
+                </button>
+                <ul class="list-social">
+                    <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="#"><span
+                        class="visually-hidden-pz">ссылка на telegram</span>
+                        <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                            <use href="#icn-telegram"></use>
+                        </svg>
+                    </a></li>
+                    <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="#"><span
+                        class="visually-hidden-pz">ссылка на whatsapp</span>
+                        <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                            <use href="#icn-wats"></use>
+                        </svg>
+                    </a></li>
+                </ul>
+            </div>
+            <button class="popover-contacts__chat popover-contacts__chat-btn" type="button">
+                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                    <use href="#icn-chat"></use>
+                </svg>
+            </button>
+        </div>
+        <section class="info-section info-section--short">
+            <div class="width">
+                <div class="info-section__team" data-scale-block="trigger">
+                    <picture class="picture info-section__team-pic" data-scale-block="scale">
+                        <source type="image/jpg" media="(max-width:620px)"
+                                srcset="{{ 'assets/images/content/team/team-mob.jpg'|theme }},{{ 'assets/images/content/team/team-mob@2x.jpg'|theme }} 2x">
+                        <img class="info-section__team-img" src="{{ 'assets/images/content/team/team.jpg'|theme }}"
+                             srcset="{{ 'assets/images/content/team/team@2x.jpg'|theme }} 2x" width="1920" height="864" alt=""
+                             loading="lazy"></picture>
+                </div>
+                <div class="info-section__box">
+                    {% component 'contenteditor' file='management/section-title' fixture='h2' class='info-section__title' %}
+
+                    <div class="info-section__content content-section" data-box-toggle="cut-text">
+                        <picture class="picture info-section__img-pic">
+                            <source type="image/jpg" media="(max-width:620px)"
+                                    srcset="{{ 'assets/images/content/team/content-mob.jpg'|theme }},{{ 'assets/images/content/team/content-mob@2x.jpg'|theme }} 2x">
+                            <img class="info-section__img"  src="{{ 'assets/images/content/team/content.jpg'|theme }}"
+                                 srcset="{{ 'assets/images/content/team/content@2x.jpg'|theme }} 2x" width="928" height="1015" alt=""
+                                 loading="lazy"></picture>
+                        {% component 'contenteditor' file='management/section-info' fixture='div' class='info-section__text content-section__core' %}
+                        <button class="btn btn--size-l btn--var-secondary info-section__btn-cut" type="button"
+                                data-button-toggle="cut-text">
+                            <div class="btn__text js-toggle-content">{{ 'развернуть'|_ }}</div>
+                            <svg class="icn btn__icon" width="16" height="16" aria-hidden="true" role="img">
+                                <use href="#icn-arrow-down"></use>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% component 'teamlist' %}
+        <section class="data-section">
+            <div class="width data-section__width">
+                <div class="data-section__head"><span class="tag tag--var-black tag--size-l data-section__tag">{{ 'почему мы'|_ }}</span>
+                        {% component 'contenteditor' file='management/number_title' fixture='p' class='data-section__info' %}
+                    </div>
+                <div class="data-section__list js-animation-list" data-animation-list="0.2">
+                    <div class="data-section__elem">
+                        {% component 'contenteditor' file='management/number1' fixture='div' class='data-section__title' attr='data-fade-in-up'%}
+                        {% component 'contenteditor' file='management/number1_text' fixture='div' class='data-section__text' attr='data-fade-in-up' %}
+                    </div>
+                    <div class="data-section__elem js-animation-slow">
+                        {% component 'contenteditor' file='management/number2' fixture='div' class='data-section__title' attr='data-fade-in-up'%}
+                        {% component 'contenteditor' file='management/number2_text' fixture='div' class='data-section__text' attr='data-fade-in-up' %}
+                    </div>
+                    <div class="data-section__elem">
+                        {% component 'contenteditor' file='management/number3' fixture='div' class='data-section__title' attr='data-fade-in-up' %}
+                        {% component 'contenteditor' file='management/number3_text' fixture='div' class='data-section__text' attr='data-fade-in-up' %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>

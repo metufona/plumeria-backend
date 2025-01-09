@@ -1,0 +1,10 @@
+name: TeamController
+form: $/cedro/plumeria/models/team/fields.yaml
+modelClass: Cedro\Plumeria\Models\Team
+defaultRedirect: cedro/plumeria/teamcontroller
+create:
+    redirect: 'cedro/plumeria/teamcontroller/update/:id'
+    redirectClose: cedro/plumeria/teamcontroller
+update:
+    redirect: cedro/plumeria/teamcontroller
+    redirectClose: cedro/plumeria/teamcontroller
