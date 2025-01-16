@@ -1,0 +1,89 @@
+fields:
+    title:
+        label: Title
+        span: left
+        type: text
+    type:
+        label: Type
+        span: right
+        type: text
+    description:
+        label: Description
+        span: full
+        type: text
+    stat_num:
+        label: 'Statisctics Number'
+        span: left
+        type: text
+    stat_text:
+        label: 'Statistics Note'
+        span: right
+        type: text
+    link:
+        label: Link
+        span: left
+        type: text
+    button_label:
+        label: 'Button Label'
+        span: right
+        type: text
+    photo_1:
+        label: 'Photo 1'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    photo_2:
+        label: 'Photo 2'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    photo_3:
+        label: 'Photo 3'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: full
+        type: fileupload
+    object1_name:
+        label: '1st object name'
+        span: left
+        type: text
+    object1_price:
+        label: '1st object price'
+        span: right
+        type: text
+    object2_name:
+        label: '2nd object name'
+        span: left
+        type: text
+    object2_price:
+        label: '2nd object price'
+        span: right
+        type: text
+    object3_name:
+        label: '3rd object name'
+        span: left
+        type: text
+    object3_price:
+        label: '3rd object price'
+        span: auto
+        type: text
+    active:
+        label: Active
+        span: auto
+        default: 1
+        type: switch
+    order:
+        label: Order
+        span: auto
+        type: number

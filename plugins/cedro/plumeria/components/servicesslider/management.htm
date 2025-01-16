@@ -1,0 +1,79 @@
+<div class="slider-service__img">
+{% if item.photo_1 and item.photo_2 %}
+    {% set photo286wWidth = 286 %}
+    {% set photo286wHeight = 467 %}
+
+    {% set photo544wWidth = 544 %}
+    {% set photo544wHeight = 900 %}
+
+    {% set photo572wWidth = 572 %}
+    {% set photo572wHeight = 934 %}
+
+    {% set photo788wWidth = 788 %}
+    {% set photo788wHeight = 787 %}
+
+    {% set photo1024wWidth = 1024 %}
+    {% set photo1024wHeight = 1024 %}
+
+    {% set photo1088wWidth = 1088 %}
+    {% set photo1088wHeight = 1800 %}
+
+    {% set photo1576wWidth = 1576 %}
+    {% set photo1576wHeight = 1574 %}
+
+    {% set photo2048wWidth = 2048 %}
+    {% set photo2048wHeight = 2046 %}
+
+    {% set photoRes286w = item.photo_2.getPath()|resize(photo286wWidth, photo286wHeight, { mode: 'crop' }) %}
+    {% set photoRes544w = item.photo_2.getPath()|resize(photo544wWidth, photo544wHeight, { mode: 'crop' }) %}
+    {% set photoRes572w = item.photo_2.getPath()|resize(photo572wWidth, photo572wHeight, { mode: 'crop' }) %}
+    {% set photoRes788w = item.photo_1.getPath()|resize(photo788wWidth, photo788wHeight, { mode: 'crop' }) %}
+    {% set photoRes1024w = item.photo_1.getPath()|resize(photo1024wWidth, photo1024wHeight, { mode: 'crop' }) %}
+    {% set photoRes1088w = item.photo_2.getPath()|resize(photo1088wWidth, photo1088wHeight, { mode: 'crop' }) %}
+    {% set photoRes1576w = item.photo_1.getPath()|resize(photo1576wWidth, photo1576wHeight, { mode: 'crop' }) %}
+    {% set photoRes2048w = item.photo_1.getPath()|resize(photo2048wWidth, photo2048wHeight, { mode: 'crop' }) %}
+    <picture>
+    {% if hasWebp(photoRes1024w) and hasWebp(photoRes2048w) %}
+        <source type="image/webp" media="(min-width: 1441px)" srcset="{{ photoRes1024w|webp }} {{ photo1024wWidth }}w, {{ photoRes2048w|webp }} {{ photo2048wWidth }}w">
+    {% endif %}
+        <source media="(min-width: 1441px)" srcset="{{ photoRes1024w }} {{ photo1024wWidth }}w, {{ photoRes2048w}} {{ photo2048wWidth }}w">
+    {% if hasWebp(photoRes788w) and hasWebp(photoRes1576w) %}
+        <source type="image/webp" media="(min-width: 1024px) and (max-width: 1440px)" srcset="{{ photoRes788w|webp }} {{ photo788wWidth }}w, {{ photoRes1576w|webp }} {{ photo1576wWidth }}w">
+    {% endif %}
+        <source media="(min-width: 1024px) and (max-width: 1440px)" srcset="{{ photoRes788w }} {{ photo788wWidth }}w, {{ photoRes1576w }} {{ photo1576wWidth }}w">
+    {% if hasWebp(photoRes544w) and hasWebp(photoRes1088w) %}
+        <source type="image/webp" media="(min-width: 768px) and (max-width: 1023px)" srcset="{{ photoRes544w|webp }} {{ photo544wWidth }}w, {{ photoRes1088w|webp }} {{ photo1088Width }}w">
+    {% endif %}
+        <source media="(min-width: 768px) and (max-width: 1023px)" srcset="{{ photoRes544w }} {{ photo544wWidth }}w, {{ photoRes1088w }} {{ photo1088Width }}w">
+    {% if hasWebp(photoRes286w) and hasWebp(photoRes572w) %}
+        <source type="image/webp" media="(max-width: 767px)" srcset="{{ photoRes286w|webp }} {{ photo286wWidth }}w, {{ photoRes572w|webp }} {{ photo572wWidth }}w">
+    {% endif %}
+        <source media="(max-width: 767px)" srcset="{{ photoRes286w }} {{ photo286wWidth }}w, {{ photoRes572w}} {{ photo572wWidth }}w">
+        <img src="{{ photoRes1024w }}" width="{{ photo1024wWidth }}" height="{{ photo1024wHeight }}" alt="">
+    </picture>
+{% endif %}
+</div>
+<div class="slider-service__header">
+    <div class="slider-service__heading">{{ item.title }}</div>
+</div>
+<div class="slider-service__main">
+    <div class="slider-service__descript">
+        <div class="slider-service__descript-inner">{{ item.description|raw }}</div>
+    </div>
+    <div class="slider-service__controls">
+        <div class="slider-service__controls-inner">
+            <a class="btn btn--size-l btn--var-invert" href="{{ item.link }}">
+                <div class="btn__text">{{ item.button_label }}</div>
+                <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-arrow-link"></use>
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="slider-service__aside">
+    <div class="slider-service__aside-inner">
+        <div class="slider-service__aside-heading">{{ item.stat_num }}</div>
+        <div class="slider-service__aside-descript">{{ item.stat_text|raw }}</div>
+    </div>
+</div>

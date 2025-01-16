@@ -1,0 +1,10 @@
+name: ServiceController
+form: $/cedro/plumeria/models/service/fields.yaml
+modelClass: Cedro\Plumeria\Models\Service
+defaultRedirect: cedro/plumeria/servicecontroller
+create:
+    redirect: 'cedro/plumeria/servicecontroller/update/:id'
+    redirectClose: cedro/plumeria/servicecontroller
+update:
+    redirect: cedro/plumeria/servicecontroller
+    redirectClose: cedro/plumeria/servicecontroller

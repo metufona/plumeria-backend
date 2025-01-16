@@ -1,0 +1,22 @@
+{% set sloganPicWidth = 220 %}
+{% set sloganPicHeight = 320 %}
+
+{% set sloganPicRes = 'about-slogan.jpg'|media|resize(sloganPicWidth, sloganPicHeight, { mode: 'crop' }) %}
+{% set sloganPicRes2x = 'about-slogan.jpg'|media|resize(sloganPicWidth * 2, sloganPicHeight * 2, { mode: 'crop' }) %}
+<section class="slogan-section">
+    <div class="width">
+        <div class="slogan-section__box">
+            <picture class="picture slogan-section__pic">
+            {% if hasWebp(sloganPicRes) and hasWebp(sloganPicRes2x) %}
+                <source type="image/webp" srcset="{{ sloganPicRes|webp }}, {{ sloganPicRes2x|webp }} 2x">
+            {% endif %}
+                <img class="slogan-section__img" src="{{ sloganPicRes }}" srcset="{{ sloganPicRes2x }} 2x" width="{{ sloganPicWidth }}" height="{{ sloganPicHeight }}" alt="" loading="lazy">
+            </picture>
+            <p class="slogan-section__text" data-fade-in-up>{% content "about/slogan-text.htm" %}</p>
+            <svg class="icn slogan-section__icon" width="56" height="56" aria-hidden="true" role="img">
+                <use href="#icn-decor-7"></use>
+            </svg>
+            <h2 class="slogan-section__title" data-fade-in-up>{% content "about/slogan-title.htm" %}</h2>
+        </div>
+    </div>
+</section>

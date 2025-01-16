@@ -1,0 +1,14 @@
+columns:
+    title:
+        label: Title
+        type: text
+        searchable: true
+    type:
+        label: Type
+        type: text
+    active:
+        label: Active
+        type: switch
+    order:
+        label: Order
+        type: number

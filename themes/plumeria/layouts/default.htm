@@ -17,17 +17,18 @@ function onStart()
 <html lang="{{ this.site.locale }}">
 <head>
     {% partial 'head/meta' %}
+    {% placeholder preloader %}
     {% partial 'head/links' %}
     {% partial 'head/scripts' %}
 </head>
-<body>
+<body class="{% placeholder body_extra_classes %}">
 <noscript>
     <div class="noscript">{{ 'Для полноценной работы сайта, необходимо включить JavaScript!'|_ }}</div>
 </noscript>
-{% partial 'body/sprite-insertion-script.htm' %}
-<div class="page page--padding">
+{% partial 'body/sprite-insertion-script' %}
+<div class="page {% placeholder div_page_extra_classes %}">
     <div class="page__core">
-        <header class="header header--invert header--bg" id="header">
+        <header class="header {% placeholder header_extra_classes %}" id="header">
             <div class="width">
                 <div class="header__core">
                     {% partial 'header/logo' %}

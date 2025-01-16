@@ -21,3 +21,12 @@ v1.0.7:
 v1.0.8:
     - 'Drop table cedro_plumeria_users'
     - builder_table_delete_cedro_plumeria_users.php
+v1.0.9:
+    - 'Created table cedro_plumeria_services'
+    - builder_table_create_cedro_plumeria_services.php
+v1.0.10:
+    - 'Updated table cedro_plumeria_services'
+    - builder_table_update_cedro_plumeria_services.php
+v1.0.11:
+    - 'Created table cedro_plumeria_subscribers'
+    - builder_table_create_cedro_plumeria_subscribers.php

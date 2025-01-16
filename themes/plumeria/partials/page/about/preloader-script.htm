@@ -1,0 +1,68 @@
+<script>
+    const textCursor = document.querySelector('.js-cursor-page .cursor__text')
+    const cursor = document.querySelector('.js-cursor-page')
+
+    let timeStart
+    let state = 0
+
+    Pace.on('progress', (progress) => {
+        const initProgress = Math.floor(progress)
+        const sectionPreload = document.querySelector('.js-about-preloader')
+
+        if (state === 0) {
+            timeStart = Date.now()
+
+            setTimeout(() => {
+                document.body.classList.add('preloader-start')
+            }, 1000)
+
+            state = 1
+        }
+        if (initProgress > 30 && (state === 1)) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>{{ 'загрузка'|_ }}</span><span>${initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 66)
+                sectionPreload?.classList.add('is-anim')
+            }, 2000 - diff)
+
+            state = 2
+        }
+        if (initProgress > 60 && (state === 2)) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>{{ 'загрузка'|_ }}</span><span>${initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 90)
+            }, 4500 - diff)
+
+            state = 3
+        }
+        if (initProgress > 90 && (state === 3)) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>{{ 'листай'|_ }}</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 100)
+                document.body.classList.remove('no-css')
+            }, 6500 - diff)
+
+            state = 4
+        }
+    })
+
+    Pace.on('done', () => {
+        const diff = Date.now() - timeStart
+        window.lenis?.start()
+        const isTouchDevice = !!('ontouchstart' in window || navigator.maxTouchPoints)
+
+        setTimeout(() => {
+            document.body.classList.remove('preloading')
+            document.querySelector('.js-about-preloader')?.classList.add('is-hidden-preloader')
+            if (isTouchDevice) {
+                cursor?.classList.add('is-hidden')
+            }
+        }, 7000 - diff)
+    })
+</script>

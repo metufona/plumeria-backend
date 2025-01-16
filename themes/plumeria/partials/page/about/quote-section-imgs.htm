@@ -1,0 +1,15 @@
+{% set picWidth = 320 %}
+{% set picHeight = 380 %}
+<div class="print-section__imgs" data-print-scroll>
+{% for i in 1..3 %}
+    {% set picName = 'about-quote-' ~ i ~ '.jpg' %}
+    {% set picRes = picName|media|resize(picWidth, picHeight, { mode: 'crop' }) %}
+    {% set picRes2x = picName|media|resize(picWidth * 2, picHeight * 2, { mode: 'crop' }) %}
+    <picture class="picture print-section__pic">
+    {% if hasWebp(picRes) and hasWebp(picRes2x) %}
+        <source type="image/webp" srcset="{{ picRes|webp }}, {{ picRes2x|webp }} 2x">
+    {% endif %}
+        <img class="print-section__img" src="{{ picRes }}" srcset="{{ picRes2x }} 2x" width="{{ picWidth }}" height="{{ picHeight }}" alt="" loading="lazy">
+    </picture>
+{% endfor %}
+</div>

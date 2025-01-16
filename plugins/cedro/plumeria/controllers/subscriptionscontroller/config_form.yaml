@@ -1,0 +1,10 @@
+name: SubscriptionsController
+form: $/cedro/plumeria/models/subscriber/fields.yaml
+modelClass: Cedro\Plumeria\Models\Subscriber
+defaultRedirect: cedro/plumeria/subscriptionscontroller
+create:
+    redirect: 'cedro/plumeria/subscriptionscontroller/update/:id'
+    redirectClose: cedro/plumeria/subscriptionscontroller
+update:
+    redirect: cedro/plumeria/subscriptionscontroller
+    redirectClose: cedro/plumeria/subscriptionscontroller

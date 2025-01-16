@@ -1,8 +1,15 @@
+{% set photoWidth = 336 %}
+{% set photoHeight = 386 %}
+
+{% set photoResPath = item.photo.getPath()|resize(photoWidth, photoHeight, { mode: 'portrait' }) %}
+{% set photoRes2xPath = item.photo.getPath()|resize(photoWidth * 2, photoHeight * 2, { mode: 'portrait' }) %}
 <div class="team-section__elem">
-    <picture class="picture team-section__img-pic" data-team-photo="{{ index }}"><img
-        class="team-section__img" src="{{ item.photo.getPath() }}"
-        width="336" height="386"
-        alt="" loading="lazy"></picture>
+    <picture class="picture team-section__img-pic" data-team-photo="{{ index }}">
+    {% if hasWebp(photoResPath) and hasWebp(photoRes2xPath) %}
+        <source type="image/webp" srcset="{{ photoResPath|webp }}, {{ photoRes2xPath|webp }} 2x">
+    {% endif %}
+        <img class="team-section__img" src="{{ photoResPath }}" srcset="{{ photoRes2xPath }} 2x" width="{{ photoWidth }}" height="{{ photoHeight }}" alt="{{ item.name }}" loading="lazy">
+    </picture>
     <div class="team-section__info team-section__info--mobile">
         <div class="team-section__name">{{ item.name }}</div>
         <div class="team-section__text">{{ item.position }}</div>

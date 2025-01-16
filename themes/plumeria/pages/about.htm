@@ -1,0 +1,28 @@
+url = "/about"
+layout = "default"
+title = "О компании"
+[teamlist]
+[servicesSlider]
+
+[viewBag]
+localeTitle[en] = "About"
+==
+{% put body_extra_classes = 'preloading no-css' %}
+
+{% put preloader %}
+    {% partial 'head/preloading' %}
+{% endput %}
+
+<main class="about-page page__main">
+    {% partial 'page/preloader-cursor' %}
+    {% partial 'page/about/preloader-script' %}
+    {% partial 'page/about/screen-section.htm' %}
+    <div class="about-page__content js-about-content">
+        {% partial 'page/about/quote-section' %}
+        {% partial 'page/about/slogan-section' %}
+        {% partial 'page/about/features-section' %}
+        {% component 'teamlist' dataAnimation='header-invert' showTeamPhoto=true %}
+        {% partial 'page/service-section' %}
+        {% partial 'page/about/subscribe-section' %}
+    </div>
+</main>

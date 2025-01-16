@@ -1,0 +1,29 @@
+<style>
+    body.preloading {
+        height: 100vh !important;
+        overflow: hidden;
+    }
+
+    body.no-css {
+        background-color: #1c2436;
+    }
+
+    .no-css header {
+        opacity: 0;
+    }
+
+    .no-css .section-hero__aside {
+        opacity: 0;
+    }
+
+    .section-hero__audio-msg {
+        width: 100%;
+        max-width: rem(280);
+        text-transform: uppercase;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: opacity 0.5s ease-out, transform 0.3s ease-out;
+    }
+</style>
+<script src="{{ 'assets/js/pace.min.js'|theme }}"></script>

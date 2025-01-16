@@ -1,0 +1,30 @@
+<section class="about-screen js-about-preloader js-cursor-section">
+    <div class="about-preloader">
+        <div class="width about-preloader__width">
+            <div class="about-preloader__main">
+                <div class="about-preloader__title about-screen__title">
+                    <div class="about-preloader__title-under">
+                        {% partial 'page/about/preloader-title-under-icons' %}
+                    </div>
+                    <div class="about-preloader__title-over">
+                        {% partial 'page/about/preloader-title-over-icons' %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="width about-screen__width">
+        <div class="about-screen__title">
+            {% partial 'page/about/screen-title-icons' %}
+        </div>
+        <div class="about-screen__icon">
+            {% partial 'page/about/screen-icon' %}
+        </div>
+        <div class="about-screen__info-box">
+            {% component 'contenteditor' file='about/h1_title.htm' fixture='h1' class='about-screen__info' %}
+        </div>
+        <picture class="picture about-screen__video-box">
+            <img class="about-screen__video" src="{{ 'about.webp'|media }}" srcset="{{ 'about@2x.webp'|media }} 2x" width="1920" height="1024" alt="" loading="lazy">
+        </picture>
+    </div>
+</section>

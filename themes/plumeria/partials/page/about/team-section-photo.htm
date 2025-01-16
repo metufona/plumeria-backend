@@ -1,0 +1,22 @@
+{% set picWidth = 1920 %}
+{% set picHeight = 864 %}
+{% set mobPicWidth = 375 %}
+{% set mobPicHeight = 320 %}
+
+{% set picRes = 'about-team.jpg'|media|resize(picWidth, picHeight, { mode: 'landscape' }) %}
+{% set picRes2x = 'about-team.jpg'|media|resize(picWidth * 2, picHeight * 2, { mode: 'landscape' }) %}
+{% set mobPicRes = 'about-team-mob.jpg'|media|resize(mobPicWidth, mobPicHeight, { mode: 'landscape' }) %}
+{% set mobPicRes2x = 'about-team-mob.jpg'|media|resize(mobPicWidth * 2, mobPicHeight * 2, { mode: 'landscape' }) %}
+
+<div class="info-section info-section__team" data-scale-block="trigger">
+    <picture class="picture info-section__team-pic" data-scale-block="scale">
+    {% if hasWebp(mobPicRes) and hasWebp(mobPicRes2x) %}
+        <source type="image/webp" media="(max-width:620px)" srcset="{{ mobPicRes|webp }}, {{ mobPicRes2x|webp }} 2x">
+    {% endif %}
+        <source type="image/jpg" media="(max-width:620px)" srcset="{{ mobPicRes }}, {{ mobPicRes2x }} 2x">
+    {% if hasWebp(picRes) and hasWebp(picRes2x) %}
+        <source type="image/webp" srcset="{{ picRes|webp }}, {{ picRes2x|webp }} 2x">
+    {% endif %}
+        <img class="info-section__team-img" src="{{ picRes }}" srcset="{{ picRes2x }} 2x" width="{{ picWidth }}" height="{{ picHeight }}" alt="" loading="lazy">
+    </picture>
+</div>

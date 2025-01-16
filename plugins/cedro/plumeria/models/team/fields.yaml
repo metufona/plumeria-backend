@@ -23,6 +23,7 @@ fields:
         span: auto
         type: fileupload
     active:
+        default: 1
         label: Active
         span: auto
         type: switch

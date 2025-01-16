@@ -1,0 +1,25 @@
+{% if __SELF__.items %}
+<div class="section-service__slider">
+    <div class="width">
+        <div class="slider-service js-slider-service">
+            <div class="slider-service__slides">
+            {% for item in __SELF__.items %}
+                {% if loop.first %}
+                <div class="slider-service__slide is-active">
+                {% else %}
+                <div class="slider-service__slide">
+                {% endif %}
+                {% if item.type == 'sell' %}
+                    {% partial __SELF__ ~ "::sell" item=item %}
+                {% elseif item.type == 'rent' %}
+                    {% partial __SELF__ ~ "::rent" item=item %}
+                {% elseif item.type == 'management' %}
+                    {% partial __SELF__ ~ "::management" item=item %}
+                {% endif %}
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}

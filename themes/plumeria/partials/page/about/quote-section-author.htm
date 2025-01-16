@@ -1,0 +1,16 @@
+<div class="print-section__author author">
+    {% set authorPhotoSize = 48 %}
+    {% set authorPhotoSize2x = authorPhotoSize * 2 %}
+    {% set authorPhotoRes = 'quote-author-photo.jpg'|media|resize(authorPhotoSize, authorPhotoSize, { mode: 'crop'	}) %}
+    {% set authorPhotoRes2x = 'quote-author-photo.jpg'|media|resize(authorPhotoSize2x, authorPhotoSize2x, { mode: 'crop' }) %}
+    <picture class="picture author__pic">
+        {% if hasWebp(authorPhotoRes) and hasWebp(authorPhotoRes2x) %}
+        <source type="image/webp" srcset="{{ authorPhotoRes|webp }}, {{ authorPhotoRes2x|webp }} 2x">
+        {% endif %}
+        <img class="author__img" src="{{ authorPhotoRes }}" srcset="{{ authorPhotoRes2x }} 2x" width="{{ authorPhotoSize }}" height="48" alt="" loading="lazy">
+    </picture>
+    <cite class="author__box">
+        {% component 'contenteditor' file='about/quote-author-name.htm' fixture='div' class='author__name' %}
+        {% component 'contenteditor' file='about/quote-author-position.htm' fixture='div' class='author__text' %}
+    </cite>
+</div>

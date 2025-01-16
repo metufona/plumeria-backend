@@ -4,3 +4,7 @@ url = "/"
 layout = "default"
 meta_title = "Главная"
 ==
+{% put body_extra_classes = 'preloading no-css' %}
+{% put preloader %}
+    {% partial 'head/preloading' %}
+{% endput %}

@@ -1,0 +1,11 @@
+fields:
+    email:
+        label: Email
+        span: auto
+        readOnly: 1
+        required: 1
+        type: email
+    created_at:
+        label: 'Creation Datetime'
+        span: auto
+        type: text

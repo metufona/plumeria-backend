@@ -1,0 +1,9 @@
+columns:
+    email:
+        label: E-Mail
+        type: text
+        searchable: true
+    created_at:
+        label: 'Creation Datetime'
+        type: datetime
+        format: 'd.m.Y H:i'

@@ -1,0 +1,15 @@
+<section class="print-section js-printed" data-animation="header-invert">
+    <div class="width">
+        <div class="print-section__grid">
+            <div class="print-section__left">
+                <blockquote class="print-section__blockquote">
+                    <p class="print-section__title" data-print-text>{% content 'about/quote-text.htm' %}</p>
+                    {% partial 'page/about/quote-section-author' %}
+                </blockquote>
+            </div>
+            <div class="print-section__right">
+                {% partial 'page/about/quote-section-imgs' %}
+            </div>
+        </div>
+    </div>
+</section>

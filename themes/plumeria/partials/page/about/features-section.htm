@@ -1,0 +1,23 @@
+<section class="data-section data-section--width" data-animation="header-invert">
+    <div class="width data-section__width">
+        <div class="data-section__head">
+            {% set infoBadgeClasses = 'tag tag--var-black tag--size-l data-section__tag' %}
+            {% component 'contenteditor' file='about/features-info-badge.htm' fixture='span' class=infoBadgeClasses %}
+            {% component 'contenteditor' file='about/features-info-text.htm' fixture='p' class='data-section__info' %}
+        </div>
+        <div class="data-section__list js-animation-list" data-animation-list="0.2">
+            <div class="data-section__elem">
+                <div class="data-section__title" data-fade-in-up>{% content 'about/feature1-title.htm' %}</div>
+                <div class="data-section__text" data-fade-in-up>{% content 'about/feature1-text.htm' %}</div>
+            </div>
+            <div class="data-section__elem js-animation-slow">
+                <div class="data-section__title" data-fade-in-up>{% content 'about/feature2-title.htm' %}</div>
+                <div class="data-section__text" data-fade-in-up>{% content 'about/feature2-text.htm' %}</div>
+            </div>
+            <div class="data-section__elem">
+                <div class="data-section__title" data-fade-in-up>{% content 'about/feature3-title.htm' %}</div>
+                <div class="data-section__text" data-fade-in-up>{% content 'about/feature3-text.htm' %}</div>
+            </div>
+        </div>
+    </div>
+</section>

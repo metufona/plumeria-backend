@@ -18,6 +18,14 @@ navigation:
                 label: FAQ
                 url: cedro/plumeria/faqcontroller
                 icon: icon-question
+            service:
+                label: Services
+                url: cedro/plumeria/servicecontroller
+                icon: icon-list
+            subscriptions:
+                label: Subscriptions
+                url: cedro/plumeria/subscriptionscontroller
+                icon: icon-subscript
             side-menu-item:
                 label: Team
                 url: cedro/plumeria/teamcontroller

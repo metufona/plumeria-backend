@@ -1,0 +1,194 @@
+<section class="section-service">
+    <div class="section-service__header">
+        {% component 'contenteditor' file='about/our-services-badge.htm' fixture='span' class='tag tag--var-light tag--size-l' %}
+        {% component 'contenteditor' file='about/our-services-desc.htm' fixture='div' class='section-service__descript' %}
+    </div>
+    <div class="section-service__slider">
+        <div class="width">
+            <div class="slider-service js-slider-service">
+                <div class="slider-service__slides">
+                    <div class="slider-service__slide is-active">
+                        <div class="slider-service__petals">
+                            <div class="slider-service__petals-item">
+                                <picture>
+                                    <source type="image/webp"
+                                            srcset="./img/content/service/3-151w.webp 151w, ./img/content/service/3-302w.webp 302w">
+                                    <source type="image/jpg"
+                                            srcset="./img/content/service/3-151w.jpg 151w, ./img/content/service/3-302w.jpg 302w">
+                                    <img src="./img/content/service/1-151w.jpg" width="151"
+                                         height="151" alt="">
+                                </picture>
+                            </div>
+                            <div
+                                class="slider-service__petals-item slider-service__petals-item--lg">
+                                <picture>
+                                    <source type="image/webp"
+                                            srcset="./img/content/service/2-804w.webp 804w, ./img/content/service/2-1608w.webp 1608w">
+                                    <source type="image/jpg"
+                                            srcset="./img/content/service/2-804w.jpg 804w, ./img/content/service/2-1608w.jpg 1608w">
+                                    <img src="./img/content/service/1-804w.jpg" width="804"
+                                         height="731" alt="">
+                                </picture>
+                            </div>
+                        </div>
+                        <div class="slider-service__header">
+                            {% component 'contenteditor' file='about/service-sell-title.htm' fixture='div' class='slider-service__heading' %}
+                        </div>
+                        <div class="slider-service__main">
+                            <div class="slider-service__descript">
+                                {% component 'contenteditor' file='about/service-sell-desc.htm' fixture='div' class='slider-service__descript-inner' %}
+                            </div>
+                            <div class="slider-service__controls">
+                                <div class="slider-service__controls-inner">
+                                    <a class="btn btn--size-l btn--var-invert" href="#">
+                                        <div class="btn__text">{{ 'смотреть объекты'|_ }}</div>
+                                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                                            <use href="#icn-arrow-link"></use>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-service__aside">
+                            <div class="slider-service__aside-inner">
+                                <div class="slider-service__aside-heading"></div>
+                                <div class="slider-service__aside-descript"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-service__slide">
+                        <div class="slider-service__cards">
+                            <div class="slider-service__card">
+                                <div class="card-photo">
+                                    <div class="card-photo__img">
+                                        <picture>
+                                            <source type="image/webp"
+                                                    srcset="./img/content/card-photo/1-260w.webp 260w, ./img/content/card-photo/1-520w.webp 520w">
+                                            <source type="image/jpg"
+                                                    srcset="./img/content/card-photo/1-260w.jpg 260w, ./img/content/card-photo/1-520w.jpg 520w">
+                                            <img src="./img/content/card-photo/1-260w.jpg"
+                                                 width="260" height="260" alt="">
+                                        </picture>
+                                    </div>
+                                    {% component 'contenteditor' file='about/service-sell-first-object-name.htm' fixture='div' class='card-photo__name' %}
+                                    {% component 'contenteditor' file='about/service-sell-first-object-price.htm' fixture='div' class='card-photo__price' %}
+                                </div>
+                            </div>
+                            <div class="slider-service__card">
+                                <div class="card-photo">
+                                    <div class="card-photo__img">
+                                        <picture>
+                                            <source type="image/webp"
+                                                    srcset="./img/content/card-photo/1-260w.webp 260w, ./img/content/card-photo/1-520w.webp 520w">
+                                            <source type="image/jpg"
+                                                    srcset="./img/content/card-photo/1-260w.jpg 260w, ./img/content/card-photo/1-520w.jpg 520w">
+                                            <img src="./img/content/card-photo/1-260w.jpg"
+                                                 width="260" height="260" alt="">
+                                        </picture>
+                                    </div>
+                                    {% component 'contenteditor' file='about/service-sell-second-object-name.htm' fixture='div' class='card-photo__name' %}
+                                    {% component 'contenteditor' file='about/service-sell-second-object-price.htm' fixture='div' class='card-photo__price' %}
+                                </div>
+                            </div>
+                            <div class="slider-service__card">
+                                <div class="card-photo">
+                                    <div class="card-photo__img">
+                                        <picture>
+                                            <source type="image/webp"
+                                                    srcset="./img/content/card-photo/1-260w.webp 260w, ./img/content/card-photo/1-520w.webp 520w">
+                                            <source type="image/jpg"
+                                                    srcset="./img/content/card-photo/1-260w.jpg 260w, ./img/content/card-photo/1-520w.jpg 520w">
+                                            <img src="./img/content/card-photo/1-260w.jpg"
+                                                 width="260" height="260" alt="">
+                                        </picture>
+                                    </div>
+                                    {% component 'contenteditor' file='about/service-sell-third-object-name.htm' fixture='div' class='card-photo__name' %}
+                                    {% component 'contenteditor' file='about/service-sell-third-object-price.htm' fixture='div' class='card-photo__price' %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-service__header">
+                            {% component 'contenteditor' file='about/service-rent-title.htm' fixture='div' class='slider-service__heading' %}
+                        </div>
+                        <div class="slider-service__main">
+                            <div class="slider-service__descript">
+                                {% component 'contenteditor' file='about/service-rent-desc.htm' fixture='div' class='slider-service__descript-inner' %}
+                            </div>
+                            <div class="slider-service__controls">
+                                <div class="slider-service__controls-inner"><a
+                                    class="btn btn--size-l btn--var-invert" href="#">
+                                    <div class="btn__text">смотреть объекты</div><svg
+                                    class="icn btn__icn" width="16" height="16"
+                                    aria-hidden="true" role="img">
+                                    <use href="#icn-arrow-link"></use>
+                                </svg>
+                                </a></div>
+                            </div>
+                        </div>
+                        <div class="slider-service__aside">
+                            <div class="slider-service__aside-inner">
+                                {% component 'contenteditor' file='about/service-rent-stat-num.htm' fixture='div' class='slider-service__aside-heading' %}
+                                {% component 'contenteditor' file='about/service-rent-stat-text.htm' fixture='div' class='slider-service__aside-descript' %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-service__slide">
+                        <div class="slider-service__img">
+                            <picture>
+                                <source type="image/webp" media="(min-width: 1441px)"
+                                        srcset="./img/content/service/1-1024w.webp 1024w, ./img/content/service/1-2048w.webp 2048w">
+                                <source type="image/jpg" media="(min-width: 1441px)"
+                                        srcset="./img/content/service/1-1024w.jpg 1024w, ./img/content/service/1-2048w.jpg 2048w">
+                                <source type="image/webp"
+                                        media="(min-width: 1024px) and (max-width: 1440px)"
+                                        srcset="./img/content/service/1-788w.webp 788w, ./img/content/service/1-1576w.webp 1576w">
+                                <source type="image/jpg"
+                                        media="(min-width: 1024px) and (max-width: 1440px)"
+                                        srcset="./img/content/service/1-788w.jpg 788w, ./img/content/service/1-1576w.jpg 1576w">
+                                <source type="image/webp"
+                                        media="(min-width: 768px) and (max-width: 1023px)"
+                                        srcset="./img/content/service/1-544w.webp 544w, ./img/content/service/1-1088w.webp 1088w">
+                                <source type="image/jpg"
+                                        media="(min-width: 768px) and (max-width: 1023px)"
+                                        srcset="./img/content/service/1-544w.jpg 544w, ./img/content/service/1-1088w.jpg 1088w">
+                                <source type="image/webp" media="(max-width: 767px)"
+                                        srcset="./img/content/service/1-286w.webp 286w, ./img/content/service/1-572w.webp 572w">
+                                <source type="image/jpg" media="(max-width: 767px)"
+                                        srcset="./img/content/service/1-286w.jpg 286w, ./img/content/service/1-572w.jpg 572w">
+                                <img src="./img/content/service/1-1024w.jpg" width="1024"
+                                     height="1024" alt="">
+                            </picture>
+                        </div>
+                        <div class="slider-service__header">
+                            <div class="slider-service__heading">управление</div>
+                        </div>
+                        <div class="slider-service__main">
+                            <div class="slider-service__descript">
+                                <div class="slider-service__descript-inner">Берем на себя все заботы
+                                    о недвижимости на Пхукете и обеспечиваем максимальный доход от
+                                    ваших инвестиций из любой точки</div>
+                            </div>
+                            <div class="slider-service__controls">
+                                <div class="slider-service__controls-inner"><a
+                                    class="btn btn--size-l btn--var-invert" href="#">
+                                    <div class="btn__text">подробнее</div><svg
+                                    class="icn btn__icn" width="16" height="16"
+                                    aria-hidden="true" role="img">
+                                    <use href="#icn-arrow-link"></use>
+                                </svg>
+                                </a></div>
+                            </div>
+                        </div>
+                        <div class="slider-service__aside">
+                            <div class="slider-service__aside-inner">
+                                <div class="slider-service__aside-heading">23</div>
+                                <div class="slider-service__aside-descript">опытных сотрудника
+                                    в&nbsp;команде</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
