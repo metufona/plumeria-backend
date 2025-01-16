@@ -6,6 +6,7 @@ use Cedro\Plumeria\Components\AboutTeamList;
 use Cedro\Plumeria\Components\CurrencyPicker;
 use Cedro\Plumeria\Components\FaqList;
 use Cedro\Plumeria\Components\ServicesSlider;
+use Cedro\Plumeria\Components\SubscriptionForm;
 use Cedro\Plumeria\Components\Teamlist;
 use System\Classes\PluginBase;
 
@@ -37,6 +38,7 @@ class Plugin extends PluginBase
             CurrencyPicker::class => 'currencyPicker',
             FaqList::class => 'faqList',
             ServicesSlider::class => 'servicesSlider',
+            SubscriptionForm::class => 'subscriptionForm',
             Teamlist::class => 'teamlist',
         ];
     }

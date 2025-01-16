@@ -1,7 +1,10 @@
-<?php namespace Cedro\Plumeria\Models;
+<?php
+
+namespace Cedro\Plumeria\Models;
 
 use Cedro\Plumeria\Classes\ActiveScopeTrait;
 use Model;
+use RainLab\Translate\Behaviors\TranslatableModel;
 
 /**
  * Model
@@ -9,6 +12,22 @@ use Model;
 class Service extends Model
 {
     use ActiveScopeTrait;
+
+    public $implement = [
+        TranslatableModel::class
+    ];
+
+    public array $translatable = [
+        'title',
+        'description',
+        'stat_num',
+        'stat_text',
+        'link',
+        'button_label',
+        'object1_name',
+        'object2_name',
+        'object3_name',
+    ];
 
     public $timestamps = false;
 

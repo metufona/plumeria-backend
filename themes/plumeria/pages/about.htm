@@ -3,6 +3,7 @@ layout = "default"
 title = "О компании"
 [teamlist]
 [servicesSlider]
+[subscriptionForm]
 
 [viewBag]
 localeTitle[en] = "About"
@@ -23,6 +24,6 @@ localeTitle[en] = "About"
         {% partial 'page/about/features-section' %}
         {% component 'teamlist' dataAnimation='header-invert' showTeamPhoto=true %}
         {% partial 'page/service-section' %}
-        {% partial 'page/about/subscribe-section' %}
+        {% component 'subscriptionForm' %}
     </div>
 </main>

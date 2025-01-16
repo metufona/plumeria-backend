@@ -1,6 +1,10 @@
-<?php namespace Cedro\Plumeria\Components;
+<?php
+
+namespace Cedro\Plumeria\Components;
 
 use Cms\Classes\ComponentBase;
+use ValidationException;
+use Validator;
 
 /**
  * SubscriptionForm Component
@@ -23,5 +27,21 @@ class SubscriptionForm extends ComponentBase
     public function defineProperties()
     {
         return [];
+    }
+
+    public function onFormSubmit()
+    {
+        $data = post();
+
+        $validation = Validator::make($data, ['email' => 'required|email|unique:cedro_plumeria_subscribers']);
+
+        if ($validation->fails()) {
+            throw new ValidationException($validation);
+        }
+
+        return [
+            'status' => 'ok',
+            'message' => 'Ответ от сервера'
+        ];
     }
 }

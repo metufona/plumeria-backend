@@ -1,3 +1,59 @@
-<p>This is the default markup for component SubscriptionForm</p>
-
-<small>You can delete this file if you want</small>
+<div class="section-subscribe section-subscribe--scalle js-about-subscribe" data-animation="header-invert">
+    <div class="width">
+        <div class="section-subscribe__body">
+            <div class="section-subscribe__petals" data-animation-list>
+                {% partial __SELF__ ~ "::petal-picture" mediaFile='petal_1.png' width=173 height=175 resizeMode = 'crop' containerAttr='js-animation-slow' %}
+                {% partial __SELF__ ~ "::petal-picture" mediaFile='petal_2.png' width=138 height=140 resizeMode = 'crop' containerAttr='' %}
+                {% partial __SELF__ ~ "::petal-picture" mediaFile='petal_3.png' width=102 height=98 resizeMode = 'crop' containerAttr='' %}
+            </div>
+            <div class="section-subscribe__heading" data-fade-in-up>{{ 'Узнавайте о новых объектах быстрее остальных'|_ }}</div>
+            <div class="section-subscribe__form">
+                <form class="form-subscribe" data-handler="{{ __SELF__ ~ '::onFormSubmit' }}" data-form="form-subscribe" method="post">
+                    <div class="input-main js-input-reset input-main--second" data-parent>
+                        <div class="input-main__field">
+                            <input class="input-main__input" type="text" placeholder="{{ 'ваш e-mail'|_ }}">
+                            <div class="input-main__controls">
+                                <div class="input-main__control">
+                                    <div class="input-main__control-inner">
+                                        <div class="input-main__control-btn">
+                                            <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                                <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                    <use href="#icn-close"></use>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-main__aside">
+                            <div class="input-main__error">
+                                <div class="input-main__error-inner">
+                                    <span class="input-main__error-text"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn--size-l btn--var-primary form-subscribe__btn" type="button" data-toast="trigger" data-toast-text="{{ 'Вы успешно подписались на&amp;nbsp;рассылку PLUMERIA'|_ }}">
+                        <div class="btn__text">{{ 'подписаться'|_ }}</div>
+                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-arrow-link"></use>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const handler = document.querySelector('.form-subscribe').dataset.handler;
+    oc.request('.form-subscribe', handler, {
+        success: function(data) {
+            console.log(data);
+        },
+        error: function(data) {
+            console.log(data);
+        }
+    });
+</script>

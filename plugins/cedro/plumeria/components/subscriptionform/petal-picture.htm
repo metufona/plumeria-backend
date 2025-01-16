@@ -1,0 +1,13 @@
+<div class="section-subscribe__petals-item {{ containerAttr }}" aria-hidden="true">
+    {% set width2x = width * 2 %}
+    {% set height2x = height * 2 %}
+    {% set petalPicRes = mediaFile|media|resize(width, height, { mode: resizeMode }) %}
+    {% set petalPicRes2x = mediaFile|media|resize(width * 2, height * 2, { mode: resizeMode }) %}
+    <picture>
+    {% if hasWebp(petalPicRes) and hasWebp(petalPicRes2x) %}
+        <source type="image/webp" srcset="{{ petalPicRes|webp }} {{ width }}w, {{ petalPicRes2x|webp }} {{ width2x }}w">
+    {% endif %}
+        <source type="image/png" srcset="{{ petalPicRes }} {{ width }}w, {{ petalPicRes2x }} {{ width2x }}w">
+        <img src="{{ petalPicRes }}" width="{{ width }}" height="{{ height }}" alt="">
+    </picture>
+</div>

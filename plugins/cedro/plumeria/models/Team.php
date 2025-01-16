@@ -1,13 +1,24 @@
-<?php namespace Cedro\Plumeria\Models;
+<?php
 
-use Model;
+namespace Cedro\Plumeria\Models;
+
 use Cedro\Plumeria\Classes\ActiveScopeTrait;
+use Model;
+use RainLab\Translate\Behaviors\TranslatableModel;
+
 /**
  * Model
  */
 class Team extends Model
 {
     use ActiveScopeTrait;
+
+    public $implement = [
+        TranslatableModel::class
+    ];
+
+    public array $translatable = ['name', 'position'];
+
     /**
      * @var bool timestamps are disabled.
      * Remove this line if timestamps are defined in the database table.
