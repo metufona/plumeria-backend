@@ -1,20 +1,20 @@
 fields:
     name:
-        label: Фио
+        label: 'cedro.plumeria::lang.field.teammate_name'
         size: ''
         span: auto
         type: textarea
     position:
-        label: Должность
+        label: 'cedro.plumeria::lang.field.teammate_position'
         size: ''
         span: auto
         type: textarea
     order:
-        label: Order
+        label: 'cedro.plumeria::lang.field.order_sort'
         span: auto
         type: number
     photo:
-        label: Фото
+        label: 'cedro.plumeria::lang.field.photo'
         mode: file
         useCaption: true
         thumbOptions:

@@ -6,6 +6,6 @@ fields:
         required: 1
         type: email
     created_at:
-        label: 'Creation Datetime'
+        label: 'cedro.plumeria::lang.field.subscription_created_at'
         span: auto
         type: text

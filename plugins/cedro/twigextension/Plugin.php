@@ -29,7 +29,6 @@ class Plugin extends PluginBase
         return [
             'filters' => [
                 'digits' => fn(string $text) => preg_replace('|\D|su', '', $text),
-                'test' => fn(string $text) => $text,
                 'webp' => fn(string $uri) => (new WebpTwigHandler(storage_path()))->getWebpPath($uri),
             ],
             'functions' => [

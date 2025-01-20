@@ -50,10 +50,10 @@
     const handler = document.querySelector('.form-subscribe').dataset.handler;
     oc.request('.form-subscribe', handler, {
         success: function(data) {
-            console.log(data);
+            console.log(typeof(data));
         },
         error: function(data) {
-            console.log(data);
+            console.log(typeof(data));
         }
     });
 </script>

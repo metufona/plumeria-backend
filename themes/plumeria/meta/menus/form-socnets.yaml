@@ -1,0 +1,30 @@
+items:
+    -
+        title: Telegram
+        nesting: null
+        type: url
+        url: 'https://telegram.org/'
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '1'
+            iconID: icn-telegram
+    -
+        title: WhatsApp
+        nesting: null
+        type: url
+        url: 'https://web.whatsapp.com/'
+        code: ''
+        reference: null
+        cmsPage: null
+        replace: null
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+            iconID: icn-wats
+name: 'Социальные сети в форме'

@@ -1,15 +1,17 @@
 columns:
     name:
-        label: name
+        label: 'cedro.plumeria::lang.field.teammate_name'
         type: text
         searchable: true
+        sortable: true
     position:
-        label: position
+        label: 'cedro.plumeria::lang.field.teammate_position'
         type: text
         searchable: true
     active:
-        label: active
+        label: Active
         type: switch
     order:
-        label: Order/Sort
+        label: 'cedro.plumeria::lang.field.order_sort'
         type: number
+        sortable: true

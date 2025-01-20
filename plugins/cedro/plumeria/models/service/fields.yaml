@@ -12,11 +12,11 @@ fields:
         span: full
         type: text
     stat_num:
-        label: 'Statisctics Number'
+        label: 'cedro.plumeria::lang.field.stat_num'
         span: left
         type: text
     stat_text:
-        label: 'Statistics Note'
+        label: 'cedro.plumeria::lang.field.stat_text'
         span: right
         type: text
     link:
@@ -24,11 +24,11 @@ fields:
         span: left
         type: text
     button_label:
-        label: 'Button Label'
+        label: 'cedro.plumeria::lang.field.button_label'
         span: right
         type: text
     photo_1:
-        label: 'Photo 1'
+        label: 'cedro.plumeria::lang.field.photo_1'
         mode: image
         useCaption: true
         thumbOptions:
@@ -37,7 +37,7 @@ fields:
         span: auto
         type: fileupload
     photo_2:
-        label: 'Photo 2'
+        label: 'cedro.plumeria::lang.field.photo_2'
         mode: image
         useCaption: true
         thumbOptions:
@@ -46,7 +46,7 @@ fields:
         span: auto
         type: fileupload
     photo_3:
-        label: 'Photo 3'
+        label: 'cedro.plumeria::lang.field.photo_3'
         mode: image
         useCaption: true
         thumbOptions:
@@ -55,27 +55,27 @@ fields:
         span: full
         type: fileupload
     object1_name:
-        label: '1st object name'
+        label: 'cedro.plumeria::lang.field.object1_name'
         span: left
         type: text
     object1_price:
-        label: '1st object price'
+        label: 'cedro.plumeria::lang.field.object1_price'
         span: right
         type: text
     object2_name:
-        label: '2nd object name'
+        label: 'cedro.plumeria::lang.field.object2_name'
         span: left
         type: text
     object2_price:
-        label: '2nd object price'
+        label: 'cedro.plumeria::lang.field.object2_price'
         span: right
         type: text
     object3_name:
-        label: '3rd object name'
+        label: 'cedro.plumeria::lang.field.object3_name'
         span: left
         type: text
     object3_price:
-        label: '3rd object price'
+        label: 'cedro.plumeria::lang.field.object3_price'
         span: auto
         type: text
     active:
@@ -84,6 +84,6 @@ fields:
         default: 1
         type: switch
     order:
-        label: Order
+        label: 'cedro.plumeria::lang.field.order_sort'
         span: auto
         type: number

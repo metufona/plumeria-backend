@@ -1,0 +1,10 @@
+<div class="modal-filter__body">
+{% for site in __SELF__.sites %}
+    <a class="radio {{ this.site.code == site.code ? 'is-checked' }}" href="{{ site.url }}">
+        <div class="radio__box">
+            <div class="radio__custom-input"></div>
+            <span class="radio__title">{{ site.name|capitalize }}</span>
+        </div>
+    </a>
+{% endfor %}
+</div>

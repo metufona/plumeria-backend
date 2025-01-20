@@ -11,22 +11,26 @@ navigation:
         icon: icon-globe
         sideMenu:
             currencies:
-                label: Currencies
+                label: 'cedro.plumeria::lang.menu.currencies'
                 url: cedro/plumeria/currenciescontroller
                 icon: icon-usd
             faq:
                 label: FAQ
                 url: cedro/plumeria/faqcontroller
                 icon: icon-question
-            service:
-                label: Services
+            feedback:
+                label: 'cedro.plumeria::lang.menu.feedback'
+                url: cedro/plumeria/feedbackcontroller
+                icon: icon-mail-forward
+            services:
+                label: 'cedro.plumeria::lang.menu.services'
                 url: cedro/plumeria/servicecontroller
                 icon: icon-list
             subscriptions:
-                label: Subscriptions
+                label: 'cedro.plumeria::lang.menu.subscriptions'
                 url: cedro/plumeria/subscriptionscontroller
                 icon: icon-subscript
-            side-menu-item:
-                label: Team
+            team:
+                label: 'cedro.plumeria::lang.menu.team'
                 url: cedro/plumeria/teamcontroller
                 icon: icon-users

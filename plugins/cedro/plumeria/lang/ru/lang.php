@@ -1,7 +1,39 @@
-<?php return [
+<?php
+
+return [
     'plugin' => [
         'name' => 'Plumeria',
-        'description' => 'Plugin description.',
+        'description' => 'Плагин для работы с табличным контентом',
+    ],
+    'menu' => [
+        'currencies' => 'Валюты',
+        'feedback' => 'Обратная связь',
+        'services' => 'Услуги',
         'subscriptions' => 'Подписки',
+        'team' => 'Команда'
+    ],
+    'field' => [
+        'answer' => 'Ответ',
+        'button_label' => 'Подпись кнопки',
+        'currency_sign' => 'Символ',
+        'message' => 'Сообщение',
+        'object1_name' => 'Название 1-го объекта',
+        'object1_price' => 'Цена 1-го объекта',
+        'object2_name' => 'Название 2-го объекта',
+        'object2_price' => 'Цена 2-го объекта',
+        'object3_name' => 'Название 3-го объекта',
+        'object3_price' => 'Цена 3-го объекта',
+        'order_sort' => 'Порядок/Сортировка',
+        'phone_number' => 'Номер телефона',
+        'photo' => 'Фото',
+        'photo_1' => 'Фото 1',
+        'photo_2' => 'Фото 2',
+        'photo_3' => 'Фото 3',
+        'question' => 'Вопрос',
+        'stat_num' => 'Число блока статистики',
+        'stat_text' => 'Текст блока статистики',
+        'subscription_created_at' => 'Дата и время подписки',
+        'teammate_name' => 'Ф.И.О.',
+        'teammate_position' => 'Должность',
     ],
 ];

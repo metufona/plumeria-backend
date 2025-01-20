@@ -1,15 +1,16 @@
 columns:
     question:
-        label: Question
+        label: 'cedro.plumeria::lang.field.question'
         type: text
         searchable: true
     answer:
-        label: Answer
+        label: 'cedro.plumeria::lang.field.answer'
         type: text
         searchable: true
     order:
-        label: Order/Sort
+        label: 'cedro.plumeria::lang.field.order_sort'
         type: number
+        sortable: true
     active:
         label: Active
         type: switch

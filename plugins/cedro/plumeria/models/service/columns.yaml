@@ -9,6 +9,8 @@ columns:
     active:
         label: Active
         type: switch
+        sortable: true
     order:
-        label: Order
+        label: 'cedro.plumeria::lang.field.order_sort'
         type: number
+        sortable: true

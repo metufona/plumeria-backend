@@ -3,7 +3,7 @@ columns:
         label: Code
         type: text
     sign:
-        label: Sign
+        label: 'cedro.plumeria::lang.field.currency_sign'
         type: text
     active:
         label: Active

@@ -1,12 +1,14 @@
+{% set email = siteSetting('email') %}
+{% set phoneNumber = siteSetting('phone_number') %}
 <div class="modal-menu__contact-box">
-    <div class="modal-menu__name">Телефон</div>
-    <a class="link link--size-xs link--primary modal-menu__contact" href="tel:+70815692205">
-        <span class="link__text">(081) 569 22 05</span>
+    <div class="modal-menu__name">{{ 'Телефон'|_ }}</div>
+    <a class="link link--size-xs link--primary modal-menu__contact" href="tel:+{{ phoneNumber|digits }}">
+        <span class="link__text">{{ phoneNumber|trim('+7', side: 'left') }}</span>
     </a>
 </div>
 <div class="modal-menu__contact-box">
-    <div class="modal-menu__name">имейл</div>
-    <a class="link link--size-xs link--primary modal-menu__contact" href="mailto:sales@plumeria.com">
-        <span class="link__text">sales@plumeria.com</span>
+    <div class="modal-menu__name">{{ 'имейл'|_ }}</div>
+    <a class="link link--size-xs link--primary modal-menu__contact" href="mailto:{{ email }}">
+        <span class="link__text">{{ email }}</span>
     </a>
 </div>

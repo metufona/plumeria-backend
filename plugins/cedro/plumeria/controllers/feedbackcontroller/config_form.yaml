@@ -1,0 +1,10 @@
+name: FeedbackController
+form: $/cedro/plumeria/models/feedback/fields.yaml
+modelClass: Cedro\Plumeria\Models\Feedback
+defaultRedirect: cedro/plumeria/feedbackcontroller
+create:
+    redirect: 'cedro/plumeria/feedbackcontroller/update/:id'
+    redirectClose: cedro/plumeria/feedbackcontroller
+update:
+    redirect: cedro/plumeria/feedbackcontroller
+    redirectClose: cedro/plumeria/feedbackcontroller

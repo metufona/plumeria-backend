@@ -1,0 +1,10 @@
+{% set handler = __SELF__ ~ '::onCurrencyButtonClick' %}
+{% set dataRequestAttribute = 'data-request=' ~ handler %}
+{% for currency in currencies %}
+<a class="radio {{ currentCurrency == currency.code ? 'is-checked' : '' }}" {{ not isCurrentCurrency ? dataRequestAttribute }} data-request-data="code: '{{ currency.code }}'">
+    <div class="radio__box">
+        <div class="radio__custom-input"></div>
+        <span class="radio__title">{{ currency.code }}</span>
+    </div>
+</a>
+{% endfor %}

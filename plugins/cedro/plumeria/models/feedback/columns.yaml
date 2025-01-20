@@ -1,0 +1,18 @@
+columns:
+    created_at:
+        label: Created
+        type: datetime
+        sortable: true
+        format: 'd.m.Y H:i'
+    name:
+        label: Name
+        type: text
+        searchable: true
+    phone_number:
+        label: 'cedro.plumeria::lang.field.phone_number'
+        type: text
+        searchable: true
+    email:
+        label: E-Mail
+        type: text
+        searchable: true

@@ -1,16 +1,16 @@
 fields:
     question:
-        label: Question
+        label: 'cedro.plumeria::lang.field.question'
         size: ''
         span: full
         type: textarea
     answer:
-        label: Answer
+        label: 'cedro.plumeria::lang.field.answer'
         size: ''
         span: full
         type: textarea
     order:
-        label: Order/Sort
+        label: 'cedro.plumeria::lang.field.order_sort'
         span: auto
         type: number
     active:

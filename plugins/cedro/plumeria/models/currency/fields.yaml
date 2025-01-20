@@ -4,7 +4,7 @@ fields:
         span: left
         type: text
     sign:
-        label: Sign
+        label: 'cedro.plumeria::lang.field.currency_sign'
         span: auto
         type: text
     active:

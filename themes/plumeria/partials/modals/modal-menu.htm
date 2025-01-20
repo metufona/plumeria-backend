@@ -1,30 +1,98 @@
 ##
 [sitePicker modalSitePicker]
+[sitePicker extraModalSitePicker]
 [staticMenu modalMenu]
 [staticMenu socialModalMenu]
 ==
-<div class="hystmodal modal hystmodal--menu modal--menu" id="modal-menu" aria-hidden="true">
-    <div class="hystmodal__wrap modal__wrap">
-        <div class="hystmodal__window modal__window" role="dialog" aria-modal="true">
-            <div class="modal-menu">
-                <div class="modal-menu__box">
-                    <div class="modal-menu__head">
-                        {% partial 'modals/modal-menu-logo' %}
-                        <div class="modal-menu__head-right">
-                            {% component 'modalSitePicker' %}
-                            {% component 'currencyPicker' type='modal' currentCurrency=this.page.currentCurrency %}
-                            {% partial 'modals/modal-menu-buttons' %}
-                        </div>
-                    </div>
-                    <div class="modal-menu__body">
-                        {% component 'modalMenu' code='main-menu' %}
-                        <div class="modal-menu__bottom">
-                            {% partial 'modals/modal-menu-contacts' %}
-                            {% component 'socialModalMenu' code='socnets' %}
-                        </div>
-                    </div>
+<template data-template="modal">
+    <div class="hystmodal modal hystmodal--menu modal--menu" id="modal-menu" aria-hidden="true" data-lenis-prevent>
+        <div class="hystmodal__wrap modal__wrap">
+            <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+                <span class="modal__loader" aria-hidden="true" data-modal-loader>
+                    <svg class="icn modal__loader-icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-loading"></use>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
+</template>
+<template id="template-modal-menu" data-template="modal-body">
+    <div class="modal-menu">
+        <div class="modal-menu__box">
+            <div class="modal-menu__head">
+                {% partial 'modals/modal-menu-logo' %}
+                <div class="modal-menu__head-right">
+                    {% component 'modalSitePicker' %}
+                    {% component 'currencyPicker' type='modal' currentCurrency=this.page.currentCurrency %}
+                    {% partial 'modals/modal-menu-buttons' %}
+                </div>
+            </div>
+            <div class="modal-menu__body">
+                {% component 'modalMenu' code='main-menu' %}
+                <div class="modal-menu__bottom">
+                    {% partial 'modals/modal-menu-contacts' %}
+                    {% component 'socialModalMenu' code='socnets' %}
                 </div>
             </div>
         </div>
     </div>
-</div>
+</template>
+<template data-template="modal">
+    <div class="hystmodal modal hystmodal--filter modal--filter" id="modal-lang" aria-hidden="true" data-lenis-prevent>
+        <div class="hystmodal__wrap modal__wrap">
+            <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+                <span class="modal__loader" aria-hidden="true" data-modal-loader>
+                    <svg class="icn modal__loader-icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-loading"></use>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
+</template>
+<template id="template-modal-lang" data-template="modal-body">
+    <div class="modal-sort modal-filter">
+        <div class="modal-filter__box">
+            <div class="modal-filter__head">
+                <div class="modal-filter__title">{{ 'Выберите язык'|_ }}</div>
+                <button class="btn-circle btn-circle--var-secondary" type="button" data-hystclose>
+                    <svg class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-menu-close"></use>
+                    </svg>
+                </button>
+            </div>
+            {% component 'extraModalSitePicker' %}
+        </div>
+    </div>
+</template>
+<template data-template="modal">
+    <div class="hystmodal modal hystmodal--filter modal--filter" id="modal-currencies" aria-hidden="true" data-lenis-prevent>
+        <div class="hystmodal__wrap modal__wrap">
+            <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+                <span class="modal__loader" aria-hidden="true" data-modal-loader>
+                    <svg class="icn modal__loader-icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-loading"></use>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
+</template>
+<template id="template-modal-currencies" data-template="modal-body">
+    <div class="modal-sort modal-filter">
+        <div class="modal-filter__box">
+            <div class="modal-filter__head">
+                <div class="modal-filter__title">{{ 'Выберите валюту'|_ }}</div>
+                <button class="btn-circle btn-circle--var-secondary" type="button" data-hystclose>
+                    <svg class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-menu-close"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-filter__body">
+                {% component 'currencyPicker' type='extra-modal' currentCurrency=this.page.currentCurrency %}
+            </div>
+        </div>
+    </div>
+</template>

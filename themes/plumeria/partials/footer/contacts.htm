@@ -1,10 +1,12 @@
+{% set email = siteSetting('email') %}
+{% set phoneNumber = siteSetting('phone_number') %}
 <div class="footer__contacts contacts">
-    <div class="contacts__name">{{ 'Телефон'|_ }} </div>
-    <a class="contacts__link" href="tel:+{{ siteSetting('phone_number')|digits }}">
-        {{ siteSetting('phone_number')|trim('+7', side: 'left') }}
+    <div class="contacts__name">{{ 'Телефон'|_ }}</div>
+    <a class="contacts__link" href="tel:+{{ phoneNumber|digits }}">
+        {{ phoneNumber|trim('+7', side: 'left') }}
     </a>
 </div>
 <div class="footer__contacts contacts">
     <div class="contacts__name">{{ 'имейл'|_ }}</div>
-    <a class="contacts__link" href="mailto:{{ siteSetting('email') }}">{{ siteSetting('email') }}</a>
+    <a class="contacts__link" href="mailto:{{ email }}">{{ email }}</a>
 </div>

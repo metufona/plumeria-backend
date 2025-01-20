@@ -1,0 +1,15 @@
+<ul class="socials modal-content__soc">
+{% if __SELF__.menuItems %}
+    {% for item in __SELF__.menuItems %}
+    {% if not item.viewBag.isHidden %}
+        <li class="socials__item {{ item.viewBag.cssClass }}">
+            <a class="socials__el" href="{{ item.url }}" aria-label="{{'Присоединиться к нам в'|_}} {{ item.title }}" {{ item.viewBag.isExternal ? 'target="_blank"' }}>
+                <svg class="icn socials__icn" width="24" height="24" aria-hidden="true" role="img">
+                    <use href="#{{ item.viewBag.iconID }}"></use>
+                </svg>
+            </a>
+        </li>
+    {% endif %}
+    {% endfor %}
+{% endif %}
+</ul>

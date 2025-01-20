@@ -1,13 +1,22 @@
+<button class="btn btn--size-m btn--var-invert header__btn" type="button" data-open-modal="#modal-get">
+    <div class="btn__text">{{ 'подобрать'|_ }}</div>
+</button>
+<div class="header__box-sound">
+    <button class="btn-circle btn-circle--var-secondary-invert header__sound js-sound" type="button">
+        <div class="btn-circle__equalizer">
+            <span class="btn-circle__equalizer-el"></span>
+            <span class="btn-circle__equalizer-el"></span>
+            <span class="btn-circle__equalizer-el"></span>
+            <span class="btn-circle__equalizer-el"></span>
+            <span class="btn-circle__equalizer-el"></span>
+            <span class="btn-circle__equalizer-el"></span>
+            <span class="btn-circle__equalizer-el"></span>
+        </div>
+    </button>
+    <audio class="visually-hidden-pz js-audio-bg header__audio" id="js-sound__audio" src="{{ 'header_audio.mp3'|media }}" loop></audio>
+</div>
 <button class="btn-circle btn-circle--var-secondary-invert header__burger" type="button" data-open-modal="#modal-menu">
     <svg class="icn btn-circle__icon" width="16" height="16" aria-hidden="true" role="img">
         <use href="#icn-menu-2"></use>
     </svg>
-</button>
-<button class="btn-circle btn-circle--var-secondary-invert header__sound" type="button">
-    <svg class="icn btn-circle__icon" width="16" height="16" aria-hidden="true" role="img">
-        <use href="#icn-sound-off-v2"></use>
-    </svg>
-</button>
-<button class="btn btn--size-m btn--var-invert header__btn" type="button" data-open-modal="#modal-get">
-    <div class="btn__text">{{ 'подобрать'|_ }}</div>
 </button>
