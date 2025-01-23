@@ -1,0 +1,30 @@
+{% set email = siteSetting('email') %}
+{% set phoneNumber = siteSetting('phone_number') %}
+<div class="section-contacts__contacts">
+    <ul class="list-contacts">
+        <li class="list-contacts__item">
+            <div class="list-contacts__icon">
+                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-mail"></use>
+                </svg>
+            </div>
+            <a class="list-contacts__text" href="mailto:{{ email }}">{{ email }}</a>
+        </li>
+        <li class="list-contacts__item">
+            <div class="list-contacts__icon">
+                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-phone"></use>
+                </svg>
+            </div>
+            <a class="list-contacts__text" href="tel:+{{ phoneNumber|digits }}">{{ phoneNumber }}</a>
+        </li>
+        <li class="list-contacts__item">
+            <div class="list-contacts__icon">
+                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-map"></use>
+                </svg>
+            </div>
+            <span class="list-contacts__text">{{ siteSetting('address') }}</span>
+        </li>
+    </ul>
+</div>

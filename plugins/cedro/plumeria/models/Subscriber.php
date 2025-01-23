@@ -1,19 +1,23 @@
-<?php namespace Cedro\Plumeria\Models;
+<?php
+
+namespace Cedro\Plumeria\Models;
 
 use Model;
+use October\Rain\Database\Traits\Validation;
 
 /**
  * Model
  */
 class Subscriber extends Model
 {
-    use \October\Rain\Database\Traits\Validation;
-    use \October\Rain\Database\Traits\SoftDelete;
+    use Validation;
+
+    protected $fillable = ['email'];
 
     /**
      * @var array dates to cast from the database.
      */
-    protected $dates = ['deleted_at'];
+    protected $dates = [];
 
     /**
      * @var string table in the database used by the model.

@@ -1,0 +1,22 @@
+{% set desktopWidth = 928 %}
+{% set desktopHeight = 1015 %}
+
+{% set mobWidth = 375 %}
+{% set mobHeight = 480 %}
+
+{% set desktopResPic = 'management_pic.jpg'|media|resize(desktopWidth, desktopHeight, { mode: 'crop' }) %}
+{% set desktopResPic2x = 'management_pic.jpg'|media|resize(desktopWidth * 2, desktopHeight * 2, { mode: 'crop' }) %}
+
+{% set mobResPic = 'management_pic.jpg'|media|resize(mobWidth, mobHeight, { mode: 'crop' }) %}
+{% set mobResPic2x = 'management_pic.jpg'|media|resize(mobWidth * 2, mobHeight * 2, { mode: 'crop' }) %}
+
+<picture class="picture info-section__img-pic">
+{% if hasWebp(mobResPic) and hasWebp(mobResPic2x) %}
+    <source type="image/webp" media="(max-width:620px)" srcset="{{ mobResPic|webp }}, {{ mobResPic2x|webp }} 2x">
+{% endif %}
+    <source type="image/jpg" media="(max-width:620px)" srcset="{{ mobResPic }}, {{ mobResPic2x }} 2x">
+{% if hasWebp(desktopResPic) and hasWebp(desktopResPic2x) %}
+    <source type="image/webp" srcset="{{ desktopResPic|webp }}, {{ desktopResPic2x|webp }} 2x">
+{% endif %}
+    <img class="info-section__img" src="{{ desktopResPic }}" srcset="{{ desktopResPic2x }} 2x" width="{{ desktopWidth }}" height="{{ desktopHeight }}" alt="" loading="lazy">
+</picture>

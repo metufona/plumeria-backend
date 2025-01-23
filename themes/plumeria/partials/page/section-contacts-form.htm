@@ -1,0 +1,129 @@
+{# @var string formTitle  #}
+<div class="section-contacts__form">
+    <div class="form-contacts">
+        <div class="form-contacts__header">
+            <div class="form-contacts__icon" aria-hidden="true">
+                <img src="{{ 'flower_2.svg'|media }}" width="46" height="40" alt=" " draggable="false"></div>
+            <div class="form-contacts__heading">{{ formTitle }}</div>
+        </div>
+        <div class="form-contacts__form">
+            <form class="form" data-form="form-contacts" data-handler="feedback::onFormSubmit" method="post">
+                {{ form_token() }}
+                <div class="form__group-inputs">
+                    <div class="input-main js-input-reset" data-parent>
+                        <div class="input-main__field">
+                            <input class="input-main__input js-name" name="name" type="text" placeholder="{{ 'имя'|_ }}">
+                            <div class="input-main__controls">
+                                <div class="input-main__control">
+                                    <div class="input-main__control-inner">
+                                        <div class="input-main__control-btn">
+                                            <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                                <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                    <use href="#icn-close"></use>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-main__aside">
+                            <div class="input-main__error">
+                                <div class="input-main__error-inner">
+                                    <span class="input-main__error-text"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-main js-input-reset" data-parent>
+                        <div class="input-main__field">
+                            <input class="input-main__input js-mail" name="email" type="text" placeholder="e-mail">
+                            <div class="input-main__controls">
+                                <div class="input-main__control">
+                                    <div class="input-main__control-inner">
+                                        <div class="input-main__control-btn">
+                                            <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                                <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                    <use href="#icn-close"></use>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-main__aside">
+                            <div class="input-main__error">
+                                <div class="input-main__error-inner"><span
+                                    class="input-main__error-text"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-main js-input-reset" data-parent>
+                        <div class="input-main__field">
+                            <input class="input-main__input js-number" name="phone_number" type="text" placeholder="{{ 'телефон'|_ }}" maxlength="20">
+                            <div class="input-main__controls">
+                                <div class="input-main__control">
+                                    <div class="input-main__control-inner">
+                                        <div class="input-main__control-btn">
+                                            <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                                <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                    <use href="#icn-close"></use>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-main__aside">
+                            <div class="input-main__error">
+                                <div class="input-main__error-inner">
+                                    <span class="input-main__error-text"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-main js-input-reset" data-parent>
+                        <div class="input-main__field">
+                            <input class="input-main__input" type="text" placeholder="{{ 'сообщение'|_ }}">
+                            <div class="input-main__controls">
+                                <div class="input-main__control">
+                                    <div class="input-main__control-inner">
+                                        <div class="input-main__control-btn">
+                                            <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                                <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                    <use href="#icn-close"></use>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-main__aside">
+                            <div class="input-main__error">
+                                <div class="input-main__error-inner">
+                                    <span class="input-main__error-text"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form__bottom">
+                    <button class="btn btn--size-l btn--var-primary" type="submit">
+                        <div class="btn__text">{{ 'отправить'|_ }}</div>
+                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-arrow-link"></use>
+                        </svg>
+                    </button>
+                    {% set policyLink = 'privacy'|page %}
+                    <div class="form__note">{{ 'Нажимая на кнопку «отправить» я соглашаюсь на&nbsp;обработку <a href=":href">персональных данных</a>'|trans({ href: policyLink }) }}</div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

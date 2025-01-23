@@ -1,4 +1,6 @@
-{% if __SELF__.items %}
+{% if __SELF__.renderOnlyTeamPhoto %}
+    {% partial __SELF__ ~ "::team-photo" %}
+{% elseif __SELF__.items is not empty %}
     <section class="team-section" data-animation="{{ __SELF__.dataAnimation }}">
         <div class="width">
             <h2 class="team-section__title" data-fade-in-up>{{ 'наша команда'|_ }}</h2>
@@ -24,7 +26,7 @@
                     </button>
                 </div>
             </div>
-        {% if __SELF__.showTeamPhoto %}
+        {% if __SELF__.showBottomTeamPhoto %}
             {% partial __SELF__ ~ "::team-photo" %}
         {% endif %}
         </div>

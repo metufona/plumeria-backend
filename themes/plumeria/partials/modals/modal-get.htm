@@ -42,6 +42,7 @@
             </div>
         </div>
         <form class="modal-content__core" data-handler="feedback::onFormSubmit" data-form="ask">
+            {{ form_token() }}
             <div class="modal-content__head">
                 <svg class="icn modal-content__icn" width="46" height="40" aria-hidden="true" role="img">
                     <use href="#icn-decor-3"></use>
@@ -104,7 +105,7 @@
                 </div>
                 <div class="input-main js-input-reset" data-parent>
                     <div class="input-main__field">
-                        <input class="input-main__input js-tel" name="phone" type="text" placeholder="{{ 'телефон'|_ }}*" required data-error="{{ 'введите телефон'|_ }}" minlength="18">
+                        <input class="input-main__input js-number" name="phone_number" type="text" placeholder="{{ 'телефон'|_ }}*" required data-error="{{ 'введите телефон'|_ }}" maxlength="20">
                         <div class="input-main__controls">
                             <div class="input-main__control">
                                 <div class="input-main__control-inner">

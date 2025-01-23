@@ -1,0 +1,24 @@
+url = "/privacy"
+layout = "default"
+title = "Политика обработки персональных данных"
+[PrivacyPolicyContent]
+[subscriptionForm]
+
+[viewBag]
+localeTitle[en] = "Personal Data Processing Policy"
+==
+{% put div_page_extra_classes = 'page--padding' %}
+{% put header_extra_classes = 'header--invert header--bg' %}
+<main class="politic-page page__main">
+    <section class="head-section">
+        <div class="width">
+            <div class="head-section__core">
+                <span class="tag tag--var-black tag--size-l head-section__tag">{{ 'читайте подробнее'|_ }}</span>
+                <h1 class="head-section__title">{{ this.page.title }}</h1>
+                <div class="head-section__block"></div>
+            </div>
+        </div>
+    </section>
+    {% component 'PrivacyPolicyContent' %}
+    {% component 'subscriptionForm' %}
+</main>

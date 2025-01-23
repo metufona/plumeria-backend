@@ -1,6 +1,7 @@
-<?php namespace Cedro\SiteSettings;
+<?php
 
-use Backend;
+namespace Cedro\SiteSettings;
+
 use Cedro\SiteSettings\Models\SiteSetting;
 use System\Classes\PluginBase;
 
@@ -29,12 +30,12 @@ class Plugin extends PluginBase
         return [
             'settings' => [
                 'label' => 'General',
-                'description' => 'Manage general settings.',
-                'category' => 'Site',
+                'description' => 'cedro.sitesettings::lang.settings.description',
+                'category' => 'Plumeria',
                 'icon' => 'icon-cog',
                 'class' => SiteSetting::class,
                 'order' => 100,
-                'keywords' => 'general site settings',
+                'keywords' => 'general site settings общие настройки сайта',
             ]
         ];
     }

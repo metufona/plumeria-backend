@@ -24,3 +24,7 @@ fields:
         span: full
         readOnly: 1
         type: text
+    request_page:
+        label: 'cedro.plumeria::lang.field.request_page'
+        span: auto
+        type: text

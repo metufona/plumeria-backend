@@ -8,6 +8,7 @@ return [
     'menu' => [
         'currencies' => 'Валюты',
         'feedback' => 'Обратная связь',
+        'privacy_policy' => 'Политика конфиденциальности',
         'services' => 'Услуги',
         'subscriptions' => 'Подписки',
         'team' => 'Команда'
@@ -30,10 +31,28 @@ return [
         'photo_2' => 'Фото 2',
         'photo_3' => 'Фото 3',
         'question' => 'Вопрос',
+        'request_page' => 'Страница',
         'stat_num' => 'Число блока статистики',
         'stat_text' => 'Текст блока статистики',
         'subscription_created_at' => 'Дата и время подписки',
         'teammate_name' => 'Ф.И.О.',
         'teammate_position' => 'Должность',
+    ],
+    'feedback_form' => [
+        'error' => 'Некорректно заполнены поля формы',
+        'success' => 'Форма была успешно отправлена',
+    ],
+    'subscription_form' => [
+        'error_occurred' => 'Произошла ошибка:',
+        'success' => 'Вы успешно подписались на рассылку PLUMERIA',
+        'email' => [
+            'email' => 'некорректный адрес электронной почты',
+            'required' => 'вы не ввели E-mail',
+            'unique' => 'вы уже подписаны на нашу рассылку',
+        ],
+        'token' => [
+            'required' => 'отсутствует токен',
+            'in' => 'невалидный токен',
+        ]
     ],
 ];

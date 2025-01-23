@@ -22,6 +22,10 @@ navigation:
                 label: 'cedro.plumeria::lang.menu.feedback'
                 url: cedro/plumeria/feedbackcontroller
                 icon: icon-mail-forward
+            privacy_policy:
+                label: 'cedro.plumeria::lang.menu.privacy_policy'
+                url: cedro/plumeria/privacypolicycontroller
+                icon: icon-user-secret
             services:
                 label: 'cedro.plumeria::lang.menu.services'
                 url: cedro/plumeria/servicecontroller

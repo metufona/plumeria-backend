@@ -16,3 +16,6 @@ columns:
         label: E-Mail
         type: text
         searchable: true
+    request_page:
+        label: 'cedro.plumeria::lang.field.request_page'
+        type: text

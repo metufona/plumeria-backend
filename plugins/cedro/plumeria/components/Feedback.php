@@ -2,7 +2,13 @@
 
 namespace Cedro\Plumeria\Components;
 
+use Cedro\Plumeria\Models\Feedback as FeedbackModel;
 use Cms\Classes\ComponentBase;
+use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Validation\Rule;
+use October\Rain\Exception\AjaxException;
+use Validator;
 
 /**
  * Feedback Component
@@ -11,7 +17,10 @@ use Cms\Classes\ComponentBase;
  */
 class Feedback extends ComponentBase
 {
-    public function componentDetails()
+    private string $componentNamespace;
+    private array $validationRules;
+
+    public function componentDetails(): array
     {
         return [
             'name' => 'Feedback Component',
@@ -22,24 +31,42 @@ class Feedback extends ComponentBase
     /**
      * @link https://docs.octobercms.com/3.x/element/inspector-types.html
      */
-    public function defineProperties()
+    public function defineProperties(): array
     {
         return [];
     }
 
-    public function onFormSubmit()
+    /**
+     * @throws AjaxException
+     */
+    public function onFormSubmit(): array
     {
-        $data = post();
+        $this->initLazyProperties();
 
-        $validation = Validator::make($data, ['поле' => 'правила']);
+        $data = post();
+        $validation = Validator::make($data, $this->validationRules);
 
         if ($validation->fails()) {
-            throw new ValidationException($validation);
+            throw new AjaxException(['message' => __("{$this->componentNamespace}::lang.feedback_form.error")]);
         }
 
-        return [
-            'status' => 'ok',
-            'message' => 'Ответ от сервера'
+        $data['request_page'] = Request::path();
+
+        FeedbackModel::create($data);
+
+        return ['message' => __("{$this->componentNamespace}::lang.feedback_form.success")];
+    }
+
+    private function initLazyProperties(): void
+    {
+        $this->componentNamespace = 'cedro.plumeria';
+
+        $this->validationRules = [
+            'name' => 'required',
+            'email' => 'required|email',
+            'phone_number' => 'required|min:7|max:25',
+            'message' => 'max:5000',
+            '_token' => ['required', Rule::in(Session::token())]
         ];
     }
 }

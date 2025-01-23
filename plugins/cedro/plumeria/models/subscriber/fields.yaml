@@ -9,3 +9,7 @@ fields:
         label: 'cedro.plumeria::lang.field.subscription_created_at'
         span: auto
         type: text
+    request_page:
+        label: 'cedro.plumeria::lang.field.request_page'
+        span: auto
+        type: text

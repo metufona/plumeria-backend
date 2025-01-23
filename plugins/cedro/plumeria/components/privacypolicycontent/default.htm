@@ -1,0 +1,12 @@
+<div class="content-section">
+    <div class="width width--sm">
+    {% if __SELF__.items %}
+        <div class="content-section__core">
+        {% for item in __SELF__.items %}
+            <h2>{{ item.title }}</h2>
+            {{ item.text|raw }}
+        {% endfor %}
+        </div>
+    {% endif %}
+    </div>
+</div>

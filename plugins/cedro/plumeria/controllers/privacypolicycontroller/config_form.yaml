@@ -1,0 +1,10 @@
+name: PrivacyPolicyController
+form: $/cedro/plumeria/models/privacypolicy/fields.yaml
+modelClass: Cedro\Plumeria\Models\PrivacyPolicy
+defaultRedirect: cedro/plumeria/privacypolicycontroller
+create:
+    redirect: 'cedro/plumeria/privacypolicycontroller/update/:id'
+    redirectClose: cedro/plumeria/privacypolicycontroller
+update:
+    redirect: cedro/plumeria/privacypolicycontroller
+    redirectClose: cedro/plumeria/privacypolicycontroller

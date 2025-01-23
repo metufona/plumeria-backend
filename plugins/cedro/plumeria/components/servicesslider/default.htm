@@ -1,4 +1,5 @@
 {% if __SELF__.items %}
+{% set itemsCount = __SELF__.items|length %}
 <div class="section-service__slider">
     <div class="width">
         <div class="slider-service js-slider-service">
@@ -17,6 +18,15 @@
                     {% partial __SELF__ ~ "::management" item=item %}
                 {% endif %}
                 </div>
+            {% endfor %}
+            </div>
+            <div class="slider-service__pagination">
+                <div class="slider-service__counter">
+                    <span class='slider-service__count'>01</span>
+                    <span>—{{ itemsCount }}</span>
+                </div>
+            {% for i in 1..itemsCount %}
+                <button class="slider-service__pag {% if loop.first %}is-active{% endif %}"></button>
             {% endfor %}
             </div>
         </div>

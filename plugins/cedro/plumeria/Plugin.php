@@ -6,6 +6,7 @@ use Cedro\Plumeria\Components\AboutTeamList;
 use Cedro\Plumeria\Components\CurrencyPicker;
 use Cedro\Plumeria\Components\FaqList;
 use Cedro\Plumeria\Components\Feedback;
+use Cedro\Plumeria\Components\PrivacyPolicyContent;
 use Cedro\Plumeria\Components\ServicesSlider;
 use Cedro\Plumeria\Components\SubscriptionForm;
 use Cedro\Plumeria\Components\Teamlist;
@@ -39,6 +40,7 @@ class Plugin extends PluginBase
             CurrencyPicker::class => 'currencyPicker',
             FaqList::class => 'faqList',
             Feedback::class => 'feedback',
+            PrivacyPolicyContent::class => 'PrivacyPolicyContent',
             ServicesSlider::class => 'servicesSlider',
             SubscriptionForm::class => 'subscriptionForm',
             Teamlist::class => 'teamlist',

@@ -3,11 +3,12 @@
 return [
     'plugin' => [
         'name' => 'Plumeria',
-        'description' => ''
+        'description' => 'Site table content',
     ],
     'menu' => [
         'currencies' => 'Currencies',
         'feedback' => 'Feedback',
+        'privacy_policy' => 'Privacy policy',
         'services' => 'Services',
         'subscriptions' => 'Subscriptions',
         'team' => 'Team'
@@ -30,10 +31,28 @@ return [
         'photo_2' => 'Photo 2',
         'photo_3' => 'Photo 3',
         'question' => 'Question',
+        'request_page' => 'Page',
         'stat_num' => 'Statisctics Number',
         'stat_text' => 'Statistics Note',
         'subscription_created_at' => 'Datetime of subscription',
         'teammate_name' => 'Name',
         'teammate_position' => 'Position',
+    ],
+    'feedback_form' => [
+        'error' => 'Form fields are filled in incorrectly',
+        'success' => 'Form has been successfully submitted',
+    ],
+    'subscription_form' => [
+        'error_occurred' => 'There was an error:',
+        'success' => 'You have succesfully subscribed to PLUMERIA',
+        'email' => [
+            'email' => 'E-Mail Address does not appear to be valid!',
+            'required' => 'You haven\'t provided an email',
+            'unique' => 'you are already subscribed to our mailing list',
+        ],
+        'token' => [
+            'required' => 'token missing',
+            'in' => 'an invalid token was passed',
+        ]
     ],
 ];

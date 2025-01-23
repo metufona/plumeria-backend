@@ -14,7 +14,8 @@ class Teamlist extends ComponentBase
 {
     public ?Collection $items;
     public string $dataAnimation;
-    public bool $showTeamPhoto;
+    public bool $renderOnlyTeamPhoto;
+    public bool $showBottomTeamPhoto;
 
     public function componentDetails(): array
     {
@@ -35,13 +36,22 @@ class Teamlist extends ComponentBase
                 'description' => 'Section tag data-animation attribute value',
                 'default' => ''
             ],
+            'renderOnlyTeamPhoto' => [
+                'title' => 'Render only team photo',
+                'description' => 'Render only team photo',
+            ],
+            'showBottomTeamPhoto' => [
+                'title' => 'Show team photo',
+                'description' => 'Show team photo',
+            ],
         ];
     }
 
     public function onRender(): void
     {
-        $this->dataAnimation = $this->property('dataAnimation') ?? '';
-        $this->showTeamPhoto = $this->property('showTeamPhoto') ?? false;
+        $this->dataAnimation = $this->property('dataAnimation', '');
+        $this->renderOnlyTeamPhoto = $this->property('renderOnlyTeamPhoto', false);
+        $this->showBottomTeamPhoto = $this->property('showBottomTeamPhoto', true);
     }
 
     public function onRun(): void

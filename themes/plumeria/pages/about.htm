@@ -11,19 +11,19 @@ localeTitle[en] = "About"
 {% put body_extra_classes = 'preloading no-css' %}
 
 {% put preloader %}
-    {% partial 'head/preloading' %}
+    {% partial 'page/about/preloading' %}
 {% endput %}
 
 <main class="about-page page__main">
-    {% partial 'page/preloader-cursor' %}
-    {% partial 'page/about/preloader-script' %}
+    {% partial 'page/about/preloader-cursor' %}
     {% partial 'page/about/screen-section.htm' %}
+    {% partial 'page/about/preloader-script' %}
     <div class="about-page__content js-about-content">
         {% partial 'page/about/quote-section' %}
         {% partial 'page/about/slogan-section' %}
         {% partial 'page/about/features-section' %}
         {% component 'teamlist' dataAnimation='header-invert' showTeamPhoto=true %}
         {% partial 'page/service-section' %}
-        {% component 'subscriptionForm' %}
+        {% component 'subscriptionForm' extraClasses='section-subscribe--scalle js-about-subscribe' dataAnimation='header-invert' %}
     </div>
 </main>

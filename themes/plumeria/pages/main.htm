@@ -6,7 +6,7 @@ meta_title = "Главная"
 ==
 {% put body_extra_classes = 'preloading no-css' %}
 {% put preloader %}
-    {% partial 'head/preloading' %}
+    {% partial 'page/main/preloading' %}
 {% endput %}
 <div class="cursor js-custom-cursor js-cursor-page" data-cursor-area=".section-hero, .section-about">
     <div class="cursor__text"><span>загрузка</span><span>0%</span></div>
@@ -102,11 +102,10 @@ Pace.on('done', () => {
         }
     }, 8500 - diff)
 })
-</script>
-<section class="section-hero js-cursor-section">
+</script>  <section class="section-hero js-cursor-section">
     <div class="width">
         <div class="section-hero__video">
-            <video src="{{ 'assets/media/video/2.mp4'|theme }}" muted preload
+            <video src="{{ 'media/video/2.mp4'|theme }}" muted playsinline
                    disablepictureinpicture></video>
         </div>
         <div class="section-hero__main">
@@ -175,42 +174,42 @@ Pace.on('done', () => {
                         <div class="section-about__petals-item">
                             <picture>
                                 <source type="image/webp" media="(min-width: 1440px)"
-                                        srcset="./img/bg/petals/4-218w.webp 218w, ./img/bg/petals/4-436w.webp 436w">
+                                        srcset="{{ 'assets/img/bg/petals/4-218w.webp 218w'|theme }}, {{ 'assets/img/bg/petals/4-436w.webp 436w'|theme }}">
                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                        srcset="./img/bg/petals/4-218w.jpg 218w, ./img/bg/petals/4-436w.jpg 436w">
+                                        srcset="{{ 'assets/img/bg/petals/4-218w.jpg 218w'|theme }}, {{ 'assets/img/bg/petals/4-436w.jpg 436w'|theme }}">
                                 <source type="image/webp" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="./img/bg/petals/4-164w.webp 164w, ./img/bg/petals/4-328w.webp 328w">
+                                        srcset="{{ 'assets/img/bg/petals/4-164w.webp 164w'|theme }}, {{ 'assets/img/bg/petals/4-328w.webp 328w'|theme }}">
                                 <source type="image/jpg" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="./img/bg/petals/4-164w.jpg 164w, ./img/bg/petals/4-328w.jpg 328w">
+                                        srcset="{{ 'assets/img/bg/petals/4-164w.jpg 164w'|theme }}, {{ 'assets/img/bg/petals/4-328w.jpg 328w'|theme }}">
                                 <source type="image/webp" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="./img/bg/petals/4-88w.webp 88w, ./img/bg/petals/4-164w.webp 164w">
+                                        srcset="{{ 'assets/img/bg/petals/4-88w.webp 88w'|theme }}, {{ 'assets/img/bg/petals/4-164w.webp 164w'|theme }}">
                                 <source type="image/jpg" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="./img/bg/petals/4-88w.jpg 88w, ./img/bg/petals/4-164w.jpg 164w">
+                                        srcset="{{ 'assets/img/bg/petals/4-88w.jpg 88w'|theme }}, {{ 'assets/img/bg/petals/4-164w.jpg 164w'|theme }}">
                                 <source type="image/webp" media="(max-width: 767px)"
-                                        srcset="./img/bg/petals/4-88w.webp 88w">
+                                        srcset="{{ 'assets/img/bg/petals/4-88w.webp 88w'|theme }}">
                                 <source type="image/jpg" media="(max-width: 767px)"
-                                        srcset="./img/bg/petals/4-88w.jpg 88w">
-                                <img src="./img/bg/petals/4-218w.jpg" width="218" height="218" alt=""></picture>
+                                        srcset="{{ 'assets/img/bg/petals/4-88w.jpg 88w'|theme }}">
+                                <img src="{{ 'assets/img/bg/petals/4-218w.jpg'|theme }}" width="218" height="218" alt=""></picture>
                         </div>
                         <div class="section-about__petals-item">
                             <picture>
                                 <source type="image/webp" media="(min-width: 1440px)"
-                                        srcset="./img/bg/petals/5-218w.webp 218w, ./img/bg/petals/5-436w.webp 436w">
+                                        srcset="{{ 'assets/img/bg/petals/5-218w.webp 218w'|theme }}, {{ 'assets/img/bg/petals/5-436w.webp 436w'|theme }}">
                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                        srcset="./img/bg/petals/5-218w.jpg 218w, ./img/bg/petals/5-436w.jpg 436w">
+                                        srcset="{{ 'assets/img/bg/petals/5-218w.jpg 218w'|theme }}, {{ 'assets/img/bg/petals/5-436w.jpg 436w'|theme }}">
                                 <source type="image/webp" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="./img/bg/petals/5-164w.webp 164w, ./img/bg/petals/5-328w.webp 328w">
+                                        srcset="{{ 'assets/img/bg/petals/5-164w.webp 164w'|theme }}, {{ 'assets/img/bg/petals/5-328w.webp 328w'|theme }}">
                                 <source type="image/jpg" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="./img/bg/petals/5-164w.jpg 164w, ./img/bg/petals/5-328w.jpg 328w">
+                                        srcset="{{ 'assets/img/bg/petals/5-164w.jpg 164w'|theme }}, {{ 'assets/img/bg/petals/5-328w.jpg 328w'|theme }}">
                                 <source type="image/webp" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="./img/bg/petals/5-88w.webp 88w, ./img/bg/petals/5-164w.webp 164w">
+                                        srcset="{{ 'assets/img/bg/petals/5-88w.webp 88w'|theme }}, {{ 'assets/img/bg/petals/5-164w.webp 164w'|theme }}">
                                 <source type="image/jpg" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="./img/bg/petals/5-88w.jpg 88w, ./img/bg/petals/5-164w.jpg 164w">
+                                        srcset="{{ 'assets/img/bg/petals/5-88w.jpg 88w'|theme }}, {{ 'assets/img/bg/petals/5-164w.jpg 164w'|theme }}">
                                 <source type="image/webp" media="(max-width: 767px)"
-                                        srcset="./img/bg/petals/5-88w.webp 88w">
+                                        srcset="{{ 'assets/img/bg/petals/5-88w.webp 88w'|theme }}">
                                 <source type="image/jpg" media="(max-width: 767px)"
-                                        srcset="./img/bg/petals/5-88w.jpg 88w">
-                                <img src="./img/bg/petals/5-218w.jpg" width="218" height="218" alt=""></picture>
+                                        srcset="{{ 'assets/img/bg/petals/5-88w.jpg 88w'|theme }}">
+                                <img src="{{ 'assets/img/bg/petals/5-218w.jpg'|theme }}" width="218" height="218" alt=""></picture>
                         </div>
                     </div>
                     <div class="section-about__video" data-open-modal="#modal-player">
@@ -307,14 +306,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.webp 928w, ./img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.jpg 928w, ./img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.webp 688w, ./img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.jpg 688w, ./img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="./img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -378,14 +377,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.webp 928w, ./img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.jpg 928w, ./img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.webp 688w, ./img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.jpg 688w, ./img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="./img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -449,14 +448,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.webp 928w, ./img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.jpg 928w, ./img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.webp 688w, ./img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.jpg 688w, ./img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="./img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -473,14 +472,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -506,14 +505,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -539,14 +538,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -572,14 +571,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -605,14 +604,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -638,14 +637,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -741,14 +740,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.webp 928w, ./img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.jpg 928w, ./img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.webp 688w, ./img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.jpg 688w, ./img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="./img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -812,14 +811,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.webp 928w, ./img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.jpg 928w, ./img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.webp 688w, ./img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.jpg 688w, ./img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="./img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -883,14 +882,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.webp 928w, ./img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="./img/content/preview-object/1-928w.jpg 928w, ./img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.webp 688w, ./img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="./img/content/preview-object/1-688w.jpg 688w, ./img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="./img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -907,14 +906,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -940,14 +939,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -973,14 +972,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -1006,14 +1005,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -1039,14 +1038,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -1072,14 +1071,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.webp 440w, ./img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="./img/content/card-object/1-440w.jpg 440w, ./img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.webp 264w, ./img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="./img/content/card-object/1-264w.jpg 264w, ./img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="./img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -1133,9 +1132,9 @@ Pace.on('done', () => {
             <div class="section-promo__bg">
                 <video muted loop playsinline autoplay disablepictureinpicture>
                     <source media="(min-width: 1024px)"
-                            src="http://projects.cedro.agency/plumeria/media/video/3-1920w.mp4">
+                            src="{{ 'assets/media/video/3-1920w.mp4'|theme }}">
                     <source media="(orientation: portrait) and (max-width: 1023px)"
-                            src="http://projects.cedro.agency/plumeria/media/video/3-768w.mp4">
+                            src="{{ 'assets/media/video/3-768w.mp4'|theme }}">
                 </video>
             </div>
             <p class="section-promo__msg">Разве можно отказать себе домике на берегу океана где всегда
@@ -1158,19 +1157,19 @@ Pace.on('done', () => {
                                 <div class="slider-service__petals-item">
                                     <picture>
                                         <source type="image/webp"
-                                                srcset="./img/content/service/3-151w.webp 151w, ./img/content/service/3-302w.webp 302w">
+                                                srcset="{{ 'assets/img/content/service/3-151w.webp 151w, {{ 'assets/img/content/service/3-302w.webp 302w">
                                         <source type="image/jpg"
-                                                srcset="./img/content/service/3-151w.jpg 151w, ./img/content/service/3-302w.jpg 302w">
-                                        <img src="./img/content/service/1-151w.jpg" width="151" height="151"
+                                                srcset="{{ 'assets/img/content/service/3-151w.jpg 151w, {{ 'assets/img/content/service/3-302w.jpg 302w">
+                                        <img src="{{ 'assets/img/content/service/1-151w.jpg" width="151" height="151"
                                              alt=""></picture>
                                 </div>
                                 <div class="slider-service__petals-item slider-service__petals-item--lg">
                                     <picture>
                                         <source type="image/webp"
-                                                srcset="./img/content/service/2-804w.webp 804w, ./img/content/service/2-1608w.webp 1608w">
+                                                srcset="{{ 'assets/img/content/service/2-804w.webp 804w, {{ 'assets/img/content/service/2-1608w.webp 1608w">
                                         <source type="image/jpg"
-                                                srcset="./img/content/service/2-804w.jpg 804w, ./img/content/service/2-1608w.jpg 1608w">
-                                        <img src="./img/content/service/1-804w.jpg" width="804" height="731"
+                                                srcset="{{ 'assets/img/content/service/2-804w.jpg 804w, {{ 'assets/img/content/service/2-1608w.jpg 1608w">
+                                        <img src="{{ 'assets/img/content/service/1-804w.jpg" width="804" height="731"
                                              alt=""></picture>
                                 </div>
                             </div>
@@ -1209,10 +1208,10 @@ Pace.on('done', () => {
                                         <div class="card-photo__img">
                                             <picture>
                                                 <source type="image/webp"
-                                                        srcset="./img/content/card-photo/1-260w.webp 260w, ./img/content/card-photo/1-520w.webp 520w">
+                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.webp 260w, {{ 'assets/img/content/card-photo/1-520w.webp 520w">
                                                 <source type="image/jpg"
-                                                        srcset="./img/content/card-photo/1-260w.jpg 260w, ./img/content/card-photo/1-520w.jpg 520w">
-                                                <img src="./img/content/card-photo/1-260w.jpg" width="260"
+                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.jpg 260w, {{ 'assets/img/content/card-photo/1-520w.jpg 520w">
+                                                <img src="{{ 'assets/img/content/card-photo/1-260w.jpg" width="260"
                                                      height="260" alt=""></picture>
                                         </div>
                                         <div class="card-photo__name">Kiara Reserve Residences</div>
@@ -1224,10 +1223,10 @@ Pace.on('done', () => {
                                         <div class="card-photo__img">
                                             <picture>
                                                 <source type="image/webp"
-                                                        srcset="./img/content/card-photo/1-260w.webp 260w, ./img/content/card-photo/1-520w.webp 520w">
+                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.webp 260w, {{ 'assets/img/content/card-photo/1-520w.webp 520w">
                                                 <source type="image/jpg"
-                                                        srcset="./img/content/card-photo/1-260w.jpg 260w, ./img/content/card-photo/1-520w.jpg 520w">
-                                                <img src="./img/content/card-photo/1-260w.jpg" width="260"
+                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.jpg 260w, {{ 'assets/img/content/card-photo/1-520w.jpg 520w">
+                                                <img src="{{ 'assets/img/content/card-photo/1-260w.jpg" width="260"
                                                      height="260" alt=""></picture>
                                         </div>
                                         <div class="card-photo__name">Kiara Reserve Residences</div>
@@ -1239,10 +1238,10 @@ Pace.on('done', () => {
                                         <div class="card-photo__img">
                                             <picture>
                                                 <source type="image/webp"
-                                                        srcset="./img/content/card-photo/1-260w.webp 260w, ./img/content/card-photo/1-520w.webp 520w">
+                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.webp 260w, {{ 'assets/img/content/card-photo/1-520w.webp 520w">
                                                 <source type="image/jpg"
-                                                        srcset="./img/content/card-photo/1-260w.jpg 260w, ./img/content/card-photo/1-520w.jpg 520w">
-                                                <img src="./img/content/card-photo/1-260w.jpg" width="260"
+                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.jpg 260w, {{ 'assets/img/content/card-photo/1-520w.jpg 520w">
+                                                <img src="{{ 'assets/img/content/card-photo/1-260w.jpg" width="260"
                                                      height="260" alt=""></picture>
                                         </div>
                                         <div class="card-photo__name">Kiara Reserve Residences</div>
@@ -1281,23 +1280,23 @@ Pace.on('done', () => {
                             <div class="slider-service__img">
                                 <picture>
                                     <source type="image/webp" media="(min-width: 1441px)"
-                                            srcset="./img/content/service/1-1024w.webp 1024w, ./img/content/service/1-2048w.webp 2048w">
+                                            srcset="{{ 'assets/img/content/service/1-1024w.webp 1024w'|theme }}, {{ 'assets/img/content/service/1-2048w.webp 2048w'|theme }}">
                                     <source type="image/jpg" media="(min-width: 1441px)"
-                                            srcset="./img/content/service/1-1024w.jpg 1024w, ./img/content/service/1-2048w.jpg 2048w">
+                                            srcset="{{ 'assets/img/content/service/1-1024w.jpg 1024w'|theme }}, {{ 'assets/img/content/service/1-2048w.jpg 2048w'|theme }}">
                                     <source type="image/webp"
                                             media="(min-width: 1024px) and (max-width: 1440px)"
-                                            srcset="./img/content/service/1-788w.webp 788w, ./img/content/service/1-1576w.webp 1576w">
+                                            srcset="{{ 'assets/img/content/service/1-788w.webp 788w'|theme }}, {{ 'assets/img/content/service/1-1576w.webp 1576w'|theme }}">
                                     <source type="image/jpg" media="(min-width: 1024px) and (max-width: 1440px)"
-                                            srcset="./img/content/service/1-788w.jpg 788w, ./img/content/service/1-1576w.jpg 1576w">
+                                            srcset="{{ 'assets/img/content/service/1-788w.jpg 788w'|theme }}, {{ 'assets/img/content/service/1-1576w.jpg 1576w'|theme }}">
                                     <source type="image/webp" media="(min-width: 768px) and (max-width: 1023px)"
-                                            srcset="./img/content/service/1-544w.webp 544w, ./img/content/service/1-1088w.webp 1088w">
+                                            srcset="{{ 'assets/img/content/service/1-544w.webp 544w'|theme }}, {{ 'assets/img/content/service/1-1088w.webp 1088w'|theme }}">
                                     <source type="image/jpg" media="(min-width: 768px) and (max-width: 1023px)"
-                                            srcset="./img/content/service/1-544w.jpg 544w, ./img/content/service/1-1088w.jpg 1088w">
+                                            srcset="{{ 'assets/img/content/service/1-544w.jpg 544w'|theme }}, {{ 'assets/img/content/service/1-1088w.jpg 1088w'|theme }}">
                                     <source type="image/webp" media="(max-width: 767px)"
-                                            srcset="./img/content/service/1-286w.webp 286w, ./img/content/service/1-572w.webp 572w">
+                                            srcset="{{ 'assets/img/content/service/1-286w.webp 286w'|theme }}, {{ 'assets/img/content/service/1-572w.webp 572w'|theme }}">
                                     <source type="image/jpg" media="(max-width: 767px)"
-                                            srcset="./img/content/service/1-286w.jpg 286w, ./img/content/service/1-572w.jpg 572w">
-                                    <img src="./img/content/service/1-1024w.jpg" width="1024" height="1024"
+                                            srcset="{{ 'assets/img/content/service/1-286w.jpg 286w'|theme }}, {{ 'assets/img/content/service/1-572w.jpg 572w'|theme }}">
+                                    <img src="{{ 'assets/img/content/service/1-1024w.jpg'|theme }}" width="1024" height="1024"
                                          alt=""></picture>
                             </div>
                             <div class="slider-service__header">
@@ -1343,7 +1342,7 @@ Pace.on('done', () => {
     <section class="section-action" data-animation="header-invert">
         <div class="section-action__main">
             <div class="action">
-                <div class="action__icon" aria-hidden="true"><img src="./img/bg/flower/4.svg" width="56"
+                <div class="action__icon" aria-hidden="true"><img src="{{ 'assets/img/bg/flower/4.svg'|theme }}" width="56"
                                                                   height="56" alt=" " draggable="false"></div>
                 <div class="action__body">
                     <div class="action__heading"><p>Не знаете, что&nbsp;выбрать?</p>
@@ -1360,4 +1359,3 @@ Pace.on('done', () => {
         </div>
     </section>
 </div>
-

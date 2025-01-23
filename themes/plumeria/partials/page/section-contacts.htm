@@ -1,0 +1,14 @@
+{# @var ?string sectionExtraClasses #}
+{# @var string sectionTitle #}
+<div class="section-contacts {% if sectionExtraClasses %}{{ sectionExtraClasses }}{% endif %}">
+    <div class="width">
+        <div class="section-contacts__body">
+            <div class="section-contacts__bg" aria-hidden="true">
+                <img src="{{ 'flower_1.svg'|media }}" width="602" height="635" alt=" " draggable="false">
+            </div>
+            {% partial 'page/section-contacts-contacts' %}
+            {% partial 'page/section-contacts-form' formTitle=sectionTitle %}
+            {% partial 'page/section-contacts-social' %}
+        </div>
+    </div>
+</div>

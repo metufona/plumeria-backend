@@ -1,12 +1,30 @@
 <script>
     const textCursor = document.querySelector('.js-cursor-page .cursor__text')
     const cursor = document.querySelector('.js-cursor-page')
-
+    const video = document.querySelector('.js-about-preloader-video')
     let timeStart
     let state = 0
+    let initProgress = 0
+    let isVideoLoaded = false
+
+    const showBg = () => {
+        video && video.closest('.about-preloader__bg')?.classList.add('is-show')
+    }
+
+    video?.addEventListener('canplay', () => {
+        isVideoLoaded = true
+
+        if (initProgress > 60) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                showBg()
+            }, 4500 - diff)
+        }
+    })
 
     Pace.on('progress', (progress) => {
-        const initProgress = Math.floor(progress)
+        initProgress = Math.floor(progress)
         const sectionPreload = document.querySelector('.js-about-preloader')
 
         if (state === 0) {
@@ -18,38 +36,44 @@
 
             state = 1
         }
+
         if (initProgress > 30 && (state === 1)) {
             const diff = Date.now() - timeStart
 
             setTimeout(() => {
-                textCursor.innerHTML = `<span>{{ 'загрузка'|_ }}</span><span>${initProgress}%</span>`
-                document.documentElement.style.setProperty('--size-title-mask', 66)
+                textCursor.innerHTML = `<span>загрузка</span><span>${initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 36)
                 sectionPreload?.classList.add('is-anim')
             }, 2000 - diff)
 
             state = 2
         }
+
         if (initProgress > 60 && (state === 2)) {
             const diff = Date.now() - timeStart
 
             setTimeout(() => {
-                textCursor.innerHTML = `<span>{{ 'загрузка'|_ }}</span><span>${initProgress}%</span>`
-                document.documentElement.style.setProperty('--size-title-mask', 90)
+                textCursor.innerHTML = `<span>загрузка</span><span>${initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 66)
+
+                isVideoLoaded && showBg()
             }, 4500 - diff)
 
             state = 3
         }
+
         if (initProgress > 90 && (state === 3)) {
             const diff = Date.now() - timeStart
 
             setTimeout(() => {
-                textCursor.innerHTML = `<span>{{ 'листай'|_ }}</span>`
+                textCursor.innerHTML = `<span>листай</span>`
                 document.documentElement.style.setProperty('--size-title-mask', 100)
                 document.body.classList.remove('no-css')
             }, 6500 - diff)
 
             state = 4
         }
+
     })
 
     Pace.on('done', () => {

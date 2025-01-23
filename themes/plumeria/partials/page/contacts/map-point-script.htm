@@ -1,0 +1,12 @@
+<script>
+    window.mapPoint = [
+        {
+            coordinates: { lat: {{ siteSetting('latitude') }}, {{ siteSetting('longitude') }} },
+            properties: {
+                heading: '{{ 'Офис Plumeria'|_ }}',
+                descript: '{{ siteSetting('address') }}',
+                img: '{{ 'assets/img/content/map-marker/1.jpg'|theme }}',
+            }
+        }
+    ]
+</script>

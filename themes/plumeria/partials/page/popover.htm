@@ -1,0 +1,29 @@
+<div class="popover-contacts" data-popover>
+    <div class="popover-contacts__box">
+        <button class="btn btn--size-xl btn--var-primary popover-contacts__btn" type="button">
+            <div class="btn__text">{{ 'Написать нам'|_ }}</div>
+            <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                <use href="#icn-arrow-link"></use>
+            </svg>
+        </button>
+        <ul class="list-social">
+            <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('telegram') }}"><span
+                class="visually-hidden-pz"></span>
+                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                    <use href="#icn-telegram"></use>
+                </svg>
+            </a></li>
+            <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('whatsapp') }}"><span
+                class="visually-hidden-pz">{{ 'ссылка на whatsapp'|_ }}</span>
+                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                    <use href="#icn-wats"></use>
+                </svg>
+            </a></li>
+        </ul>
+    </div>
+    <button class="popover-contacts__chat popover-contacts__chat-btn" type="button">
+        <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+            <use href="#icn-chat"></use>
+        </svg>
+    </button>
+</div>

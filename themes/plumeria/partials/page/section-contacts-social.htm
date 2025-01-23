@@ -1,0 +1,34 @@
+<div class="section-contacts__social">
+    <ul class="list-social">
+    {% if siteSetting('telegram') %}
+        <li class="list-contacts__item">
+            <a class="btn-icon btn-icon--social" href="{{ siteSetting('telegram') }}">
+                <span class="visually-hidden-pz">{{ 'ссылка на telegram'|_ }}</span>
+                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                    <use href="#icn-telegram"></use>
+                </svg>
+            </a>
+        </li>
+    {% endif %}
+    {% if siteSetting('whatsapp') %}
+        <li class="list-contacts__item">
+            <a class="btn-icon btn-icon--social" href="{{ siteSetting('whatsapp') }}">
+                <span class="visually-hidden-pz">{{ 'ссылка на whatsapp'|_ }}</span>
+                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                    <use href="#icn-wats"></use>
+                </svg>
+            </a>
+        </li>
+    {% endif %}
+    {% if siteSetting('facebook') %}
+        <li class="list-contacts__item">
+            <a class="btn-icon btn-icon--social" href="{{ siteSetting('facebook') }}">
+                <span class="visually-hidden-pz">{{ 'ссылка на facebook'|_ }}</span>
+                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                    <use href="#icn-f"></use>
+                </svg>
+            </a>
+        </li>
+    {% endif %}
+    </ul>
+</div>

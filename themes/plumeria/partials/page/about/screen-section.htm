@@ -2,29 +2,24 @@
     <div class="about-preloader">
         <div class="width about-preloader__width">
             <div class="about-preloader__main">
-                <div class="about-preloader__title about-screen__title">
-                    <div class="about-preloader__title-under">
-                        {% partial 'page/about/preloader-title-under-icons' %}
-                    </div>
-                    <div class="about-preloader__title-over">
-                        {% partial 'page/about/preloader-title-over-icons' %}
-                    </div>
+                <div class="about-preloader__title">
+                    {% partial 'page/about/preloader-title-masks' %}
+                    <div class="about-preloader__title-under">{% content 'about/preloader-title.htm' %}</div>
+                    <div class="about-preloader__title-over">{% content 'about/preloader-title.htm' %}</div>
                 </div>
             </div>
+            <div class="about-preloader__icon">
+                {% partial 'page/about/screen-icon' %}
+            </div>
+            <div class="about-preloader__info-box">
+                {% component 'contenteditor' file='about/h1_title.htm' fixture='h1' class='about-preloader__info' %}
+            </div>
         </div>
-    </div>
-    <div class="width about-screen__width">
-        <div class="about-screen__title">
-            {% partial 'page/about/screen-title-icons' %}
+        <div class="about-preloader__bg">
+            <video class="js-about-preloader-video" muted loop playsinline autoplay disablepictureinpicture>
+                <source media="(min-width: 1024px)" src="{{ 'about_1920w.mp4'|media }}">
+                <source media="(orientation: portrait) and (max-width: 1023px)" src="{{ 'about_768w.mp4'|media }}">
+            </video>
         </div>
-        <div class="about-screen__icon">
-            {% partial 'page/about/screen-icon' %}
-        </div>
-        <div class="about-screen__info-box">
-            {% component 'contenteditor' file='about/h1_title.htm' fixture='h1' class='about-screen__info' %}
-        </div>
-        <picture class="picture about-screen__video-box">
-            <img class="about-screen__video" src="{{ 'about.webp'|media }}" srcset="{{ 'about@2x.webp'|media }} 2x" width="1920" height="1024" alt="" loading="lazy">
-        </picture>
     </div>
 </section>

@@ -4,19 +4,19 @@
 
 fields:
     phone_number:
-        label: Phone number
+        label: 'cedro.sitesettings::lang.fields.phone_number'
         type: text
     email:
         label: E-mail
         type: email
     address:
-        label: Address
+        label: 'cedro.sitesettings::lang.fields.address'
         type: text
     default_currency:
-        label: Default Currency
+        label: 'cedro.sitesettings::lang.fields.default_currency'
         type: text
     faq_elements_init_display:
-        label: Number of initially displayed FAQ elements
+        label: 'cedro.sitesettings::lang.fields.faq_elements_init_display'
         type: number
         default: 7
     telegram:
@@ -27,4 +27,10 @@ fields:
         type: text
     facebook:
         label: Facebook
+        type: text
+    latitude:
+        label: 'cedro.sitesettings::lang.fields.latitude'
+        type: text
+    longitude:
+        label: 'cedro.sitesettings::lang.fields.longitude'
         type: text

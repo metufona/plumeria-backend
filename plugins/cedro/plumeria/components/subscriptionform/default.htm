@@ -1,4 +1,4 @@
-<div class="section-subscribe section-subscribe--scalle js-about-subscribe" data-animation="header-invert">
+<div class="section-subscribe {{ __SELF__.extraClasses }}" data-animation="{{ __SELF__.dataAnimation }}">
     <div class="width">
         <div class="section-subscribe__body">
             <div class="section-subscribe__petals" data-animation-list>
@@ -9,9 +9,10 @@
             <div class="section-subscribe__heading" data-fade-in-up>{{ 'Узнавайте о новых объектах быстрее остальных'|_ }}</div>
             <div class="section-subscribe__form">
                 <form class="form-subscribe" data-handler="{{ __SELF__ ~ '::onFormSubmit' }}" data-form="form-subscribe" method="post">
+                    {{ form_token() }}
                     <div class="input-main js-input-reset input-main--second" data-parent>
                         <div class="input-main__field">
-                            <input class="input-main__input" type="text" placeholder="{{ 'ваш e-mail'|_ }}">
+                            <input class="input-main__input" name="email" type="text" placeholder="{{ 'ваш e-mail'|_ }}">
                             <div class="input-main__controls">
                                 <div class="input-main__control">
                                     <div class="input-main__control-inner">
@@ -35,7 +36,7 @@
                             </div>
                         </div>
                     </div>
-                    <button class="btn btn--size-l btn--var-primary form-subscribe__btn" type="button" data-toast="trigger" data-toast-text="{{ 'Вы успешно подписались на&amp;nbsp;рассылку PLUMERIA'|_ }}">
+                    <button class="btn btn--size-l btn--var-primary form-subscribe__btn" type="submit">
                         <div class="btn__text">{{ 'подписаться'|_ }}</div>
                         <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
                             <use href="#icn-arrow-link"></use>
@@ -46,14 +47,3 @@
         </div>
     </div>
 </div>
-<script>
-    const handler = document.querySelector('.form-subscribe').dataset.handler;
-    oc.request('.form-subscribe', handler, {
-        success: function(data) {
-            console.log(typeof(data));
-        },
-        error: function(data) {
-            console.log(typeof(data));
-        }
-    });
-</script>
