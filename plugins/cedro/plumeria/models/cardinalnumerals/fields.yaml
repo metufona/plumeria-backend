@@ -1,0 +1,21 @@
+fields:
+    name:
+        label: 'Название свойства'
+        span: auto
+        type: text
+    code:
+        label: 'Код свойства'
+        span: auto
+        type: text
+    one:
+        label: 'Один (яблоко)'
+        span: auto
+        type: text
+    many:
+        label: 'Много (яблок)'
+        span: auto
+        type: text
+    special:
+        label: 'Особые (яблока)'
+        span: auto
+        type: text

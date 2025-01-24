@@ -1,0 +1,102 @@
+[ProductList]
+sorting = "new"
+
+[Pagination]
+available_count_per_page = "5,10,15"
+count_per_page = 4
+pagination_limit = 5
+active_class = "uk-active"
+button_list = "prev,first,first-more,main,last-more,last,next"
+first_button_name = "First"
+first_button_limit = 3
+first-more_button_name = "..."
+first-more_button_limit = 3
+prev_button_name = "Prev"
+prev_button_limit = 1
+prev-more_button_name = "..."
+prev-more_button_limit = 1
+next-more_button_name = "..."
+next-more_button_limit = 1
+next_button_name = "Next"
+next_button_limit = 1
+last-more_button_name = "..."
+last-more_button_limit = 3
+last_button_name = "Last"
+last_button_limit = 3
+==
+{% set category = CategoryPage.get() %}
+{% set hasItems = category.product_count > 0 %}
+<main class="catalog-page page__main">
+    <section class="head-section head-section--width-l head-section--padding">
+        <div class="width">
+            <div class="head-section__core">
+                {% partial 'page/catalog/head-section-title' %}
+                <div class="head-section__text">{{ this.page.description }}</div>
+                <div class="head-section__block">
+                    {% partial 'page/catalog/search-form.htm' %}
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="catalog-section">
+        <div class="catalog-section__count catalog-section__count--tablet">12 объектов</div>
+        <div class="width catalog-section__width">
+            <div class="catalog-section__head catalog-section__head--desktop">
+                <div class="catalog-section__head-left">
+                    {% partial 'page/catalog/filters-form.htm' %}
+                </div>
+                <div class="catalog-section__head-right">
+                    <div class="catalog-section__count">{{ pluralize(category.product_count, ['объект', 'объекта', 'объектов']) }}</div>
+                    {% partial 'page/catalog/sort-form.htm' %}
+                </div>
+            </div>
+            {% partial 'page/catalog/head-mobile.htm' %}
+        {% if hasItems %}
+            {% items = ProductList.make().sort(ProductList.getSorting()).active().category(category.id) %}
+            <div class="catalog-section__grid">
+            {% for item in items %}
+                {% partial 'page/catalog/card' item=item %}
+            {% endfor %}
+            </div>
+            <div class="catalog-section__pagination-box">
+                <button class="btn btn--size-m btn--var-primary" type="button">
+                    <div class="btn__text">Показать ещё</div>
+                </button>
+                <div class="pagination catalog-section__pagination">
+                    <button class="pagination__btn pagination__btn--prev is-disabled" type="button" aria-label="предыдущая страница">пред.</button>
+                    <ol class="pagination__list">
+                        <li class="pagination__elem">
+                            <button class="pagination__btn is-active" type="button" aria-label="загрузить страницу 1">1</button>
+                        </li>
+                        <li class="pagination__elem">
+                            <button class="pagination__btn" type="button" aria-label="загрузить страницу 2">2</button>
+                        </li>
+                        <li class="pagination__elem">
+                            <button class="pagination__btn" type="button" aria-label="загрузить страницу 3">3</button>
+                        </li>
+                        <li class="pagination__elem">
+                            <div class="pagination__btn">...</div>
+                        </li>
+                        <li class="pagination__elem">
+                            <button class="pagination__btn" type="button" aria-label="загрузить страницу 20">20</button>
+                        </li>
+                    </ol>
+                    <button class="pagination__btn pagination__btn--next" type="button" aria-label="следующая страница">след.</button>
+                </div>
+            </div>
+        {% else  %}
+            <div class="catalog-section__info">
+                <svg class="icn catalog-section__info-icn" width="32" height="32" aria-hidden="true" role="img">
+                    <use href="#icn-decor-5"></use>
+                </svg>
+                {# TODO <p class="catalog-section__info-text">Ничего не найдено по запросу “пкркули”</p> #}
+                <p class="catalog-section__info-text">{{ 'Ничего не найдено' }}</p>
+            </div>
+        {% endif %}
+        </div>
+    </div>
+    {% partial 'page/catalog/call-section.htm' %}
+    {% partial 'page/catalog/info-section.htm'  category=category %}
+    {% component 'subscriptionForm' %}
+</main>
+{% partial 'page/catalog/category-modals.htm' %}

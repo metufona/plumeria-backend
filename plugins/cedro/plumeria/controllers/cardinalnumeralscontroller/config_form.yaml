@@ -1,0 +1,10 @@
+name: CardinalNumeralsController
+form: $/cedro/plumeria/models/cardinalnumerals/fields.yaml
+modelClass: Cedro\Plumeria\Models\CardinalNumerals
+defaultRedirect: cedro/plumeria/cardinalnumeralscontroller
+create:
+    redirect: 'cedro/plumeria/cardinalnumeralscontroller/update/:id'
+    redirectClose: cedro/plumeria/cardinalnumeralscontroller
+update:
+    redirect: cedro/plumeria/cardinalnumeralscontroller
+    redirectClose: cedro/plumeria/cardinalnumeralscontroller

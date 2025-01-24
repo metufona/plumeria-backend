@@ -159,87 +159,19 @@ Pace.on('done', () => {
         </div>
     </div>
     <div class="section-hero__audio" onclick="audioPlay()">
-        <div class="section-hero__audio-msg">нажмите в любом месте, чтобы активировать звук</div>
+        <div class="section-hero__audio-msg">{{ 'нажмите в любом месте, чтобы активировать звук'|_}}</div>
     </div>
 </section>
 <div class="page__sections page__sections--clip">
-    <section class="section-about" data-animation="header-invert">
-        <div class="width">
-            <div class="section-about__body">
-                <div class="section-about__header"><span class="tag tag--var-black tag--size-l">кто мы</span>
-                    <p class="section-about__descript">Plumeria — агентство недвижимости нового формата.
-                        Мы занимаемся продажей и арендой элитной недвижимости в Тайланде</p></div>
-                <div class="section-about__main">
-                    <div class="section-about__petals" aria-hidden="true">
-                        <div class="section-about__petals-item">
-                            <picture>
-                                <source type="image/webp" media="(min-width: 1440px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-218w.webp 218w'|theme }}, {{ 'assets/img/bg/petals/4-436w.webp 436w'|theme }}">
-                                <source type="image/jpg" media="(min-width: 1440px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-218w.jpg 218w'|theme }}, {{ 'assets/img/bg/petals/4-436w.jpg 436w'|theme }}">
-                                <source type="image/webp" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-164w.webp 164w'|theme }}, {{ 'assets/img/bg/petals/4-328w.webp 328w'|theme }}">
-                                <source type="image/jpg" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-164w.jpg 164w'|theme }}, {{ 'assets/img/bg/petals/4-328w.jpg 328w'|theme }}">
-                                <source type="image/webp" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-88w.webp 88w'|theme }}, {{ 'assets/img/bg/petals/4-164w.webp 164w'|theme }}">
-                                <source type="image/jpg" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-88w.jpg 88w'|theme }}, {{ 'assets/img/bg/petals/4-164w.jpg 164w'|theme }}">
-                                <source type="image/webp" media="(max-width: 767px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-88w.webp 88w'|theme }}">
-                                <source type="image/jpg" media="(max-width: 767px)"
-                                        srcset="{{ 'assets/img/bg/petals/4-88w.jpg 88w'|theme }}">
-                                <img src="{{ 'assets/img/bg/petals/4-218w.jpg'|theme }}" width="218" height="218" alt=""></picture>
-                        </div>
-                        <div class="section-about__petals-item">
-                            <picture>
-                                <source type="image/webp" media="(min-width: 1440px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-218w.webp 218w'|theme }}, {{ 'assets/img/bg/petals/5-436w.webp 436w'|theme }}">
-                                <source type="image/jpg" media="(min-width: 1440px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-218w.jpg 218w'|theme }}, {{ 'assets/img/bg/petals/5-436w.jpg 436w'|theme }}">
-                                <source type="image/webp" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-164w.webp 164w'|theme }}, {{ 'assets/img/bg/petals/5-328w.webp 328w'|theme }}">
-                                <source type="image/jpg" media="(min-width: 1280px) and (max-width: 1439px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-164w.jpg 164w'|theme }}, {{ 'assets/img/bg/petals/5-328w.jpg 328w'|theme }}">
-                                <source type="image/webp" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-88w.webp 88w'|theme }}, {{ 'assets/img/bg/petals/5-164w.webp 164w'|theme }}">
-                                <source type="image/jpg" media="(min-width: 768px) and (max-width: 1279px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-88w.jpg 88w'|theme }}, {{ 'assets/img/bg/petals/5-164w.jpg 164w'|theme }}">
-                                <source type="image/webp" media="(max-width: 767px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-88w.webp 88w'|theme }}">
-                                <source type="image/jpg" media="(max-width: 767px)"
-                                        srcset="{{ 'assets/img/bg/petals/5-88w.jpg 88w'|theme }}">
-                                <img src="{{ 'assets/img/bg/petals/5-218w.jpg'|theme }}" width="218" height="218" alt=""></picture>
-                        </div>
-                    </div>
-                    <div class="section-about__video" data-open-modal="#modal-player">
-                        <div class="player js-player is-disabled">
-                            <div class="player__video">
-                                <video src="{{ 'assets/media/video/1.mp4'|theme }}" muted loop
-                                       playsinline autoplay disablepictureinpicture data-player="video"></video>
-                            </div>
-                            <div class="player__controls">
-                                <button class="btn btn--play btn--size-lg" type="button"
-                                        aria-label="Запустить видео">
-                                    <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
-                                        <use href="#icn-play"></use>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% partial 'page/main/about' %}
     <section class="section-preview-object" data-animation="header-invert">
         <div class="section-preview-object__header">
-            <div class="section-preview-object__heading">Объекты</div>
+            <div class="section-preview-object__heading">{{ 'Объекты'|_ }}</div>
             <div class="section-preview-object__controls">
                 <div class="toggle js-tabs">
-                    <button class="toggle__btn is-active" type="button" data-tab="preview-sale">на продажу
+                    <button class="toggle__btn is-active" type="button" data-tab="preview-sale">{{ 'на продажу'|_ }}
                     </button>
-                    <button class="toggle__btn" type="button" data-tab="preview-rent">в аренду</button>
+                    <button class="toggle__btn" type="button" data-tab="preview-rent">{{ 'в аренду'|_ }}</button>
                 </div>
             </div>
         </div>
@@ -306,14 +238,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -377,14 +309,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -448,14 +380,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -472,14 +404,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -505,14 +437,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -538,14 +470,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -571,14 +503,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -604,14 +536,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -637,14 +569,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w'|theme }}, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -740,14 +672,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -811,14 +743,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -882,14 +814,14 @@ Pace.on('done', () => {
                                         <div class="preview-object__img">
                                             <picture>
                                                 <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp 928w, {{ 'assets/img/content/preview-object/1-1856w.webp 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
                                                 <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg 1856w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
                                                 <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp 688w, {{ 'assets/img/content/preview-object/1-1376w.webp 1376w">
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
                                                 <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg" width="928"
+                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
+                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
                                                      height="920" alt=""></picture>
                                         </div>
                                     </div>
@@ -906,14 +838,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -939,14 +871,14 @@ Pace.on('done', () => {
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -967,118 +899,20 @@ Pace.on('done', () => {
                                                 class="visually-hidden-pz">The Ozone Condominium</span></a>
                                         </aricle>
                                     </div>
+
                                     <div class="swiper-slide">
                                         <aricle class="card-object">
                                             <div class="card-object__img">
                                                 <picture>
                                                     <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
                                                     <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
                                                     <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
                                                     <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp 440w, {{ 'assets/img/content/card-object/1-880w.webp 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg 440w, {{ 'assets/img/content/card-object/1-880w.jpg 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp 264w, {{ 'assets/img/content/card-object/1-528w.webp 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w, {{ 'assets/img/content/card-object/1-528w.jpg 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg" width="440"
+                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
+                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
                                                          height="420" alt=""></picture>
                                             </div>
                                             <div class="card-object__tags"><span
@@ -1113,249 +947,15 @@ Pace.on('done', () => {
                 </div>
             </div>
         </div>
-        <div class="section-preview-object__marquee"><a class="marquee js-marquee" href="#"><span
+        <div class="section-preview-object__marquee"><a class="marquee js-marquee" href="/ru/rent"><span
             class="marquee__track" data-marquee-track><span class="marquee__item" data-marquee-item><span
-            class="marquee-item"><span class="marquee-item__text">смотреть все</span><span
-            class="btn-petal"><span class="btn-petal__text">в каталог</span></span></span></span></span></a>
+            class="marquee-item"><span class="marquee-item__text">{{ 'смотреть все'|_ }}</span><span
+            class="btn-petal"><span class="btn-petal__text">{{ 'в каталог'|_ }}</span></span></span></span></span></a>
         </div>
     </section>
-    <section class="section-promo">
-        <div class="section-promo__over">
-            <div class="section-promo__main">
-                <div class="section-promo__main-inner"><span
-                    class="tag tag--var-light tag--size-l">таиланд</span>
-                    <p class="section-promo__msg">Каково это жить на берегу океана, где никогда не бывает зимы,
-                        и куда всегда можно вернуться за ощущением рая?</p></div>
-            </div>
-        </div>
-        <div class="section-promo__under">
-            <div class="section-promo__bg">
-                <video muted loop playsinline autoplay disablepictureinpicture>
-                    <source media="(min-width: 1024px)"
-                            src="{{ 'assets/media/video/3-1920w.mp4'|theme }}">
-                    <source media="(orientation: portrait) and (max-width: 1023px)"
-                            src="{{ 'assets/media/video/3-768w.mp4'|theme }}">
-                </video>
-            </div>
-            <p class="section-promo__msg">Разве можно отказать себе домике на берегу океана где всегда
-                тепло?</p></div>
-    </section>
+    {% partial 'page/main/promo' %}
 </div>
 <div class="page__sections">
-    <section class="section-service">
-        <div class="section-service__header"><span class="tag tag--var-light tag--size-l">Наши услуги</span>
-            <div class="section-service__descript">Plumeria — агентство недвижимости нового формата.
-                Мы занимаемся продажей и арендой элитной недвижимости в Тайланде
-            </div>
-        </div>
-        <div class="section-service__slider">
-            <div class="width">
-                <div class="slider-service js-slider-service">
-                    <div class="slider-service__slides">
-                        <div class="slider-service__slide is-active">
-                            <div class="slider-service__petals">
-                                <div class="slider-service__petals-item">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="{{ 'assets/img/content/service/3-151w.webp 151w, {{ 'assets/img/content/service/3-302w.webp 302w">
-                                        <source type="image/jpg"
-                                                srcset="{{ 'assets/img/content/service/3-151w.jpg 151w, {{ 'assets/img/content/service/3-302w.jpg 302w">
-                                        <img src="{{ 'assets/img/content/service/1-151w.jpg" width="151" height="151"
-                                             alt=""></picture>
-                                </div>
-                                <div class="slider-service__petals-item slider-service__petals-item--lg">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="{{ 'assets/img/content/service/2-804w.webp 804w, {{ 'assets/img/content/service/2-1608w.webp 1608w">
-                                        <source type="image/jpg"
-                                                srcset="{{ 'assets/img/content/service/2-804w.jpg 804w, {{ 'assets/img/content/service/2-1608w.jpg 1608w">
-                                        <img src="{{ 'assets/img/content/service/1-804w.jpg" width="804" height="731"
-                                             alt=""></picture>
-                                </div>
-                            </div>
-                            <div class="slider-service__header">
-                                <div class="slider-service__heading">Продажа</div>
-                            </div>
-                            <div class="slider-service__main">
-                                <div class="slider-service__descript">
-                                    <div class="slider-service__descript-inner">Мы предлагаем разнообразие
-                                        объектов — от роскошных вилл на побережье до современных квартир
-                                        в центре города
-                                    </div>
-                                </div>
-                                <div class="slider-service__controls">
-                                    <div class="slider-service__controls-inner"><a
-                                        class="btn btn--size-l btn--var-invert" href="#">
-                                        <div class="btn__text">смотреть объекты</div>
-                                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true"
-                                             role="img">
-                                            <use href="#icn-arrow-link"></use>
-                                        </svg>
-                                    </a></div>
-                                </div>
-                            </div>
-                            <div class="slider-service__aside">
-                                <div class="slider-service__aside-inner">
-                                    <div class="slider-service__aside-heading">180+</div>
-                                    <div class="slider-service__aside-descript">объектов недвижимости</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slider-service__slide">
-                            <div class="slider-service__cards">
-                                <div class="slider-service__card">
-                                    <div class="card-photo">
-                                        <div class="card-photo__img">
-                                            <picture>
-                                                <source type="image/webp"
-                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.webp 260w, {{ 'assets/img/content/card-photo/1-520w.webp 520w">
-                                                <source type="image/jpg"
-                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.jpg 260w, {{ 'assets/img/content/card-photo/1-520w.jpg 520w">
-                                                <img src="{{ 'assets/img/content/card-photo/1-260w.jpg" width="260"
-                                                     height="260" alt=""></picture>
-                                        </div>
-                                        <div class="card-photo__name">Kiara Reserve Residences</div>
-                                        <div class="card-photo__price">$156 000</div>
-                                    </div>
-                                </div>
-                                <div class="slider-service__card">
-                                    <div class="card-photo">
-                                        <div class="card-photo__img">
-                                            <picture>
-                                                <source type="image/webp"
-                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.webp 260w, {{ 'assets/img/content/card-photo/1-520w.webp 520w">
-                                                <source type="image/jpg"
-                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.jpg 260w, {{ 'assets/img/content/card-photo/1-520w.jpg 520w">
-                                                <img src="{{ 'assets/img/content/card-photo/1-260w.jpg" width="260"
-                                                     height="260" alt=""></picture>
-                                        </div>
-                                        <div class="card-photo__name">Kiara Reserve Residences</div>
-                                        <div class="card-photo__price">$156 000</div>
-                                    </div>
-                                </div>
-                                <div class="slider-service__card">
-                                    <div class="card-photo">
-                                        <div class="card-photo__img">
-                                            <picture>
-                                                <source type="image/webp"
-                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.webp 260w, {{ 'assets/img/content/card-photo/1-520w.webp 520w">
-                                                <source type="image/jpg"
-                                                        srcset="{{ 'assets/img/content/card-photo/1-260w.jpg 260w, {{ 'assets/img/content/card-photo/1-520w.jpg 520w">
-                                                <img src="{{ 'assets/img/content/card-photo/1-260w.jpg" width="260"
-                                                     height="260" alt=""></picture>
-                                        </div>
-                                        <div class="card-photo__name">Kiara Reserve Residences</div>
-                                        <div class="card-photo__price">$156 000</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="slider-service__header">
-                                <div class="slider-service__heading">аренда</div>
-                            </div>
-                            <div class="slider-service__main">
-                                <div class="slider-service__descript">
-                                    <div class="slider-service__descript-inner">Виллы, апартаменты, кондо и дома
-                                        в долгосрочную аренду на райском острове Пхукет
-                                    </div>
-                                </div>
-                                <div class="slider-service__controls">
-                                    <div class="slider-service__controls-inner"><a
-                                        class="btn btn--size-l btn--var-invert" href="#">
-                                        <div class="btn__text">смотреть объекты</div>
-                                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true"
-                                             role="img">
-                                            <use href="#icn-arrow-link"></use>
-                                        </svg>
-                                    </a></div>
-                                </div>
-                            </div>
-                            <div class="slider-service__aside">
-                                <div class="slider-service__aside-inner">
-                                    <div class="slider-service__aside-heading">64</div>
-                                    <div class="slider-service__aside-descript">объекта в&nbsp;аренду</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slider-service__slide">
-                            <div class="slider-service__img">
-                                <picture>
-                                    <source type="image/webp" media="(min-width: 1441px)"
-                                            srcset="{{ 'assets/img/content/service/1-1024w.webp 1024w'|theme }}, {{ 'assets/img/content/service/1-2048w.webp 2048w'|theme }}">
-                                    <source type="image/jpg" media="(min-width: 1441px)"
-                                            srcset="{{ 'assets/img/content/service/1-1024w.jpg 1024w'|theme }}, {{ 'assets/img/content/service/1-2048w.jpg 2048w'|theme }}">
-                                    <source type="image/webp"
-                                            media="(min-width: 1024px) and (max-width: 1440px)"
-                                            srcset="{{ 'assets/img/content/service/1-788w.webp 788w'|theme }}, {{ 'assets/img/content/service/1-1576w.webp 1576w'|theme }}">
-                                    <source type="image/jpg" media="(min-width: 1024px) and (max-width: 1440px)"
-                                            srcset="{{ 'assets/img/content/service/1-788w.jpg 788w'|theme }}, {{ 'assets/img/content/service/1-1576w.jpg 1576w'|theme }}">
-                                    <source type="image/webp" media="(min-width: 768px) and (max-width: 1023px)"
-                                            srcset="{{ 'assets/img/content/service/1-544w.webp 544w'|theme }}, {{ 'assets/img/content/service/1-1088w.webp 1088w'|theme }}">
-                                    <source type="image/jpg" media="(min-width: 768px) and (max-width: 1023px)"
-                                            srcset="{{ 'assets/img/content/service/1-544w.jpg 544w'|theme }}, {{ 'assets/img/content/service/1-1088w.jpg 1088w'|theme }}">
-                                    <source type="image/webp" media="(max-width: 767px)"
-                                            srcset="{{ 'assets/img/content/service/1-286w.webp 286w'|theme }}, {{ 'assets/img/content/service/1-572w.webp 572w'|theme }}">
-                                    <source type="image/jpg" media="(max-width: 767px)"
-                                            srcset="{{ 'assets/img/content/service/1-286w.jpg 286w'|theme }}, {{ 'assets/img/content/service/1-572w.jpg 572w'|theme }}">
-                                    <img src="{{ 'assets/img/content/service/1-1024w.jpg'|theme }}" width="1024" height="1024"
-                                         alt=""></picture>
-                            </div>
-                            <div class="slider-service__header">
-                                <div class="slider-service__heading">управление</div>
-                            </div>
-                            <div class="slider-service__main">
-                                <div class="slider-service__descript">
-                                    <div class="slider-service__descript-inner">Берем на себя все заботы о
-                                        недвижимости на Пхукете и обеспечиваем максимальный доход от ваших
-                                        инвестиций из любой точки
-                                    </div>
-                                </div>
-                                <div class="slider-service__controls">
-                                    <div class="slider-service__controls-inner"><a
-                                        class="btn btn--size-l btn--var-invert" href="#">
-                                        <div class="btn__text">подробнее</div>
-                                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true"
-                                             role="img">
-                                            <use href="#icn-arrow-link"></use>
-                                        </svg>
-                                    </a></div>
-                                </div>
-                            </div>
-                            <div class="slider-service__aside">
-                                <div class="slider-service__aside-inner">
-                                    <div class="slider-service__aside-heading">23</div>
-                                    <div class="slider-service__aside-descript">опытных сотрудника в&nbsp;команде</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="slider-service__pagination">
-                        <div class="slider-service__counter"><span class='slider-service__count'>01</span><span>—3</span>
-                        </div>
-                        <button class="slider-service__pag is-active"></button>
-                        <button class="slider-service__pag"></button>
-                        <button class="slider-service__pag"></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="section-action" data-animation="header-invert">
-        <div class="section-action__main">
-            <div class="action">
-                <div class="action__icon" aria-hidden="true"><img src="{{ 'assets/img/bg/flower/4.svg'|theme }}" width="56"
-                                                                  height="56" alt=" " draggable="false"></div>
-                <div class="action__body">
-                    <div class="action__heading"><p>Не знаете, что&nbsp;выбрать?</p>
-                        <p>Напишите и мы вам поможем</p></div>
-                    <div class="action__descript">Подберём квартиру под ваши запросы</div>
-                </div>
-                <div class="action__controls"><a class="btn btn--size-l btn--var-primary" href="#">
-                    <div class="btn__text">Подобрать квартиру</div>
-                    <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
-                        <use href="#icn-arrow-link"></use>
-                    </svg>
-                </a></div>
-            </div>
-        </div>
-    </section>
+    {% partial 'page/service-section' %}
+    {% partial 'page/main/action' %}
 </div>

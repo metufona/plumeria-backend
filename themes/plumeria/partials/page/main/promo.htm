@@ -1,0 +1,21 @@
+<section class="section-promo">
+    <div class="section-promo__over">
+        <div class="section-promo__main">
+            <div class="section-promo__main-inner"><span
+                class="tag tag--var-light tag--size-l">{{ 'таиланд'|_ }}</span>
+                {% component 'contenteditor' file='main/promo_msg1' fixture='p' class='section-promo__msg' %}
+            </div>
+        </div>
+    </div>
+    <div class="section-promo__under">
+        <div class="section-promo__bg">
+            <video muted loop playsinline autoplay disablepictureinpicture>
+                <source media="(min-width: 1024px)"
+                        src="{{ 'assets/media/video/3-1920w.mp4'|theme }}">
+                <source media="(orientation: portrait) and (max-width: 1023px)"
+                        src="{{ 'assets/media/video/3-768w.mp4'|theme }}">
+            </video>
+        </div>
+        {% component 'contenteditor' file='main/promo_msg2' fixture='p' class='section-promo__msg' %}
+    </div>
+</section>

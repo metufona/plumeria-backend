@@ -1,0 +1,260 @@
+<template data-template="modal">
+    <div class="hystmodal modal hystmodal--filter modal--filter" id="modal-sort" aria-hidden="true" data-lenis-prevent>
+        <div class="hystmodal__wrap modal__wrap">
+            <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+                <span class="modal__loader" aria-hidden="true" data-modal-loader>
+                    <svg class="icn modal__loader-icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-loading"></use>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </div>
+</template>
+<template id="template-modal-sort" data-template="modal-body">
+    <div class="modal-sort modal-filter">
+        <div class="modal-filter__box">
+            <div class="modal-filter__head">
+                <div class="modal-filter__title">Выберите сортировку</div><button
+                class="btn-circle btn-circle--var-secondary" type="button" data-hystclose><svg
+                class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                <use href="#icn-menu-close"></use>
+            </svg></button>
+            </div>
+            <div class="modal-filter__body">
+                <label class="radio">
+                    <input class="radio__input" type="radio" name="sort" value="1" checked>
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">по умолчанию</span>
+                    </div>
+                </label>
+                <label class="radio"><input class="radio__input" type="radio" name="sort" value="2">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">по увеличению цены</span>
+                    </div>
+                </label>
+                <label class="radio"><input class="radio__input" type="radio" name="sort" value="3">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">по уменьшению цены</span>
+                    </div>
+                </label>
+                <label class="radio">
+                    <input class="radio__input" type="radio" name="sort" value="4">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">по увеличению кол-ва спален</span>
+                    </div>
+                </label>
+                <label class="radio"><input class="radio__input" type="radio" name="sort" value="5">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">по уменьшению кол-васпален</span>
+                    </div>
+                </label>
+                <label class="radio"><input class="radio__input" type="radio" name="sort" value="6">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">по увеличению площади</span>
+                    </div>
+                </label>
+                <label class="radio">
+                    <input class="radio__input" type="radio" name="sort" value="7">
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">по уменьшению площади</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </div>
+</template>
+<div class="hystmodal modal hystmodal--filter modal--filter" id="modal-filter" aria-hidden="true" data-lenis-prevent>
+    <div class="hystmodal__wrap modal__wrap">
+        <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+            <div class="modal-sort modal-filter">
+                <form class="modal-filter__box js-filters-short" action="#">
+                    <header class="modal-filter__head">
+                        <h3 class="modal-filter__title">Все фильтры</h3>
+                        <button class="btn-circle btn-circle--var-secondary" type="button" data-hystclose>
+                            <svg class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                                <use href="#icn-menu-close"></use>
+                            </svg>
+                        </button>
+                    </header>
+                    <div class="modal-filter__body">
+                        <fieldset class="modal-filter__elem" data-filter="bedroom">
+                            <legend class="modal-filter__name">выберите количество</legend>
+                            <ul class="modal-filter__list">
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="0">
+                                        <span class="checkbox__title">студия</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="1">
+                                        <span class="checkbox__title">1 спальная</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="2">
+                                        <span class="checkbox__title">2 спальных</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="3">
+                                        <span class="checkbox__title">3 спальных</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="4">
+                                        <span class="checkbox__title">4 спальных</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="5">
+                                        <span class="checkbox__title">5 спальных</span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+                        <fieldset class="modal-filter__elem" data-filter="type">
+                            <legend class="modal-filter__name">выберите тип</legend>
+                            <ul class="modal-filter__list">
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-type" value="0">
+                                        <span class="checkbox__title">таунхаус</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-type" value="1">
+                                        <span class="checkbox__title">апартаменты</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-type" value="2">
+                                        <span class="checkbox__title">вилла</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-type" value="3">
+                                        <span class="checkbox__title">пентхаус</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-type" value="4">
+                                        <span class="checkbox__title">дуплекс</span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+                        <fieldset class="modal-filter__elem" data-filter="price">
+                            <legend class="modal-filter__name">выберите диапазон</legend>
+                            <div class="modal-filter__range">
+                                <div class="range js-range">
+                                    <div class="range__display">
+                                        <label class="range__result">
+                                            <span class="range__text">от</span>
+                                            <input class="range__input" type="text" data-range="input-min" name="price-min" value="590990" data-base-value="">
+                                            <span class="range__units">₽</span>
+                                        </label>
+                                        <span class="range__dash" aria-hidden="true"></span>
+                                        <label class="range__result"><span class="range__text">до</span>
+                                            <input class="range__input" type="text" data-range="input-max" name="price-max" value="1000990" data-base-value="">
+                                            <span class="range__units">₽</span>
+                                        </label>
+                                    </div>
+                                    <div class="range__slider" data-range="slider" data-range-name="price" data-min="590990" data-max="1000990" data-start-min="590990" data-start-max="1000990"></div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="modal-filter__elem" data-filter="area">
+                            <legend class="modal-filter__name">выберите район</legend>
+                            <ul class="modal-filter__list">
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="bangtao-beach">
+                                        <span class="checkbox__title">bangtao beach</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="kamala">
+                                        <span class="checkbox__title">kamala</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="patong">
+                                        <span class="checkbox__title">patong</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="karon">
+                                        <span class="checkbox__title">karon</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="kata">
+                                        <span class="checkbox__title">kata</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="bangtao-beach">
+                                        <span class="checkbox__title">bangtao beach</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="kamala">
+                                        <span class="checkbox__title">kamala</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="patong">
+                                        <span class="checkbox__title">patong</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="karon">
+                                        <span class="checkbox__title">karon</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="checkbox">
+                                        <input class="checkbox__input" type="checkbox" name="catalog-area" value="kata">
+                                        <span class="checkbox__title">kata</span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+                        <div class="modal-filter__bottom">
+                            <button class="btn btn--size-l btn--var-primary" type="submit">
+                                <div class="btn__text">сохранить</div>
+                            </button>
+                            <output class="modal-filter__count">12 объектов</output>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

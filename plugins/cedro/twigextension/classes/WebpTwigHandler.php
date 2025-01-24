@@ -1,9 +1,9 @@
 <?php
 
-namespace Cedro\TwigExtension;
+namespace Cedro\TwigExtension\Classes;
 
-use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 use SplFileInfo;
 use Throwable;
 

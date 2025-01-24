@@ -21,7 +21,9 @@
         "lovata/filtershopaholic-plugin": "^1.8",
         "lovata/propertiesshopaholic-plugin": "^2.2",
         "lovata/relatedproductsshopaholic-plugin": "^1.3",
-        "vojtasvoboda/twigextensions-plugin": "^2.0"
+        "vojtasvoboda/twigextensions-plugin": "^2.0",
+        "lovata/fakedatashopaholic-plugin": "^1.2",
+        "bizmark/elasticsearchshopaholic-plugin": "^1.0.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^8.5|^9.0"

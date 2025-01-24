@@ -1,6 +1,9 @@
-<?php namespace Cedro\TwigExtension;
+<?php
 
-use Backend;
+namespace Cedro\TwigExtension;
+
+use Cedro\TwigExtension\Classes\StringHandler;
+use Cedro\TwigExtension\Classes\WebpTwigHandler;
 use System\Classes\PluginBase;
 
 
@@ -33,6 +36,7 @@ class Plugin extends PluginBase
             ],
             'functions' => [
                 'hasWebp' => fn(string $uri) => (new WebpTwigHandler(storage_path()))->tryWebp($uri),
+                'pluralize' => [StringHandler::class, 'pluralize'],
             ]
         ];
     }

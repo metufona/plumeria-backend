@@ -1,0 +1,207 @@
+<form class="form-choice js-filters">
+    <div class="tooltip-filter" data-tooltip="tooltip" data-filter="bedroom">
+        <div class="tooltip-filter__control">
+            <button class="tooltip-filter__name" type="button" aria-label="выберите сортировку" data-tooltip="opener">
+                <div class="tooltip-filter__text">кол-во спален</div>
+                <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-arrow-down"></use>
+                </svg>
+            </button>
+            <div class="tooltip-filter__aside">
+                <div class="filter-count">
+                    <div class="filter-count__info">
+                        <div class="filter-count__value" data-filter-count>1</div>
+                    </div>
+                    <button class="filter-count__btn" type="button" aria-label="сбросить фильтр" data-filter-reset>
+                        <svg class="icn filter-count__icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-close"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="tooltip-filter__body" data-tooltip="body">
+            <div class="tooltip-filter__title">выберите количество</div>
+            <div class="tooltip-filter__list">
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="0">
+                    <span class="checkbox__title">студия</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="1">
+                    <span class="checkbox__title">1 спальная</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="2">
+                    <span class="checkbox__title">2 спальных</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="3">
+                    <span class="checkbox__title">3 спальных</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="4">
+                    <span class="checkbox__title">4 спальных</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-bedroom" value="5">
+                    <span class="checkbox__title">5 спальных</span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="tooltip-filter tooltip-filter--width" data-tooltip="tooltip" data-filter="type">
+        <div class="tooltip-filter__control">
+            <button class="tooltip-filter__name" type="button" aria-label="выберите сортировку" data-tooltip="opener">
+                <div class="tooltip-filter__text">тип недвижимости</div>
+                <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-arrow-down"></use>
+                </svg>
+            </button>
+            <div class="tooltip-filter__aside">
+                <div class="filter-count">
+                    <div class="filter-count__info">
+                        <div class="filter-count__value" data-filter-count>1</div>
+                    </div>
+                    <button class="filter-count__btn" type="button" aria-label="сбросить фильтр" data-filter-reset>
+                        <svg class="icn filter-count__icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-close"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="tooltip-filter__body" data-tooltip="body">
+            <div class="tooltip-filter__title">выберите тип</div>
+            <div class="tooltip-filter__list">
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-type" value="0">
+                    <span class="checkbox__title">таунхаус</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-type" value="1">
+                    <span class="checkbox__title">апартаменты</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-type" value="2">
+                    <span class="checkbox__title">вилла</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-type" value="3">
+                    <span class="checkbox__title">пентхаус</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-type" value="4">
+                    <span class="checkbox__title">дуплекс</span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="tooltip-filter tooltip-filter--width-l" data-tooltip="tooltip" data-filter="price">
+        <div class="tooltip-filter__control">
+            <button class="tooltip-filter__name" type="button" aria-label="выберите сортировку" data-tooltip="opener">
+                <div class="tooltip-filter__text">цена</div>
+                <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-arrow-down"></use>
+                </svg>
+            </button>
+            <div class="tooltip-filter__aside">
+                <div class="filter-count">
+                    <div class="filter-count__info">
+                        <div class="filter-count__value" data-filter-count>1</div>
+                    </div>
+                    <button class="filter-count__btn" type="button" aria-label="сбросить фильтр" data-filter-reset>
+                        <svg class="icn filter-count__icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-close"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="tooltip-filter__body" data-tooltip="body">
+            <div class="tooltip-filter__title">выберите диапазон</div>
+            <div class="range js-range">
+                <div class="range__display">
+                    <label class="range__result">
+                        <span class="range__text">от</span>
+                        <input class="range__input" type="text" data-range="input-min" name="price-min" value="0" data-base-value="">
+                        <span class="range__units">₽</span>
+                    </label>
+                    <span class="range__dash" aria-hidden="true"></span>
+                    <label class="range__result">
+                        <span class="range__text">до</span>
+                        <input class="range__input" type="text" data-range="input-max" name="price-max" value="1000990" data-base-value="">
+                        <span class="range__units">₽</span>
+                    </label>
+                </div>
+                <div class="range__slider" data-range="slider" data-range-name="price" data-min="0" data-max="1000990" data-start-min="0" data-start-max="1000990"></div>
+            </div>
+        </div>
+    </div>
+    <div class="tooltip-filter" data-tooltip="tooltip" data-filter="area">
+        <div class="tooltip-filter__control">
+            <button class="tooltip-filter__name" type="button" aria-label="выберите сортировку" data-tooltip="opener">
+                <div class="tooltip-filter__text">район</div>
+                <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-arrow-down"></use>
+                </svg>
+            </button>
+            <div class="tooltip-filter__aside">
+                <div class="filter-count">
+                    <div class="filter-count__info">
+                        <div class="filter-count__value" data-filter-count>1</div>
+                    </div><button class="filter-count__btn" type="button"
+                                  aria-label="сбросить фильтр" data-filter-reset><svg
+                    class="icn filter-count__icn" width="16" height="16"
+                    aria-hidden="true" role="img">
+                    <use href="#icn-close"></use>
+                </svg></button>
+                </div>
+            </div>
+        </div>
+        <div class="tooltip-filter__body" data-tooltip="body">
+            <div class="tooltip-filter__title">выберите район</div>
+            <div class="tooltip-filter__list">
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="bangtao-beach">
+                    <span class="checkbox__title">bangtao beach</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="kamala">
+                    <span class="checkbox__title">kamala</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="patong">
+                    <span class="checkbox__title">patong</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="karon">
+                    <span class="checkbox__title">karon</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="kata">
+                    <span class="checkbox__title">kata</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="bangtao-beach">
+                    <span class="checkbox__title">bangtao beach</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="kamala">
+                    <span class="checkbox__title">kamala</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="patong">
+                    <span class="checkbox__title">patong</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="karon">
+                    <span class="checkbox__title">karon</span></label>
+                <label class="checkbox">
+                    <input class="checkbox__input" type="checkbox" name="catalog-area" value="kata">
+                    <span class="checkbox__title">kata</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</form>

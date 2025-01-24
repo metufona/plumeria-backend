@@ -1,0 +1,11 @@
+columns:
+    name:
+        label: 'Название свойства'
+        type: text
+        searchable: true
+        sortable: true
+    code:
+        label: 'Код свойства'
+        type: text
+        searchable: true
+        sortable: true

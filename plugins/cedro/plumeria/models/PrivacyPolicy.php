@@ -4,6 +4,7 @@ namespace Cedro\Plumeria\Models;
 
 use Cedro\Plumeria\Classes\ActiveScopeTrait;
 use Model;
+use RainLab\Translate\Behaviors\TranslatableModel;
 
 /**
  * Model
@@ -11,6 +12,10 @@ use Model;
 class PrivacyPolicy extends Model
 {
     use ActiveScopeTrait;
+
+    public $implement = [
+        TranslatableModel::class
+    ];
 
     /**
      * @var bool timestamps are disabled.
@@ -22,4 +27,6 @@ class PrivacyPolicy extends Model
      * @var string table in the database used by the model.
      */
     public $table = 'cedro_plumeria_privacy_policy';
+
+    public array $translatable = ['title', 'text'];
 }

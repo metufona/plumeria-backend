@@ -1,0 +1,9 @@
+{% set directory = 'catalog/titles/' %}
+{% set leftPartFile = directory ~ this.page.id ~ '-left.htm' %}
+{% set rightPartFile = directory ~ this.page.id ~ '-right.htm' %}
+<h1 class="head-section__title">
+    {% component 'contenteditor' file=leftPartFile fixture='span' %}
+    <svg class="icn head-section__title-icn" width="56" height="56" aria-hidden="true" role="img">
+        <use href="#icn-decor-1"></use>
+    </svg>{% component 'contenteditor' file=rightPartFile fixture='span' %}
+</h1>

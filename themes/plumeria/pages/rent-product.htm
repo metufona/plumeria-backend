@@ -1,0 +1,216 @@
+title = "Product page"
+url = "/:category/:slug"
+layout = "default"
+meta_title = "Product page"
+
+[CategoryPage]
+slug = "{{ :category }}"
+slug_required = 1
+smart_url_check = 0
+
+[ProductPage]
+slug = "{{ :slug }}"
+slug_required = 1
+
+[CatalogBreadcrumbs]
+
+[ProductData]
+
+
+==
+{# Get product item #}
+{# @var obProduct \Lovata\Shopaholic\Classes\Item\ProductItem #}
+{% set obProduct = ProductPage.get() %}
+
+{# Get breadcrumbs #}
+{% set arBreadcrumbs = CatalogBreadcrumbs.getByProductID(obProduct.id) %}
+
+{# Get offer #}
+{% set obOffer = obProduct.offer.active().first() %}
+
+<main class="catalog-page page__main">
+
+    <div class="section-product">
+        <div class="width">
+            <div class="section-product__grid">
+                <div class="section-product__left">
+                    <div class="breadcrumbs section-product__breadcrumbs">
+                        {% partial 'catalog/product/bread' arBreadcrumbs=arBreadcrumbs %}
+                    </div>
+                    <div class="section-product__head"><h1 class="section-product__title">{{ obProduct.name }}</h1>
+                        <div class="section-product__data">
+                            <div class="prod-data">
+                                <div class="prod-data__icon">
+                                    <svg class="icn prod-data__icn" width="16" height="16" aria-hidden="true"
+                                         role="img">
+                                        <use href="#icn-banknote"></use>
+                                    </svg>
+                                </div>
+                                <div class="prod-data__text">{{ obOffer.price }} {{ obOffer.currency }}</div>
+                            </div>
+                            {% set address = obProduct.property.getByCode('address').property_value.getValueString() %}
+                            {% if address is not empty %}
+                            <div class="prod-data">
+                                <div class="prod-data__icon">
+                                    <svg class="icn prod-data__icn" width="16" height="16" aria-hidden="true"
+                                         role="img">
+                                        <use href="#icn-map"></use>
+                                    </svg>
+                                </div>
+
+                                <div class="prod-data__text">{{ address }}</div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="section-product__body">
+                        <div class="section-product__content">
+                            {% if obProduct.preview_text is not empty %}
+                                <div class="section-product__content-text">
+                                    {{ obProduct.preview_text }}
+                                    {{ obProduct.description|raw }}
+                                </div>
+                            {% endif %}
+                            <a class="section-product__link link link--secondary" href="#anchor-char">{{ 'Читать подробнее'|_ }}</a></div>
+                        {# сюда компонент с лейблами #}
+                        <div class="section-product__btns">
+                            <button class="btn btn--size-l btn--var-primary section-product__btn" type="button"
+                                    data-open-modal="#modal-rent">
+                                <div class="btn__text">{{ 'Забронировать'|_ }}</div>
+                                <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-arrow-link"></use>
+                                </svg>
+                            </button>
+                            <button class="btn btn--size-l btn--var-secondary section-product__btn"
+                                    type="button" data-toast="trigger"
+                                    data-toast-text="{{ 'Ссылка скопирована в буфер обмена'|_ }}" data-copy-url>
+                                <div class="btn__text">{{ 'поделиться'|_ }}</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-product__right">
+                    <div class="section-product__slider product-slider" data-carousel="product">
+                        <div class="product-slider__thumbs-box">
+                            <div class="product-slider__thumbs swiper" data-slider-thumbs>
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide product-slider__thumb">
+                                        <picture class="picture product-slider__thumb-card">
+                                            <source type="image/webp"
+                                                    srcset="img/content/catalog/c-1.webp, img/content/catalog/c-1@2x.webp 2x">
+                                            <img class="product-slider__thumb-img"
+                                                 src="./img/content/catalog/c-1.jpg"
+                                                 srcset="./img/content/catalog/c-1@2x.jpg 2x" width="64"
+                                                 height="64" alt="" loading="lazy"></picture>
+                                    </div>
+                                    <div class="swiper-slide product-slider__thumb">
+                                        <picture class="picture product-slider__thumb-card">
+                                            <source type="image/webp"
+                                                    srcset="img/content/catalog/c-2.webp, img/content/catalog/c-2@2x.webp 2x">
+                                            <img class="product-slider__thumb-img"
+                                                 src="./img/content/catalog/c-2.jpg"
+                                                 srcset="./img/content/catalog/c-2@2x.jpg 2x" width="64"
+                                                 height="64" alt="" loading="lazy"></picture>
+                                    </div>
+                                    <div class="swiper-slide product-slider__thumb">
+                                        <picture class="picture product-slider__thumb-card">
+                                            <source type="image/webp"
+                                                    srcset="img/content/catalog/c-3.webp, img/content/catalog/c-3@2x.webp 2x">
+                                            <img class="product-slider__thumb-img"
+                                                 src="./img/content/catalog/c-3.jpg"
+                                                 srcset="./img/content/catalog/c-3@2x.jpg 2x" width="64"
+                                                 height="64" alt="" loading="lazy"></picture>
+                                    </div>
+                                    <div class="swiper-slide product-slider__thumb">
+                                        <picture class="picture product-slider__thumb-card">
+                                            <source type="image/webp"
+                                                    srcset="img/content/catalog/c-4.webp, img/content/catalog/c-4@2x.webp 2x">
+                                            <img class="product-slider__thumb-img"
+                                                 src="./img/content/catalog/c-4.jpg"
+                                                 srcset="./img/content/catalog/c-4@2x.jpg 2x" width="64"
+                                                 height="64" alt="" loading="lazy"></picture>
+                                    </div>
+                                    <div class="swiper-slide product-slider__thumb">
+                                        <picture class="picture product-slider__thumb-card">
+                                            <source type="image/webp"
+                                                    srcset="img/content/catalog/c-5.webp, img/content/catalog/c-5@2x.webp 2x">
+                                            <img class="product-slider__thumb-img"
+                                                 src="./img/content/catalog/c-5.jpg"
+                                                 srcset="./img/content/catalog/c-5@2x.jpg 2x" width="64"
+                                                 height="64" alt="" loading="lazy"></picture>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="product-slider__thumbs-count" data-open-modal="#modal-gallery"
+                                    type="button">+25
+                            </button>
+                        </div>
+                        <div class="product-slider__main swiper" data-slider-main
+                             data-open-modal="#modal-gallery">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="product-slider__card-video">
+                                        <picture class="picture product-slider__card-pic">
+                                            <source type="image/webp"
+                                                    srcset="img/content/catalog/c-1.webp, img/content/catalog/c-1@2x.webp 2x">
+                                            <img class="product-slider__card-img"
+                                                 src="./img/content/catalog/c-1.jpg"
+                                                 srcset="./img/content/catalog/c-1@2x.jpg 2x" width="928"
+                                                 height="976" alt="" loading="lazy"></picture>
+                                        <button class="btn btn--play product-slider__btn-video" type="button"
+                                                aria-label="Запустить видео">
+                                            <svg class="icn btn__icn" width="24" height="24" aria-hidden="true"
+                                                 role="img">
+                                                <use href="#icn-play"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <picture class="picture product-slider__card-pic">
+                                        <source type="image/webp"
+                                                srcset="img/content/catalog/c-2.webp, img/content/catalog/c-2@2x.webp 2x">
+                                        <img class="product-slider__card-img"
+                                             src="./img/content/catalog/c-2.jpg"
+                                             srcset="./img/content/catalog/c-2@2x.jpg 2x" width="928"
+                                             height="976" alt="" loading="lazy"></picture>
+                                </div>
+                                <div class="swiper-slide">
+                                    <picture class="picture product-slider__card-pic">
+                                        <source type="image/webp"
+                                                srcset="img/content/catalog/c-3.webp, img/content/catalog/c-3@2x.webp 2x">
+                                        <img class="product-slider__card-img"
+                                             src="./img/content/catalog/c-3.jpg"
+                                             srcset="./img/content/catalog/c-3@2x.jpg 2x" width="928"
+                                             height="976" alt="" loading="lazy"></picture>
+                                </div>
+                                <div class="swiper-slide">
+                                    <picture class="picture product-slider__card-pic">
+                                        <source type="image/webp"
+                                                srcset="img/content/catalog/c-4.webp, img/content/catalog/c-4@2x.webp 2x">
+                                        <img class="product-slider__card-img"
+                                             src="./img/content/catalog/c-4.jpg"
+                                             srcset="./img/content/catalog/c-4@2x.jpg 2x" width="928"
+                                             height="976" alt="" loading="lazy"></picture>
+                                </div>
+                                <div class="swiper-slide">
+                                    <picture class="picture product-slider__card-pic">
+                                        <source type="image/webp"
+                                                srcset="img/content/catalog/c-5.webp, img/content/catalog/c-5@2x.webp 2x">
+                                        <img class="product-slider__card-img"
+                                             src="./img/content/catalog/c-5.jpg"
+                                             srcset="./img/content/catalog/c-5@2x.jpg 2x" width="928"
+                                             height="976" alt="" loading="lazy"></picture>
+                                </div>
+                            </div>
+                            <button class="tag-main tag-main--base tag-main--md product-slider__btn-plan"
+                                    type="button" data-open-modal="#modal-gallery" data-open-plan><span
+                                class="tag-main__text">смотреть планировку</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
