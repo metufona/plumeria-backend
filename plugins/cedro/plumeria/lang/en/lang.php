@@ -55,4 +55,7 @@ return [
             'in' => 'an invalid token was passed',
         ]
     ],
+    'unsorted' => [
+        'by_default' => 'by default',
+    ],
 ];

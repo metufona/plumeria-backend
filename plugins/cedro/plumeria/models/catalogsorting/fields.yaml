@@ -1,0 +1,19 @@
+fields:
+    label:
+        label: Название
+        span: auto
+        type: text
+    code:
+        label: Код
+        span: auto
+        type: text
+    active:
+        label: Активный
+        span: auto
+        default: 1
+        type: switch
+    order:
+        label: Порядок/Сортировка
+        span: auto
+        default: '10'
+        type: number

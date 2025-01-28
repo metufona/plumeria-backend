@@ -11,6 +11,7 @@ return [
     'fields' => [
         'address' => 'Address',
         'default_currency' => 'Default Currency',
+        'default_sort_code' => 'Catalog default sort code',
         'faq_elements_init_display' => 'Number of initially displayed FAQ elements',
         'latitude' => 'Latitude',
         'longitude' => 'Longitude',

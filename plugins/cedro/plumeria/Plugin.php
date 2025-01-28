@@ -2,7 +2,9 @@
 
 namespace Cedro\Plumeria;
 
+use Cedro\Plumeria\Classes\CatalogLabelsHelper;
 use Cedro\Plumeria\Components\AboutTeamList;
+use Cedro\Plumeria\Components\CatalogSorting;
 use Cedro\Plumeria\Components\CurrencyPicker;
 use Cedro\Plumeria\Components\FaqList;
 use Cedro\Plumeria\Components\Feedback;
@@ -37,6 +39,7 @@ class Plugin extends PluginBase
     public function registerComponents(): array
     {
         return [
+            CatalogSorting::class => 'CatalogSorting',
             CurrencyPicker::class => 'currencyPicker',
             FaqList::class => 'faqList',
             Feedback::class => 'feedback',
@@ -52,5 +55,14 @@ class Plugin extends PluginBase
      */
     public function registerSettings()
     {
+    }
+
+    public function registerMarkupTags(): array
+    {
+        return [
+            'functions' => [
+                'getLabels' => [CatalogLabelsHelper::class, 'getLabels'],
+            ],
+        ];
     }
 }

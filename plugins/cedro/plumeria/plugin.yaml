@@ -10,6 +10,10 @@ navigation:
         url: /
         icon: icon-globe
         sideMenu:
+            catalog-sorting:
+                label: 'Сортировки каталога'
+                url: cedro/plumeria/catalogsortingcontroller
+                icon: icon-sort
             currencies:
                 label: 'cedro.plumeria::lang.menu.currencies'
                 url: cedro/plumeria/currenciescontroller

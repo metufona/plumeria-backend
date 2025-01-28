@@ -11,6 +11,7 @@ return [
     'fields' => [
         'address' => 'Адрес',
         'default_currency' => 'Валюта по умолчанию',
+        'default_sort_code' => 'Код сортировки в каталоге по умолчанию',
         'faq_elements_init_display' => 'Количество отображенных изначально элементов FAQ',
         'latitude' => 'Широта',
         'longitude' => 'Долгота',

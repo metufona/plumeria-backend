@@ -1,0 +1,32 @@
+{% if __SELF__.items %}
+{% set handler = __SELF__ ~ '::onSortChecked' %}
+{% set dataRequestAttribute = 'data-request=' ~ handler %}
+<form class="form-sort">
+    <div class="tooltip-filter tooltip-filter--right tooltip-filter--width" data-tooltip="tooltip">
+        <div class="tooltip-filter__control">
+            <button class="tooltip-filter__name" type="button" aria-label="{{ 'выберите сортировку'|_ }}" data-tooltip="opener">
+                <div class="tooltip-filter__text">{{ __SELF__.currentSortLabel }}</div>
+                <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-arrow-down"></use>
+                </svg>
+            </button>
+        </div>
+        <div class="tooltip-filter__body" data-tooltip="body">
+            <div class="tooltip-filter__title">{{ 'выберите сортировку'|_ }}</div>
+        {% for item in __SELF__.items %}
+            <label class="radio">
+            {% if item.code == __SELF__.currentSortCode %}
+                <input class="radio__input" type="radio" name="sort" value="{{ item.code }}" checked>
+            {% else %}
+                <input class="radio__input" type="radio" name="sort" value="{{ item.code }}" {{dataRequestAttribute}} data-request-data="code: '{{ item.code }}'">
+            {% endif %}
+                <div class="radio__box">
+                    <div class="radio__custom-input"></div>
+                    <span class="radio__title">{{ item.label }}</span>
+                </div>
+            </label>
+        {% endfor %}
+        </div>
+    </div>
+</form>
+{% endif %}

@@ -37,7 +37,7 @@ function onStart()
                     {% component 'headerMenu' code='main-menu' %}
                     <div class="header__right">
                         {% component 'sitePicker' %}
-                        {% component 'currencyPicker' type='regular' currentCurrency=this.page.currentCurrency %}
+                        {% component 'currencyPicker' type='regular' currentCurrency=currentCurrency %}
                         {% partial 'header/buttons' %}
                     </div>
                 </div>

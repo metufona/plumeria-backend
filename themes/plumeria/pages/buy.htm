@@ -5,6 +5,8 @@ description = "Покупка жилья на Пхукете — отличн�
 
 [subscriptionForm]
 
+[CatalogSorting]
+
 [CategoryPage]
 slug = "buy"
 slug_required = 1
@@ -14,6 +16,15 @@ skip_error = 0
 
 [ProductList]
 sorting = "new"
+==
+use Lovata\Shopaholic\Classes\Helper\CurrencyHelper;
+use Lovata\Shopaholic\Classes\Helper\PriceTypeHelper;
+function onStart()
+{
+    $this['currentSortCode'] = Cookie::get('catalog-sort', SiteSetting::get('default_sort_code', 'new'));
+    CurrencyHelper::instance()->switchActive($this['currentCurrency']);
+    PriceTypeHelper::instance()->switchActive($this['currentCurrency']);
+}
 ==
 {% put div_page_extra_classes = 'page--padding' %}
 {% put header_extra_classes = 'header--invert header--bg' %}

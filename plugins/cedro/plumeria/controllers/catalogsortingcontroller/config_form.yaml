@@ -1,0 +1,10 @@
+name: CatalogSortingController
+form: $/cedro/plumeria/models/catalogsorting/fields.yaml
+modelClass: Cedro\Plumeria\Models\CatalogSorting
+defaultRedirect: cedro/plumeria/catalogsortingcontroller
+create:
+    redirect: 'cedro/plumeria/catalogsortingcontroller/update/:id'
+    redirectClose: cedro/plumeria/catalogsortingcontroller
+update:
+    redirect: cedro/plumeria/catalogsortingcontroller
+    redirectClose: cedro/plumeria/catalogsortingcontroller

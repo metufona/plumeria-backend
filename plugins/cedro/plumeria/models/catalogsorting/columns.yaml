@@ -1,0 +1,19 @@
+columns:
+    label:
+        label: Название/метка
+        type: text
+        searchable: true
+        sortable: true
+    code:
+        label: Код
+        type: text
+        searchable: true
+        sortable: true
+    active:
+        label: Активный
+        type: switch
+        sortable: true
+    order:
+        label: Порядок/Сортировка
+        type: number
+        sortable: true

@@ -1,21 +1,18 @@
 items:
     -
         title: Продажа
-        nesting: null
         type: url
-        url: /selling
+        url: /buy
         code: ''
-        reference: null
-        cmsPage: null
-        replace: null
         viewBag:
             isHidden: '0'
             cssClass: header__item--tablet
             isExternal: '0'
+            iconID: ''
             locale:
                 en:
                     title: Selling
-                    url: /selling
+                    url: /buy
     -
         title: Аренда
         nesting: null
@@ -72,9 +69,13 @@ items:
                     url: /contacts
     -
         title: Вопрос-ответ
+        nesting: null
         type: url
         url: /faq
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''

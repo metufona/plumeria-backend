@@ -4,8 +4,9 @@ namespace Cedro\TwigExtension;
 
 use Cedro\TwigExtension\Classes\StringHandler;
 use Cedro\TwigExtension\Classes\WebpTwigHandler;
+use Event;
 use System\Classes\PluginBase;
-
+use Twig\Extra\Intl\IntlExtension;
 
 /**
  * Plugin Information File

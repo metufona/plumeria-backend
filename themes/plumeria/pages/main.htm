@@ -16,6 +16,7 @@ const audio = document.querySelector('.js-audio-bg')
 const cursor = document.querySelector('.js-cursor-page')
 let timeStart
 let state = 0
+let isDone = false
 
 audio?.addEventListener('canplay', () => {
     document.body.classList.add('has-audio')
@@ -27,7 +28,7 @@ const audioPlay = () => {
 }
 
 Pace.on('progress', (a) => {
-    const p = Math.floor(a)
+    const initProgress = Math.floor(a)
 
     if (state === 0) {
         timeStart = Date.now()
@@ -39,29 +40,29 @@ Pace.on('progress', (a) => {
         state = 1
     }
 
-    if (p > 30 && (state === 1)) {
+    if (initProgress > 30 && (state === 1)) {
         const diff = Date.now() - timeStart
 
         setTimeout(() => {
-            textCursor.innerHTML = `<span>загрузка</span><span>${p}%</span>`
+            textCursor.innerHTML = `<span>загрузка</span><span>${isDone ? '33' : initProgress}%</span>`
             document.documentElement.style.setProperty('--size-title-mask', 33)
         }, 2000 - diff)
 
         state = 2
     }
 
-    if (p > 60 && (state === 2)) {
+    if (initProgress > 60 && (state === 2)) {
         const diff = Date.now() - timeStart
 
         setTimeout(() => {
-            textCursor.innerHTML = `<span>загрузка</span><span>${p}%</span>`
+            textCursor.innerHTML = `<span>загрузка</span><span>${isDone ? '66' : initProgress}%</span>`
             document.documentElement.style.setProperty('--size-title-mask', 66)
         }, 4500 - diff)
 
         state = 3
     }
 
-    if (p > 90 && (state === 3)) {
+    if (initProgress > 90 && (state === 3)) {
         const diff = Date.now() - timeStart
 
         setTimeout(() => {
@@ -75,6 +76,7 @@ Pace.on('progress', (a) => {
 })
 
 Pace.on('done', () => {
+    isDone = true
     const diff = Date.now() - timeStart
     const video = document.querySelector('.section-hero__video video')
     const isTouchDevice = !!('ontouchstart' in window || navigator.maxTouchPoints)
@@ -87,25 +89,27 @@ Pace.on('done', () => {
         if (viewport >= 1024) {
             window.lenis?.scrollTo(window.innerHeight / 100 * 59, {
                 duration: 1.5,
-                easing: function (x) {
-                    return Math.sqrt(1 - Math.pow(x - 1, 2))
-                }
+                easing: function (x) { return Math.sqrt(1 - Math.pow(x - 1, 2)) }
             })
         }
     })
 
     setTimeout(() => {
         document.body.classList.remove('preloading')
+        document.body.classList.remove('no-css')
+
         video.play()
+
         if (isTouchDevice) {
             cursor?.classList.add('is-hidden')
         }
     }, 8500 - diff)
 })
-</script>  <section class="section-hero js-cursor-section">
+</script>
+<section class="section-hero js-cursor-section">
     <div class="width">
         <div class="section-hero__video">
-            <video src="{{ 'media/video/2.mp4'|theme }}" muted playsinline
+            <video src="{{ 'assets/media/video/2.mp4'|theme }}" muted playsinline
                    disablepictureinpicture></video>
         </div>
         <div class="section-hero__main">
@@ -164,795 +168,7 @@ Pace.on('done', () => {
 </section>
 <div class="page__sections page__sections--clip">
     {% partial 'page/main/about' %}
-    <section class="section-preview-object" data-animation="header-invert">
-        <div class="section-preview-object__header">
-            <div class="section-preview-object__heading">{{ 'Объекты'|_ }}</div>
-            <div class="section-preview-object__controls">
-                <div class="toggle js-tabs">
-                    <button class="toggle__btn is-active" type="button" data-tab="preview-sale">{{ 'на продажу'|_ }}
-                    </button>
-                    <button class="toggle__btn" type="button" data-tab="preview-rent">{{ 'в аренду'|_ }}</button>
-                </div>
-            </div>
-        </div>
-        <div class="section-preview-object__panels">
-            <div class="section-preview-object__panel is-active" data-tab-panel="preview-sale">
-                <div class="section-preview-object__panel-inner">
-                    <div class="section-preview-object__list">
-                        <div class="list-preview js-list-preview">
-                            <div class="list-preview__item">
-                                <div class="list-preview__item-overlay"></div>
-                                <div class="width">
-                                    <div class="preview-object">
-                                        <div class="preview-object__header">
-                                            <div class="preview-object__heading">Kiara Reserve Residences</div>
-                                            <div class="preview-object__props">
-                                                <ul class="list-props">
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-banknote"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">$21 000 000</span></li>
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-map"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">Камала-Бич, Пхукет</span>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="preview-object__aside">
-                                            <div class="preview-object__descript">Потешная вилла Azure Pearl
-                                                расположена на живописном побережье Камала Бич и предлагает
-                                                незабываемые виды на Андаманское море
-                                            </div>
-                                            <div class="preview-object__tags"><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">6 спален</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">5 ванных комнат</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Парковка</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">тренажерный зал</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">охрана</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Еще 3+</span></span></div>
-                                            <div class="preview-object__controls"><a
-                                                class="btn btn--size-l btn--var-primary" href="#">
-                                                <div class="btn__text">подробнее</div>
-                                                <svg class="icn btn__icn" width="16" height="16"
-                                                     aria-hidden="true" role="img">
-                                                    <use href="#icn-arrow-link"></use>
-                                                </svg>
-                                            </a></div>
-                                        </div>
-                                        <div class="preview-object__img">
-                                            <picture>
-                                                <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
-                                                <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
-                                                <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
-                                                <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
-                                                     height="920" alt=""></picture>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="list-preview__item">
-                                <div class="list-preview__item-overlay"></div>
-                                <div class="width">
-                                    <div class="preview-object">
-                                        <div class="preview-object__header">
-                                            <div class="preview-object__heading">Kiara Reserve Residences</div>
-                                            <div class="preview-object__props">
-                                                <ul class="list-props">
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-banknote"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">$21 000 000</span></li>
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-map"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">Камала-Бич, Пхукет</span>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="preview-object__aside">
-                                            <div class="preview-object__descript">Потешная вилла Azure Pearl
-                                                расположена на живописном побережье Камала Бич и предлагает
-                                                незабываемые виды на Андаманское море
-                                            </div>
-                                            <div class="preview-object__tags"><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">6 спален</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">5 ванных комнат</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Парковка</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">тренажерный зал</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">охрана</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Еще 3+</span></span></div>
-                                            <div class="preview-object__controls"><a
-                                                class="btn btn--size-l btn--var-primary" href="#">
-                                                <div class="btn__text">подробнее</div>
-                                                <svg class="icn btn__icn" width="16" height="16"
-                                                     aria-hidden="true" role="img">
-                                                    <use href="#icn-arrow-link"></use>
-                                                </svg>
-                                            </a></div>
-                                        </div>
-                                        <div class="preview-object__img">
-                                            <picture>
-                                                <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
-                                                <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
-                                                <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
-                                                <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
-                                                     height="920" alt=""></picture>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="list-preview__item">
-                                <div class="list-preview__item-overlay"></div>
-                                <div class="width">
-                                    <div class="preview-object">
-                                        <div class="preview-object__header">
-                                            <div class="preview-object__heading">Kiara Reserve Residences</div>
-                                            <div class="preview-object__props">
-                                                <ul class="list-props">
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-banknote"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">$21 000 000</span></li>
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-map"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">Камала-Бич, Пхукет</span>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="preview-object__aside">
-                                            <div class="preview-object__descript">Потешная вилла Azure Pearl
-                                                расположена на живописном побережье Камала Бич и предлагает
-                                                незабываемые виды на Андаманское море
-                                            </div>
-                                            <div class="preview-object__tags"><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">6 спален</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">5 ванных комнат</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Парковка</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">тренажерный зал</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">охрана</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Еще 3+</span></span></div>
-                                            <div class="preview-object__controls"><a
-                                                class="btn btn--size-l btn--var-primary" href="#">
-                                                <div class="btn__text">подробнее</div>
-                                                <svg class="icn btn__icn" width="16" height="16"
-                                                     aria-hidden="true" role="img">
-                                                    <use href="#icn-arrow-link"></use>
-                                                </svg>
-                                            </a></div>
-                                        </div>
-                                        <div class="preview-object__img">
-                                            <picture>
-                                                <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
-                                                <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
-                                                <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
-                                                <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
-                                                     height="920" alt=""></picture>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="section-preview-object__carousel">
-                        <div class="width">
-                            <div class="carousel swiper" data-carousel="preview">
-                                <div class="swiper-wrapper">
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg 264w'|theme }}, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="section-preview-object__carousel-aside"><a
-                            class="btn btn--size-l btn--var-secondary" href="#">
-                            <div class="btn__text">смотреть все объекты</div>
-                            <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
-                                <use href="#icn-arrow-link"></use>
-                            </svg>
-                        </a></div>
-                    </div>
-                </div>
-            </div>
-            <div class="section-preview-object__panel" data-tab-panel="preview-rent">
-                <div class="section-preview-object__panel-inner">
-                    <div class="section-preview-object__list">
-                        <div class="list-preview js-list-preview">
-                            <div class="list-preview__item">
-                                <div class="list-preview__item-overlay"></div>
-                                <div class="width">
-                                    <div class="preview-object">
-                                        <div class="preview-object__header">
-                                            <div class="preview-object__heading">Kiara Reserve Residences</div>
-                                            <div class="preview-object__props">
-                                                <ul class="list-props">
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-banknote"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">$21 000 000</span></li>
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-map"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">Камала-Бич, Пхукет</span>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="preview-object__aside">
-                                            <div class="preview-object__descript">Потешная вилла Azure Pearl
-                                                расположена на живописном побережье Камала Бич и предлагает
-                                                незабываемые виды на Андаманское море
-                                            </div>
-                                            <div class="preview-object__tags"><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">6 спален</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">5 ванных комнат</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Парковка</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">тренажерный зал</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">охрана</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Еще 3+</span></span></div>
-                                            <div class="preview-object__controls"><a
-                                                class="btn btn--size-l btn--var-primary" href="#">
-                                                <div class="btn__text">подробнее</div>
-                                                <svg class="icn btn__icn" width="16" height="16"
-                                                     aria-hidden="true" role="img">
-                                                    <use href="#icn-arrow-link"></use>
-                                                </svg>
-                                            </a></div>
-                                        </div>
-                                        <div class="preview-object__img">
-                                            <picture>
-                                                <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
-                                                <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
-                                                <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
-                                                <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
-                                                     height="920" alt=""></picture>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="list-preview__item">
-                                <div class="list-preview__item-overlay"></div>
-                                <div class="width">
-                                    <div class="preview-object">
-                                        <div class="preview-object__header">
-                                            <div class="preview-object__heading">Kiara Reserve Residences</div>
-                                            <div class="preview-object__props">
-                                                <ul class="list-props">
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-banknote"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">$21 000 000</span></li>
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-map"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">Камала-Бич, Пхукет</span>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="preview-object__aside">
-                                            <div class="preview-object__descript">Потешная вилла Azure Pearl
-                                                расположена на живописном побережье Камала Бич и предлагает
-                                                незабываемые виды на Андаманское море
-                                            </div>
-                                            <div class="preview-object__tags"><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">6 спален</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">5 ванных комнат</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Парковка</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">тренажерный зал</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">охрана</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Еще 3+</span></span></div>
-                                            <div class="preview-object__controls"><a
-                                                class="btn btn--size-l btn--var-primary" href="#">
-                                                <div class="btn__text">подробнее</div>
-                                                <svg class="icn btn__icn" width="16" height="16"
-                                                     aria-hidden="true" role="img">
-                                                    <use href="#icn-arrow-link"></use>
-                                                </svg>
-                                            </a></div>
-                                        </div>
-                                        <div class="preview-object__img">
-                                            <picture>
-                                                <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
-                                                <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
-                                                <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
-                                                <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
-                                                     height="920" alt=""></picture>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="list-preview__item">
-                                <div class="list-preview__item-overlay"></div>
-                                <div class="width">
-                                    <div class="preview-object">
-                                        <div class="preview-object__header">
-                                            <div class="preview-object__heading">Kiara Reserve Residences</div>
-                                            <div class="preview-object__props">
-                                                <ul class="list-props">
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-banknote"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">$21 000 000</span></li>
-                                                    <li class="list-props__item">
-                                                        <div class="list-props__icon">
-                                                            <svg class="icn" width="16" height="16"
-                                                                 aria-hidden="true" role="img">
-                                                                <use href="#icn-map"></use>
-                                                            </svg>
-                                                        </div>
-                                                        <span class="list-props__text">Камала-Бич, Пхукет</span>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="preview-object__aside">
-                                            <div class="preview-object__descript">Потешная вилла Azure Pearl
-                                                расположена на живописном побережье Камала Бич и предлагает
-                                                незабываемые виды на Андаманское море
-                                            </div>
-                                            <div class="preview-object__tags"><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">6 спален</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">5 ванных комнат</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Парковка</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">тренажерный зал</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">охрана</span></span><span
-                                                class="tag-main tag-main--transparent tag-main--lg"><span
-                                                class="tag-main__text">Еще 3+</span></span></div>
-                                            <div class="preview-object__controls"><a
-                                                class="btn btn--size-l btn--var-primary" href="#">
-                                                <div class="btn__text">подробнее</div>
-                                                <svg class="icn btn__icn" width="16" height="16"
-                                                     aria-hidden="true" role="img">
-                                                    <use href="#icn-arrow-link"></use>
-                                                </svg>
-                                            </a></div>
-                                        </div>
-                                        <div class="preview-object__img">
-                                            <picture>
-                                                <source type="image/webp" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.webp'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.webp'|theme }} 1856w">
-                                                <source type="image/jpg" media="(min-width: 1440px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }} 928w, {{ 'assets/img/content/preview-object/1-1856w.jpg'|theme }} 1856w">
-                                                <source type="image/webp" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.webp'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.webp'|theme }} 1376w">
-                                                <source type="image/jpg" media="(max-width: 1439px)"
-                                                        srcset="{{ 'assets/img/content/preview-object/1-688w.jpg'|theme }} 688w, {{ 'assets/img/content/preview-object/1-1376w.jpg'|theme }} 1376w">
-                                                <img src="{{ 'assets/img/content/preview-object/1-928w.jpg'|theme }}" width="928"
-                                                     height="920" alt=""></picture>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="section-preview-object__carousel">
-                        <div class="width">
-                            <div class="carousel swiper" data-carousel="preview">
-                                <div class="swiper-wrapper">
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-
-                                    <div class="swiper-slide">
-                                        <aricle class="card-object">
-                                            <div class="card-object__img">
-                                                <picture>
-                                                    <source type="image/webp" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.webp'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.webp'|theme }} 880w">
-                                                    <source type="image/jpg" media="(min-width: 768px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }} 440w, {{ 'assets/img/content/card-object/1-880w.jpg'|theme }} 880w">
-                                                    <source type="image/webp" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.webp'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.webp'|theme }} 528w">
-                                                    <source type="image/jpg" media="(max-width: 767px)"
-                                                            srcset="{{ 'assets/img/content/card-object/1-264w.jpg'|theme }} 264w, {{ 'assets/img/content/card-object/1-528w.jpg'|theme }} 528w">
-                                                    <img src="{{ 'assets/img/content/card-object/1-440w.jpg'|theme }}" width="440"
-                                                         height="420" alt=""></picture>
-                                            </div>
-                                            <div class="card-object__tags"><span
-                                                class="tag-main tag-main--base tag-main--sm"><svg
-                                                class="icn" width="12" height="12" aria-hidden="true"
-                                                role="img"><use href="#icn-map"></use></svg><span
-                                                class="tag-main__text">Пхукет Банг Тао</span></span></div>
-                                            <div class="card-object__body">
-                                                <div class="card-object__name">The Ozone Condominium</div>
-                                                <div class="card-object__price">$156 000</div>
-                                                <div class="card-object__props">
-                                                    <div class="card-object__prop">1 кровать</div>
-                                                    <div class="card-object__prop">1 ванная</div>
-                                                    <div class="card-object__prop">120m2</div>
-                                                </div>
-                                            </div>
-                                            <a class="card-object__link" href="#"><span
-                                                class="visually-hidden-pz">The Ozone Condominium</span></a>
-                                        </aricle>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="section-preview-object__carousel-aside"><a
-                            class="btn btn--size-l btn--var-secondary" href="#">
-                            <div class="btn__text">смотреть все объекты</div>
-                            <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
-                                <use href="#icn-arrow-link"></use>
-                            </svg>
-                        </a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section-preview-object__marquee"><a class="marquee js-marquee" href="/ru/rent"><span
-            class="marquee__track" data-marquee-track><span class="marquee__item" data-marquee-item><span
-            class="marquee-item"><span class="marquee-item__text">{{ 'смотреть все'|_ }}</span><span
-            class="btn-petal"><span class="btn-petal__text">{{ 'в каталог'|_ }}</span></span></span></span></span></a>
-        </div>
-    </section>
+    {% partial 'page/main/objects' %}
     {% partial 'page/main/promo' %}
 </div>
 <div class="page__sections">

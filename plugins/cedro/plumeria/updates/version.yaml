@@ -57,3 +57,6 @@ v1.0.19:
 v1.0.20:
     - 'Updated table cedro_plumeria_cardinal_numerals'
     - builder_table_update_cedro_plumeria_cardinal_numerals_2.php
+v1.0.21:
+    - 'Created table cedro_plumeria_catalog_sorting'
+    - builder_table_create_cedro_plumeria_catalog_sorting.php

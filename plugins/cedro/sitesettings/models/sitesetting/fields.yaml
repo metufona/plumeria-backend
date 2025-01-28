@@ -15,6 +15,10 @@ fields:
     default_currency:
         label: 'cedro.sitesettings::lang.fields.default_currency'
         type: text
+    default_sort_code:
+        label: 'cedro.sitesettings::lang.fields.default_sort_code'
+        type: text
+        default: 'new'
     faq_elements_init_display:
         label: 'cedro.sitesettings::lang.fields.faq_elements_init_display'
         type: number

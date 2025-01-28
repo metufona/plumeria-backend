@@ -1,17 +1,45 @@
-<article class="card catalog-section__item">
+{% set categoryCode = item.category.code %}
+{% set properties = item.property %}
+{% set address = item.property.getByCode('address').property_value.getValueString() %}
+{% set propertiesGroupList = properties.getGroupList() %}
+{% set labelsGroup = propertiesGroupList.getByCode('card-labels') %}
+{% set labelProperties = properties.group(labelsGroup.id) %}
+{% set offer = item.offer.active().first() %}
+{# 'USD'|currency_symbol #}
+<article class="card catalog-section__item" itemscope itemtype="https://schema.org/Product">
     <div class="card__head">
+    {% if item.preview_image is not empty %}
+        {% set imgWidth = 613 %}
+        {% set imgHeight = 568 %}
+        {% set picRes = item.preview_image.getThumb(imgWidth, imgHeight, {mode: 'crop'}) %}
+        {% set picRes2x = item.preview_image.getThumb(imgWidth * 2, imgHeight * 2, {mode: 'crop'}) %}
+        {% set picResWebp = item.preview_image.getThumb(imgWidth, imgHeight, {mode: 'crop', extension: 'webp'}) %}
+        {% set picResWebp2x = item.preview_image.getThumb(imgWidth * 2, imgHeight * 2, {mode: 'crop', extension: 'webp'}) %}
+        <picture class="picture card__img-pic">
+            <source type="image/webp" srcset="{{ picResWebp }}, {{ picResWebp2x }} 2x">
+            <img class="card__img" src="{{ picRes }}" srcset="{{ picRes2x }} 2x" width="{{ imgWidth }}" height="{{ imgHeight }}" alt="" loading="lazy">
+        </picture>
+    {%endif %}
+    {% if address is not empty %}
         <span class="tag-main tag-main--base tag-main--sm card__tag">
             <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
                 <use href="#icn-map"></use>
             </svg>
-            <span class="tag-main__text">Пхукет Банг Тао</span>
+            <span class="tag-main__text">{{ address }}</span>
         </span>
+    {%endif %}
     </div>
     <div class="card__bottom">
-        <a class="card__name" href="./product.html" title="VIP Karon condominium">VIP Karon condominium</a>
-        <div class="card__price">$156 000</div>
+        <a class="card__name" itemprop="url" href="{{ item.getPageUrl(categoryCode ~ '-product') }}" title="{{ item.name }}">
+            <span itemprop="name">{{ item.name }}</span>
+        </a>
+    {% if offer.notEmpty() and offer.price_value > 0 %}
+        <div class="card__price">{{ offer.currency }}{{ offer.price|number_format(0, '.', ' ') }}</div>
+    {% else %}
+        <div class="card__price">{{ 'Цена по запросу'|_ }}</div>
+    {% endif %}
         <div class="card__info">
-            <div class="card__text">1 кровать | 1 ванная | 120m2</div>
+            <div class="card__text" itemprop="description">{{ getLabels(labelProperties, false) }}</div>
         </div>
     </div>
 </article>
