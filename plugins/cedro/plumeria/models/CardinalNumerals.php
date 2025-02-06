@@ -25,5 +25,5 @@ class CardinalNumerals extends Model
      */
     public $table = 'cedro_plumeria_cardinal_numerals';
 
-    public array $translatable = ['name', 'one', 'many'];
+    public array $translatable = ['name', 'one', 'many', 'special', 'extra1'];
 }

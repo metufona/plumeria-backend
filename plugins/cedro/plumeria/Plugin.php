@@ -2,8 +2,13 @@
 
 namespace Cedro\Plumeria;
 
-use Cedro\Plumeria\Classes\CatalogLabelsHelper;
-use Cedro\Plumeria\Components\AboutTeamList;
+use Cedro\Plumeria\Classes\Helpers\CatalogFiltersHelper;
+use Cedro\Plumeria\Classes\observers\ProductObserver;
+use Cedro\Plumeria\Classes\observers\PropertyValueLinkObserver;
+use Cedro\Plumeria\Classes\Sorting\CustomCatalogSorting;
+use Cedro\Plumeria\Classes\Helpers\CatalogLabelsHelper;
+use Cedro\Plumeria\Components\CatalogFiltration;
+use Cedro\Plumeria\Components\CatalogSearch;
 use Cedro\Plumeria\Components\CatalogSorting;
 use Cedro\Plumeria\Components\CurrencyPicker;
 use Cedro\Plumeria\Components\FaqList;
@@ -12,6 +17,9 @@ use Cedro\Plumeria\Components\PrivacyPolicyContent;
 use Cedro\Plumeria\Components\ServicesSlider;
 use Cedro\Plumeria\Components\SubscriptionForm;
 use Cedro\Plumeria\Components\Teamlist;
+use Event;
+use Lovata\PropertiesShopaholic\Models\PropertyValueLink;
+use Lovata\Shopaholic\Models\Product;
 use System\Classes\PluginBase;
 
 /**
@@ -29,8 +37,14 @@ class Plugin extends PluginBase
     /**
      * boot method, called right before the request route.
      */
-    public function boot()
+    public function boot(): void
     {
+        Event::listen('shopaholic.sorting.get.list', function($sortingCode) {
+             return CustomCatalogSorting::create($sortingCode)->getProductsIDs();
+        });
+
+        Product::observe(ProductObserver::class);
+        PropertyValueLink::observe(PropertyValueLinkObserver::class);
     }
 
     /**
@@ -39,8 +53,10 @@ class Plugin extends PluginBase
     public function registerComponents(): array
     {
         return [
+            CatalogFiltration::class => 'CatalogFiltration',
             CatalogSorting::class => 'CatalogSorting',
             CurrencyPicker::class => 'currencyPicker',
+            CatalogSearch::class => 'CatalogSearch',
             FaqList::class => 'faqList',
             Feedback::class => 'feedback',
             PrivacyPolicyContent::class => 'PrivacyPolicyContent',
@@ -61,6 +77,7 @@ class Plugin extends PluginBase
     {
         return [
             'functions' => [
+                'getAppliedFilters' => [CatalogFiltersHelper::class, 'getAppliedFilters'],
                 'getLabels' => [CatalogLabelsHelper::class, 'getLabels'],
             ],
         ];

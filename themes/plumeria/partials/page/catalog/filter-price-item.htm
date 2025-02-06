@@ -1,0 +1,41 @@
+<div class="tooltip-filter tooltip-filter--width-l {{ hasInputPrice ? 'is-filled' : '' }}" data-tooltip="tooltip" data-filter="price">
+    <div class="tooltip-filter__control">
+        <button class="tooltip-filter__name" type="button" aria-label="{{ 'выберите сортировку'|_ }}" data-tooltip="opener">
+            <div class="tooltip-filter__text">{{ 'цена'|_ }}</div>
+            <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+                <use href="#icn-arrow-down"></use>
+            </svg>
+        </button>
+        <div class="tooltip-filter__aside">
+            <div class="filter-count">
+                <div class="filter-count__info">
+                    <div class="filter-count__value" data-filter-count>1</div>
+                </div>
+                <button class="filter-count__btn" type="button" data-filter-price-reset aria-label="{{ 'сбросить фильтр'|_ }}" data-filter-reset>
+                    <svg class="icn filter-count__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-close"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="tooltip-filter__body" data-tooltip="body">
+        <div class="tooltip-filter__title">{{ 'выберите диапазон'|_ }}</div>
+        <div class="range js-range">
+            <div class="range__display">
+                <label class="range__result">
+                    <span class="range__text">{{ 'от'|_ }}</span>
+                    <input class="range__input filter_between js-filter-input" type="text" data-range="input-min" name="price_from" value="{{ currentMinPrice }}" data-base-value="{{ minPrice }}">
+                    <span class="range__units">{{ currentCurrencyObject.symbol }}</span>
+                </label>
+                <span class="range__dash" aria-hidden="true"></span>
+                <label class="range__result">
+                    <span class="range__text">{{ 'до'|_ }}</span>
+                    <input class="range__input filter_between js-filter-input" type="text" data-range="input-max" name="price_to" value="{{ currentMaxPrice }}" data-base-value="{{ maxPrice }}">
+                    <span class="range__units">{{ currentCurrencyObject.symbol }}</span>
+                </label>
+            </div>
+            <div class="range__slider" data-range="slider" data-range-name="price" data-min="{{ minPrice }}" data-max="{{ maxPrice }}" data-start-min="{{ currentMinPrice }}" data-start-max="{{ currentMaxPrice }}"></div>
+        </div>
+    </div>
+</div>

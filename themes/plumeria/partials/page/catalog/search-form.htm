@@ -1,4 +1,4 @@
-<div class="search-form">
+<form class="search-form" data-handler="\Cedro\Plumeria\Classes\Helpers::search()">
     <div class="input-main js-input-reset input-main--second" data-parent>
         <div class="input-main__field">
             <div class="input-main__icons">
@@ -6,7 +6,7 @@
                     <use href="#icn-search-line"></use>
                 </svg>
             </div>
-            <input class="input-main__input" type="text" placeholder="{{ 'Название объекта/района'|_ }}">
+            <input class="input-main__input" name="search" type="text" placeholder="{{ 'Название объекта/района'|_ }}">
             <div class="input-main__controls">
                 <div class="input-main__control">
                     <div class="input-main__control-inner">
@@ -30,10 +30,10 @@
             </div>
         </div>
     </div>
-    <button class="btn btn--size-l btn--var-primary has-load" type="button">
+    <button class="btn btn--size-l btn--var-primary{# has-load #}" type="submit" disabled>
         <span class="btn__text">{{ 'Найти'|_ }}</span>
         <svg class="icn btn__load" width="16" height="16" aria-hidden="true" role="img">
             <use href="#icn-loading"></use>
         </svg>
     </button>
-</div>
+</form>

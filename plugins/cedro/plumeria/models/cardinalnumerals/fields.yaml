@@ -19,3 +19,7 @@ fields:
         label: 'Особые (яблока)'
         span: auto
         type: text
+    extra1:
+        label: 'Экстра (-1)'
+        span: auto
+        type: text

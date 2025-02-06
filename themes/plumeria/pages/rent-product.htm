@@ -17,6 +17,15 @@ slug_required = 1
 [ProductData]
 
 ==
+use Lovata\Shopaholic\Classes\Helper\CurrencyHelper;
+use Lovata\Shopaholic\Classes\Helper\PriceTypeHelper;
+function onStart()
+{
+CurrencyHelper::instance()->switchActive($this['currentCurrency']);
+PriceTypeHelper::instance()->switchActive($this['currentCurrency']);
+$this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
+}
+==
 {# Get product item #}
 {# @var obProduct \Lovata\Shopaholic\Classes\Item\ProductItem #}
 {% set obProduct = ProductPage.get() %}
@@ -27,6 +36,11 @@ slug_required = 1
 {# Get offer #}
 {% set obOffer = obProduct.offer.active().first() %}
 
+{% set properties = obProduct.property %}
+{% set propertiesGroupList = properties.getGroupList() %}
+{% set labelsGroup = propertiesGroupList.getByCode('card-labels') %}
+{% set labelProperties = properties.group(labelsGroup.id) %}
+{% set labelsArray = getLabels(labelProperties, true) %}
 <main class="catalog-page page__main">
 
     <div class="section-product">
@@ -34,7 +48,7 @@ slug_required = 1
             <div class="section-product__grid">
                 <div class="section-product__left">
                     <div class="breadcrumbs section-product__breadcrumbs">
-                        {% partial 'catalog/product/bread' arBreadcrumbs=arBreadcrumbs %}
+                        {% partial 'page/catalog/product/bread' arBreadcrumbs=arBreadcrumbs %}
                     </div>
                     <div class="section-product__head"><h1 class="section-product__title">{{ obProduct.name }}</h1>
                         <div class="section-product__data">
@@ -45,7 +59,13 @@ slug_required = 1
                                         <use href="#icn-banknote"></use>
                                     </svg>
                                 </div>
-                                <div class="prod-data__text">{{ obOffer.price }} {{ obOffer.currency }}</div>
+                                {% if obOffer.notEmpty() and obOffer.price_value > 0 %}
+                                <div class="prod-data__text">{{ obOffer.currency }}{{ obOffer.price|number_format(0,
+                                    '.', ' ') }}
+                                </div>
+                                {% else %}
+                                <div class="prod-data__text">{{ 'Цена по запросу'|_ }}</div>
+                                {% endif %}
                             </div>
                             {% set address = obProduct.property.getByCode('address').property_value.getValueString() %}
                             {% if address is not empty %}
@@ -62,21 +82,24 @@ slug_required = 1
                             {% endif %}
                         </div>
                     </div>
-                    {% set video_cover = obProduct.property.getByCode('video-cover') %}
-                    {% set videoP = obProduct.property.getByCode('video') %}
+
                     <div class="section-product__body">
                         <div class="section-product__content">
-                            {{ videoP.property_value.getPath }}
-                            {{  product.property_value('address') }}34
                             {% if obProduct.preview_text is not empty %}
-                                <div class="section-product__content-text">
-
-                                    //
-                                    {{ obProduct.description }}
-                                </div>
+                            <div class="section-product__content-text">
+                                {{ obProduct.preview_text }}
+                            </div>
                             {% endif %}
-                            <a class="section-product__link link link--secondary" href="#anchor-char">{{ 'Читать подробнее'|_ }}</a></div>
-                        {# сюда компонент с лейблами #}
+                            <a class="section-product__link link link--secondary" href="#anchor-char">{{ 'Читать
+                                подробнее'|_ }}</a></div>
+{{dump(labelProperties.getGroupList())}}
+                        <div class="section-product__info">
+                            {% for textLabel in labelsArray %}
+                            <span class="tag-main tag-main--transparent tag-main--lg"><span class="tag-main__text">{{textLabel}}</span></span>
+                            {% endfor %}
+                      <a
+                                class="tag-main tag-main--transparent tag-main--lg" href="#anchor-char"><span
+                                class="tag-main__text">Еще 3+</span></a></div>
                         <div class="section-product__btns">
                             <button class="btn btn--size-l btn--var-primary section-product__btn" type="button"
                                     data-open-modal="#modal-rent">
@@ -94,61 +117,64 @@ slug_required = 1
                     </div>
                 </div>
                 <div class="section-product__right">
-                    {% partial 'catalog/product/gallery' %}
+                    {% partial 'page/catalog/product/gallery' %}
                 </div>
             </div>
         </div>
     </div>
     <div class="js-box-popover">
         <section class="char-section" id="anchor-char">
-            <div class="width"><h2 class="char-section__title">основные <span
-                class="char-section__title-desktop">характеристики</span><span
-                class="char-section__title-mobile">удобства</span></h2>
+            <div class="width"><h2 class="char-section__title">{{ 'основные'|_ }} <span
+                    class="char-section__title-desktop">{{ 'характеристики'|_ }}</span><span
+                    class="char-section__title-mobile">{{ 'удобства'|_ }}</span></h2>
                 <div class="char-section__grid">
                     {% if obProduct.preview_text is not empty %}
                     <div class="char-section__left">
-                        <div class="char-section__content">       {{ obProduct.description }}</div>
+                        <div class="char-section__content"> {{ obProduct.description|raw }}</div>
                     </div>
                     {% endif %}
                     <div class="char-section__right">
                         <div class="char-section__list">
                             <div class="char-section__item"><span class="char-section__name">Тип</span><span
-                                class="char-section__info">вилла</span></div>
+                                    class="char-section__info">вилла</span></div>
                             <div class="char-section__item"><span class="char-section__name">комнаты</span><span
-                                class="char-section__info">5</span></div>
+                                    class="char-section__info">5</span></div>
                             <div class="char-section__item"><span class="char-section__name">ванные</span><span
-                                class="char-section__info">4</span></div>
+                                    class="char-section__info">4</span></div>
                             <div class="char-section__item"><span
-                                class="char-section__name">кондиционер</span><span
-                                class="char-section__info">в каждой комнате</span></div>
+                                    class="char-section__name">кондиционер</span><span
+                                    class="char-section__info">в каждой комнате</span></div>
                             <div class="char-section__item"><span class="char-section__name">бассейн</span><span
-                                class="char-section__info">есть</span></div>
+                                    class="char-section__info">есть</span></div>
                             <div class="char-section__item"><span
-                                class="char-section__name">парковка</span><span class="char-section__info">есть</span>
+                                    class="char-section__name">парковка</span><span
+                                    class="char-section__info">есть</span>
                             </div>
                             <div class="char-section__item"><span class="char-section__name">тип владения</span><span
-                                class="char-section__info">leasehold</span></div>
+                                    class="char-section__info">leasehold</span></div>
                             <div class="char-section__accordion js-accordion">
                                 <div class="char-section__accordion-item" data-accordion-item>
                                     <div class="char-section__list-more" data-accordion-block>
                                         <div class="char-section__item"><span
-                                            class="char-section__name">Тип</span><span
-                                            class="char-section__info">вилла</span></div>
+                                                class="char-section__name">Тип</span><span
+                                                class="char-section__info">вилла</span></div>
                                         <div class="char-section__item"><span
-                                            class="char-section__name">комнаты</span><span
-                                            class="char-section__info">5</span></div>
+                                                class="char-section__name">комнаты</span><span
+                                                class="char-section__info">5</span></div>
                                         <div class="char-section__item"><span
-                                            class="char-section__name">ванные</span><span
-                                            class="char-section__info">4</span></div>
-                                        <div class="char-section__item"><span class="char-section__name">кондиционер</span><span
-                                            class="char-section__info">в каждой комнате</span></div>
+                                                class="char-section__name">ванные</span><span
+                                                class="char-section__info">4</span></div>
                                         <div class="char-section__item"><span
-                                            class="char-section__name">бассейн</span><span
-                                            class="char-section__info">есть</span></div>
+                                                class="char-section__name">кондиционер</span><span
+                                                class="char-section__info">в каждой комнате</span></div>
+                                        <div class="char-section__item"><span
+                                                class="char-section__name">бассейн</span><span
+                                                class="char-section__info">есть</span></div>
                                         <div class="char-section__item"><span class="char-section__name">парковка</span><span
-                                            class="char-section__info">есть</span></div>
-                                        <div class="char-section__item"><span class="char-section__name">тип владения</span><span
-                                            class="char-section__info">leasehold</span></div>
+                                                class="char-section__info">есть</span></div>
+                                        <div class="char-section__item"><span
+                                                class="char-section__name">тип владения</span><span
+                                                class="char-section__info">leasehold</span></div>
                                     </div>
                                     <button class="btn btn--size-xl btn--var-secondary char-section__more"
                                             type="button" data-accordion-btn>
@@ -170,7 +196,7 @@ slug_required = 1
         </section>
         <section class="product-map">
             <div class="width">
-                <div class="product-map__head"><span class="tag tag--var-black tag--size-l product-map__tag">инфраструктура и удобства</span>
+                <div class="product-map__head"><span class="tag tag--var-black tag--size-l product-map__tag">{{ 'инфраструктура и удобства'|_ }}</span>
                     <p class="product-map__info">Лично проверили и выбрали для вас лучшие заведения и места
                         рядом с комплексом</p></div>
                 <div class="product-map__map">
@@ -178,13 +204,13 @@ slug_required = 1
                         <div class="map__map" id="map"></div>
                         <div class="map__controls">
                             <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomIn"><span
-                                class="visually-hidden-pz">увеличить зум карты</span>
+                                    class="visually-hidden-pz">{{ 'увеличить зум карты'|_ }}</span>
                                 <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
                                     <use href="#icn-plus"></use>
                                 </svg>
                             </button>
                             <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomOut"><span
-                                class="visually-hidden-pz">уменьшить зум карты</span>
+                                    class="visually-hidden-pz">{{ 'уменьшить зум карты'|_ }}</span>
                                 <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
                                     <use href="#icn-minus"></use>
                                 </svg>
@@ -195,32 +221,32 @@ slug_required = 1
                                 <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
                                     <use href="#icn-cart"></use>
                                 </svg>
-                                <span class="tag-main__text">магазины</span></button>
+                                <span class="tag-main__text">{{ 'магазины'|_ }}</span></button>
                             <button class="tag-main tag-main--stroke tag-main--xl" type="button">
                                 <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
                                     <use href="#icn-plus"></use>
                                 </svg>
-                                <span class="tag-main__text">медицина</span></button>
+                                <span class="tag-main__text">{{ 'медицина'|_ }}</span></button>
                             <button class="tag-main tag-main--stroke tag-main--xl" type="button">
                                 <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
                                     <use href="#icn-education"></use>
                                 </svg>
-                                <span class="tag-main__text">образование</span></button>
+                                <span class="tag-main__text">{{ 'образование'|_ }}</span></button>
                             <button class="tag-main tag-main--stroke tag-main--xl" type="button">
                                 <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
                                     <use href="#icn-wallet"></use>
                                 </svg>
-                                <span class="tag-main__text">финансы</span></button>
+                                <span class="tag-main__text">{{ 'финансы'|_ }}</span></button>
                             <button class="tag-main tag-main--stroke tag-main--xl" type="button">
                                 <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
                                     <use href="#icn-burger"></use>
                                 </svg>
-                                <span class="tag-main__text">еда</span></button>
+                                <span class="tag-main__text">{{ 'еда'|_ }}</span></button>
                             <button class="tag-main tag-main--stroke tag-main--xl" type="button">
                                 <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
                                     <use href="#icn-sport"></use>
                                 </svg>
-                                <span class="tag-main__text">спорт</span></button>
+                                <span class="tag-main__text">{{ 'спорт'|_ }}</span></button>
                         </div>
                         <template class="js-template-marker">
                             <div class="map-marker">
@@ -258,227 +284,37 @@ slug_required = 1
                 </div>
             </div>
         </section>
-        <section class="similar-section">
-            <div class="width"><h2 class="similar-section__title">Похожие объекты</h2>
-                <div class="similar-section__slider swiper" data-carousel="similar">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide similar-section__slide">
-                            <article class="card similar-section__card">
-                                <div class="card__head">
-                                    <picture class="picture card__img-pic">
-                                        <source type="image/webp"
-                                                srcset="img/content/catalog/c-1.webp, img/content/catalog/c-1@2x.webp 2x">
-                                        <img class="card__img" src="./img/content/catalog/c-1.jpg"
-                                             srcset="./img/content/catalog/c-1@2x.jpg 2x" width="613"
-                                             height="568" alt="" loading="lazy"></picture>
-                                    <span class="tag-main tag-main--base tag-main--sm card__tag"><svg
-                                        class="icn" width="12" height="12" aria-hidden="true" role="img"><use
-                                        href="#icn-map"></use></svg><span class="tag-main__text">Пхукет Банг Тао</span></span>
-                                </div>
-                                <div class="card__bottom"><a class="card__name" href="./product.html"
-                                                             title="VIP Karon condominium">VIP Karon
-                                    condominium</a>
-                                    <div class="card__price">$156 000</div>
-                                    <div class="card__info">
-                                        <div class="card__text">1 кровать | 1 ванная | 120m2</div>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="swiper-slide similar-section__slide">
-                            <article class="card similar-section__card">
-                                <div class="card__head">
-                                    <picture class="picture card__img-pic">
-                                        <source type="image/webp"
-                                                srcset="img/content/catalog/c-1.webp, img/content/catalog/c-1@2x.webp 2x">
-                                        <img class="card__img" src="./img/content/catalog/c-1.jpg"
-                                             srcset="./img/content/catalog/c-1@2x.jpg 2x" width="613"
-                                             height="568" alt="" loading="lazy"></picture>
-                                    <span class="tag-main tag-main--base tag-main--sm card__tag"><svg
-                                        class="icn" width="12" height="12" aria-hidden="true" role="img"><use
-                                        href="#icn-map"></use></svg><span class="tag-main__text">Пхукет Банг Тао</span></span>
-                                </div>
-                                <div class="card__bottom"><a class="card__name" href="./product.html"
-                                                             title="VIP Karon condominium">VIP Karon
-                                    condominium</a>
-                                    <div class="card__price">$156 000</div>
-                                    <div class="card__info">
-                                        <div class="card__text">1 кровать | 1 ванная | 120m2</div>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="swiper-slide similar-section__slide">
-                            <article class="card similar-section__card">
-                                <div class="card__head">
-                                    <picture class="picture card__img-pic">
-                                        <source type="image/webp"
-                                                srcset="img/content/catalog/c-1.webp, img/content/catalog/c-1@2x.webp 2x">
-                                        <img class="card__img" src="./img/content/catalog/c-1.jpg"
-                                             srcset="./img/content/catalog/c-1@2x.jpg 2x" width="613"
-                                             height="568" alt="" loading="lazy"></picture>
-                                    <span class="tag-main tag-main--base tag-main--sm card__tag"><svg
-                                        class="icn" width="12" height="12" aria-hidden="true" role="img"><use
-                                        href="#icn-map"></use></svg><span class="tag-main__text">Пхукет Банг Тао</span></span>
-                                </div>
-                                <div class="card__bottom"><a class="card__name" href="./product.html"
-                                                             title="VIP Karon condominium">VIP Karon
-                                    condominium</a>
-                                    <div class="card__price">$156 000</div>
-                                    <div class="card__info">
-                                        <div class="card__text">1 кровать | 1 ванная | 120m2</div>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="swiper-slide similar-section__slide">
-                            <article class="card similar-section__card">
-                                <div class="card__head">
-                                    <picture class="picture card__img-pic">
-                                        <source type="image/webp"
-                                                srcset="img/content/catalog/c-1.webp, img/content/catalog/c-1@2x.webp 2x">
-                                        <img class="card__img" src="./img/content/catalog/c-1.jpg"
-                                             srcset="./img/content/catalog/c-1@2x.jpg 2x" width="613"
-                                             height="568" alt="" loading="lazy"></picture>
-                                    <span class="tag-main tag-main--base tag-main--sm card__tag"><svg
-                                        class="icn" width="12" height="12" aria-hidden="true" role="img"><use
-                                        href="#icn-map"></use></svg><span class="tag-main__text">Пхукет Банг Тао</span></span>
-                                </div>
-                                <div class="card__bottom"><a class="card__name" href="./product.html"
-                                                             title="VIP Karon condominium">VIP Karon
-                                    condominium</a>
-                                    <div class="card__price">$156 000</div>
-                                    <div class="card__info">
-                                        <div class="card__text">1 кровать | 1 ванная | 120m2</div>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="swiper-slide similar-section__slide">
-                            <article class="card similar-section__card">
-                                <div class="card__head">
-                                    <picture class="picture card__img-pic">
-                                        <source type="image/webp"
-                                                srcset="img/content/catalog/c-1.webp, img/content/catalog/c-1@2x.webp 2x">
-                                        <img class="card__img" src="./img/content/catalog/c-1.jpg"
-                                             srcset="./img/content/catalog/c-1@2x.jpg 2x" width="613"
-                                             height="568" alt="" loading="lazy"></picture>
-                                    <span class="tag-main tag-main--base tag-main--sm card__tag"><svg
-                                        class="icn" width="12" height="12" aria-hidden="true" role="img"><use
-                                        href="#icn-map"></use></svg><span class="tag-main__text">Пхукет Банг Тао</span></span>
-                                </div>
-                                <div class="card__bottom"><a class="card__name" href="./product.html"
-                                                             title="VIP Karon condominium">VIP Karon
-                                    condominium</a>
-                                    <div class="card__price">$156 000</div>
-                                    <div class="card__info">
-                                        <div class="card__text">1 кровать | 1 ванная | 120m2</div>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-                <a class="btn btn--size-xl btn--var-secondary similar-section__link" href="./catalog.html">
-                    <div class="btn__text">смотреть все объекты</div>
-                    <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
-                        <use href="#icn-arrow-link"></use>
-                    </svg>
-                </a></div>
-        </section>
-        <div class="section-subscribe">
-            <div class="width">
-                <div class="section-subscribe__body">
-                    <div class="section-subscribe__petals" data-animation-list>
-                        <div class="section-subscribe__petals-item js-animation-slow" aria-hidden="true">
-                            <picture>
-                                <source type="image/webp"
-                                        srcset="./img/bg/petals/1-173w.webp 173w, ./img/bg/petals/1-346w.webp 346w">
-                                <source type="image/png"
-                                        srcset="./img/bg/petals/1-173w.png 173w, ./img/bg/petals/1-346w.png 346w">
-                                <img src="./img/bg/petals/1-173w.png" width="173" height="175" alt=""></picture>
-                        </div>
-                        <div class="section-subscribe__petals-item" aria-hidden="true">
-                            <picture>
-                                <source type="image/webp"
-                                        srcset="./img/bg/petals/2-138w.webp 138w, ./img/bg/petals/2-276w.webp 276w">
-                                <source type="image/png"
-                                        srcset="./img/bg/petals/2-138w.png 138w, ./img/bg/petals/2-276w.png 276w">
-                                <img src="./img/bg/petals/2-138w.png" width="138" height="140" alt=""></picture>
-                        </div>
-                        <div class="section-subscribe__petals-item" aria-hidden="true">
-                            <picture>
-                                <source type="image/webp"
-                                        srcset="./img/bg/petals/3-102w.webp 102w, ./img/bg/petals/3-204w.webp 204w">
-                                <source type="image/png"
-                                        srcset="./img/bg/petals/3-102w.png 102w, ./img/bg/petals/3-204w.png 204w">
-                                <img src="./img/bg/petals/3-102w.png" width="102" height="98" alt=""></picture>
-                        </div>
-                    </div>
-                    <div class="section-subscribe__heading" data-fade-in-up>Узнавайте о новых объектах быстрее
-                        остальных
-                    </div>
-                    <div class="section-subscribe__form">
-                        <form class="form-subscribe" data-form="form-subscribe" action="#" method="post">
-                            <div class="input-main js-input-reset input-main--second" data-parent>
-                                <div class="input-main__field"><input class="input-main__input" type="text"
-                                                                      placeholder="ваш e-mail">
-                                    <div class="input-main__controls">
-                                        <div class="input-main__control">
-                                            <div class="input-main__control-inner">
-                                                <div class="input-main__control-btn">
-                                                    <button class="btn-icon btn-icon--bare btn-icon--xs"
-                                                            type="button" data-controller-type="reset-input">
-                                                        <span class="visually-hidden-pz">очистить поле</span>
-                                                        <svg class="icn" width="16" height="16"
-                                                             aria-hidden="true" role="img">
-                                                            <use href="#icn-close"></use>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="input-main__aside">
-                                    <div class="input-main__error">
-                                        <div class="input-main__error-inner"><span
-                                            class="input-main__error-text"></span></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <button class="btn btn--size-l btn--var-primary form-subscribe__btn" type="submit">
-                                <div class="btn__text">подписаться</div>
-                                <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
-                                    <use href="#icn-arrow-link"></use>
-                                </svg>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
+        {% partial 'page/catalog/product/similar-objects' %}
+
+        {% component 'subscriptionForm' %}
+
         <div class="popover-contacts popover-contacts--product" data-popover>
             <div class="popover-contacts__box">
                 <div class="popover-contacts__info">
-                    <div class="popover-contacts__text">Kiara Reserve Residences</div>
+                    <div class="popover-contacts__text">{{ obProduct.name }}</div>
                     <svg class="icn popover-contacts__icn" width="8" height="8" aria-hidden="true" role="img">
                         <use href="#icn-sheet"></use>
                     </svg>
-                    <div class="popover-contacts__price">$21 000 000</div>
+                    {% if obOffer.notEmpty() and obOffer.price_value > 0 %}
+                    <div class="popover-contacts__price">{{ obOffer.currency }}{{ obOffer.price|number_format(0, '.', '
+                        ') }}
+                    </div>
+                    {% else %}
+                    <div class="popover-contacts__price">{{ 'Цена по запросу'|_ }}</div>
+                    {% endif %}
                 </div>
                 <div class="popover-contacts__btns">
                     <button class="btn btn--size-xl btn--var-primary popover-contacts__btn" type="button"
                             data-open-modal="#modal-rent">
-                        <div class="btn__text">Забронировать</div>
+                        <div class="btn__text">{{ 'Забронировать'|_ }}</div>
                         <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
                             <use href="#icn-arrow-link"></use>
                         </svg>
                     </button>
                     <button class="btn btn--size-xl btn--var-secondary popover-contacts__btn popover-contacts__btn--mobile"
                             type="button" data-toast="trigger"
-                            data-toast-text="Ссылка скопирована в буфер обмена" data-copy-url>
-                        <div class="btn__text">поделиться</div>
+                            data-toast-text="{{ 'Ссылка скопирована в буфер обмена'|_ }}" data-copy-url>
+                        <div class="btn__text">{{ 'поделиться'|_ }}</div>
                     </button>
                 </div>
             </div>

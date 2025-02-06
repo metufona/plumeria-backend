@@ -1,0 +1,204 @@
+{% set sliderPicCount = 4 %}
+{% set video = obProduct.property.getByCode('video').property_value.getValueString() %}
+{% set video_cover = obProduct.property.getByCode('video-cover').property_value.getValueString() %}
+
+
+{% set plan = obProduct.property.getByCode('plan').property_value.getValueString() %}
+{% set imagesLenght = obProduct.images|length %}
+{% if plan is not empty and plan != '' %}
+{% set imagesLenght = imagesLenght + 1 %}
+{% endif %}
+{% if video is not empty and video != '' %}
+{% set imagesLenght = imagesLenght + 1 %}
+{% endif %}
+{% set thumbWidth = 64 %}
+{% set thumbHeight = 64 %}
+{% set galleryWidth = 928 %}
+{% set galleryHeight = 976 %}
+{% set galleryModalWidth = 1600 %}
+{% set galleryModalHeight = 1500 %}
+
+<div class="section-product__slider product-slider" data-carousel="product">
+    <div class="product-slider__thumbs-box">
+        <div class="product-slider__thumbs swiper" data-slider-thumbs>
+            <div class="swiper-wrapper">
+                {% set counter = sliderPicCount %}
+                {% if video is not empty %}
+                    <div class="swiper-slide product-slider__thumb" data-count="video">
+                        <picture class="picture product-slider__thumb-card">
+                            <img class="product-slider__thumb-img" src="/storage/app/media{{ video_cover }}"  width="{{ thumbWidth }}" height="{{ thumbHeight }}"  alt="{{ 'Видео миниатюра'|_ }}" loading="lazy">
+                        </picture>
+                    </div>
+                    {% set counter = counter - 1 %}
+                {% endif %}
+                {% for sKey,obImage in obProduct.images %}
+
+                    {% if counter <= sliderPicCount %}
+                        {% set picRes = obImage.getThumb(thumbWidth, thumbHeight, {mode: 'crop'}) %}
+                        {% set picRes2x = obImage.getThumb(thumbWidth * 2, thumbHeight * 2, {mode: 'crop'}) %}
+                        {% set picResWebp = obImage.getThumb(thumbWidth, thumbHeight, {mode: 'crop', extension: 'webp'}) %}
+                        {% set picResWebp2x = obImage.getThumb(thumbWidth * 2, thumbHeight * 2, {mode: 'crop', extension: 'webp'}) %}
+                        <div class="swiper-slide product-slider__thumb" data-count="{{ loop.index }} {{counter}}">
+                            <picture class="picture product-slider__thumb-card">
+                                <source type="image/webp" srcset="{{ picResWebp }}, {{ picResWebp2x }} 2x">
+                                <img class="product-slider__thumb-img" src="{{ picRes }}" srcset="{{ picRes2x }} 2x" width="{{ thumbWidth }}" height="{{ thumbHeight }}"  alt="{{ 'Галерея миниатюра'|_ }} - {{loop.index1}}" loading="lazy">
+                            </picture>
+                        </div>
+                        {% set counter = counter - 1 %}
+                        {% if loop.index == 1 and plan is not empty %}
+
+                            <div class="swiper-slide product-slider__thumb" data-count="plan {{counter}}">
+                                <picture class="picture product-slider__thumb-card">
+
+                                    <img class="product-slider__thumb-img" src="/storage/app/media{{ plan }}" srcset="" width="{{ thumbWidth }}" height="{{ thumbHeight }}"  alt="{{ 'Галерея миниатюра'|_ }} - {{ 'планировка'|_ }}" loading="lazy">
+                                </picture>
+                            </div>
+                            {% set counter = counter - 1 %}
+                        {% endif %}
+
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% if imagesLenght > sliderPicCount %}
+        <button class="product-slider__thumbs-count" data-open-modal="#modal-gallery"
+                type="button">+{{  imagesLenght - sliderPicCount  }}
+        </button>
+        {% endif %}
+    </div>
+    {% set pic_count = 5 %}
+    <div class="product-slider__main swiper" data-slider-main
+         data-open-modal="#modal-gallery">
+        <div class="swiper-wrapper">
+            {% if video is not empty %}
+
+                <div class="swiper-slide">
+                    <div class="product-slider__card-video">
+                        <picture class="picture product-slider__card-pic">
+
+                            <img class="product-slider__card-img"
+                                 src="/storage/app/media{{ video_cover }}" width="{{ galleryWidth }}"
+                                 height="{{ galleryHeight }}" alt="{{ 'Обложка видео'|_ }}" loading="lazy">
+                        </picture>
+                        <button class="btn btn--play product-slider__btn-video" type="button"
+                                aria-label="{{ 'Запустить видео'|_ }}">
+                            <svg class="icn btn__icn" width="24" height="24" aria-hidden="true"
+                                 role="img">
+                                <use href="#icn-play"></use>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                {% set pic_count = pic_count - 1 %}
+            {% endif %}
+            {% for sKey,obImage in obProduct.images %}
+                {% if loop.index0 < pic_count %}
+                    {% set picRes = obImage.getThumb(galleryWidth, galleryHeight, {mode: 'crop'}) %}
+                    {% set picRes2x = obImage.getThumb(galleryWidth * 2, galleryHeight * 2, {mode: 'crop'}) %}
+                    {% set picResWebp = obImage.getThumb(galleryWidth, galleryHeight, {mode: 'crop', extension: 'webp'}) %}
+                    {% set picResWebp2x = obImage.getThumb(galleryWidth * 2, galleryHeight * 2, {mode: 'crop', extension: 'webp'}) %}
+                    <div class="swiper-slide">
+                        {{ dump(obImage) }}meow
+                        <picture class="picture product-slider__card-pic">
+                            <source type="image/webp" srcset="{{ picResWebp }}, {{ picResWebp2x }} 2x">
+                            <img class="product-slider__card-img"
+                                 src="{{ picRes }}" srcset="{{ picRes2x }} 2x" width="{{ galleryWidth }}"
+                                 height="{{ galleryHeight }}" alt="" loading="lazy"></picture>
+                    </div>
+                    {% if loop.index0 == 0 and plan is not empty %}
+
+                        <div class="swiper-slide">
+                            <picture class="picture product-slider__card-pic">
+
+                                <img class="product-slider__card-img"
+                                     src="/storage/app/media{{ plan }}" width="{{ galleryWidth }}"
+                                     height="{{ galleryHeight }}" alt="" loading="lazy"></picture>
+                        </div>
+                        {% set pic_count = pic_count - 1 %}
+                    {% endif %}
+                {% set pic_count = pic_count - 1 %}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <button class="tag-main tag-main--base tag-main--md product-slider__btn-plan"
+                type="button" data-open-modal="#modal-gallery" data-open-plan><span
+            class="tag-main__text">{{ 'смотреть планировку'|_ }}</span></button>
+    </div>
+</div>
+<template data-template="modal">
+    <div class="hystmodal modal hystmodal--gallery modal--gallery" id="modal-gallery" aria-hidden="true"
+         data-lenis-prevent>
+        <div class="modal__cursor js-cursor">{{ 'Закрыть'|_ }}</div>
+        <div class="hystmodal__wrap modal__wrap">
+            <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body><span
+                    class="modal__loader" aria-hidden="true" data-modal-loader><svg class="icn modal__loader-icn"
+                                                                                    width="16" height="16"
+                                                                                    aria-hidden="true" role="img"><use
+                    href="#icn-loading"></use></svg></span>
+                <div class="modal__head">
+                    <button class="btn-circle modal__close false" type="button" aria-label="{{ 'Закрыть окно'|_ }}"
+                            data-hystclose>
+                        <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-menu-close"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+<template id="template-modal-gallery" data-template="modal-body">
+    <div class="modal-gallery">
+        <div class="modal-gallery__slider swiper" data-carousel="gallery">
+            <div class="swiper-wrapper">
+                {% if video is not empty %}
+                <div class="swiper-slide modal-gallery__slide modal-gallery__slide--video">
+                    <div class="modal-gallery__video video-block" data-video-block="block">
+                        <button class="btn btn--play video-block__trigger" type="button" aria-label="{{ 'Запустить видео'|_ }}"
+                                data-video-block="trigger">
+                            <svg class="icn btn__icn video-block__trigger-icn" width="24" height="24" aria-hidden="true"
+                                 role="img">
+                                <use href="#icn-play"></use>
+                            </svg>
+                        </button>
+                        <video class="video-block__video" poster="" data-video-block="video" preload data-gallery-video>
+                            <source src="/storage/app/media{{ video }}" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                {% endif %}
+                {% for sKey,obImage in obProduct.images %}
+                        {% set picMobRes = obImage.getThumb(galleryWidth, galleryHeight, {mode: 'crop'}) %}
+                        {% set picMobRes2x = obImage.getThumb(galleryWidth * 2, galleryHeight * 2, {mode: 'crop'}) %}
+                        {% set picMobResWebp = obImage.getThumb(galleryWidth, galleryHeight, {mode: 'crop', extension: 'webp'}) %}
+                        {% set picMobResWebp2x = obImage.getThumb(galleryWidth * 2, galleryHeight * 2, {mode: 'crop', extension: 'webp'}) %}
+                        {% set picRes = obImage.getThumb(galleryModalWidth, galleryModalHeight, {mode: 'crop'}) %}
+                        {% set picRes2x = obImage.getThumb(galleryModalWidth * 2, galleryModalHeight * 2, {mode: 'crop'}) %}
+                        {% set picResWebp = obImage.getThumb(galleryModalWidth, galleryModalHeight, {mode: 'crop', extension: 'webp'}) %}
+                        {% set picResWebp2x = obImage.getThumb(galleryModalWidth * 2, galleryModalHeight * 2, {mode: 'crop', extension: 'webp'}) %}
+                        <div class="swiper-slide modal-gallery__slide">
+                            <picture class="picture modal-gallery__card-pic">
+                                <source type="image/webp" media="(max-width:620px)" srcset="{{ picMobResWebp }}, {{ picMobResWebp2x }} 2x">
+                                <source type="image/webp" srcset="{{ picResWebp }}, {{ picResWebp2x }} 2x">
+                                <source type="image/jpg" media="(max-width:620px)" srcset="{{ picMobRes }}, {{ picMobRes2x }} 2x">
+                                <img class="modal-gallery__card-img" src="{{ picRes }}, {{ picRes2x }} 2x" width="{{ galleryModalWidth }}" height="{{ galleryModalHeight }}" alt="{{ obProduct.name }} {{ 'галерея'|_ }} {{ loop.index1 }}"
+                                     loading="lazy"></picture>
+                        </div>
+                        {% if loop.index0 == 0 and plan is not empty %}
+
+                            <div class="swiper-slide modal-gallery__slide  is-plan">
+                                <picture class="picture modal-gallery__card-pic">
+                                    <img class="modal-gallery__card-img" src="/storage/app/media{{ plan }}" width="{{ galleryModalWidth }}" height="{{ galleryModalHeight }}" alt="{{ obProduct.name }} {{ 'галерея'|_ }} {{ loop.index1 }}"
+                                         loading="lazy"></picture>
+                            </div>
+                        {% endif %}
+                {% endfor %}
+            </div>
+            <div class="modal-gallery__pagination"></div>
+            <div class="modal-gallery__navigation">
+                <button class="modal-gallery__btn modal-gallery__btn--prev" type="button">{{ 'пред.'|_ }}</button>
+                <button class="modal-gallery__btn modal-gallery__btn--next" type="button">{{ 'след.'|_ }}</button>
+            </div>
+        </div>
+    </div>
+</template>

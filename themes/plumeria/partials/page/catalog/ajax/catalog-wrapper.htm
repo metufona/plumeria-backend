@@ -1,0 +1,52 @@
+{% if category is empty %}
+    {% set category = CategoryPage.get() %}
+{% endif %}
+
+{% set items = ProductList.make().sort(ProductList.getSorting()).active().category(category.id) %}
+{% set searchText = input('search') %}
+{% set hasSearchText = searchText is not empty %}
+{% if hasSearchText %}
+    {% set items = items.search(searchText|lower) %}
+{% endif %}
+
+{% set appliedProperties = getAppliedFilters(category.product_filter_property, this.request.fullUrl()) %}
+
+{% if hasFilterPlugin and appliedProperties is not empty %}
+    {% set items = items.filterByProperty(appliedProperties, category.product_filter_property) %}
+{% endif %}
+
+{% if hasFilterPlugin %}
+    {% set items = items.filterByPrice(input('price_from'), input('price_to')) %}
+{% endif %}
+
+{% set itemsCount = items.count() %}
+{% set currentPage = Pagination.getPageFromRequest() %}
+{% set itemsOnPage = Pagination.getCountPerPage() %}
+
+{% set arItems = items.page(page, itemsOnPage) %}
+
+{% if arItems is not empty %}
+<div class="catalog-section__grid">
+    {% for item in arItems %}
+    {% partial 'page/catalog/card' item=item %}
+    {% endfor %}
+</div>
+{% partial 'page/catalog/pagination' currentPage=currentPage itemsCount=itemsCount %}
+{% else  %}
+<div class="catalog-section__info">
+    <svg class="icn catalog-section__info-icn" width="32" height="32" aria-hidden="true" role="img">
+        <use href="#icn-decor-5"></use>
+    </svg>
+    {% if hasSearchText %}
+    {% set searchInfoText = 'Ничего не найдено по запросу'|_ ~ ' “' ~ searchText ~ '”' %}
+    <p class="catalog-section__info-text">{{ searchInfoText }}</p>
+    {% else %}
+    <p class="catalog-section__info-text">{{ 'Ничего не найдено' }}</p>
+    {% endif %}
+</div>
+{% endif %}
+<script>
+    document.querySelectorAll('.js-catalog-items-count').forEach(function (element) {
+        element.textContent = '{{ pluralize(itemsCount, ['объект', 'объекта', 'объектов']) }}';
+    });
+</script>

@@ -2,7 +2,8 @@
 {% if arPaginationList is not empty %}
 {% set maxPage = Pagination.getMaxPage(itemsCount) %}
 <div class="catalog-section__pagination-box">
-    {% if maxPage > currentPage %}
+    {# if maxPage > currentPage #}
+    {% if false %}
         <button class="btn btn--size-m btn--var-primary" type="button">
             <div class="btn__text">{{ 'Показать ещё'|_ }}</div>
         </button>
@@ -11,7 +12,7 @@
     {% if currentPage == 1 %}
         <button class="pagination__btn pagination__btn--prev is-disabled" type="button" aria-label="{{ 'предыдущая страница'|_ }}">{{ 'пред.'|_ }}</button>
     {% else %}
-        <a class="pagination__btn pagination__btn--prev" href="{{ url_current() }}?page={{ currentPage - 1 }}" title="{{ 'предыдущая страница'|_ }}">{{ 'пред.'|_ }}</a>
+        <a class="pagination__btn pagination__btn--prev" href="{{ this.request.fullUrlWithQuery({ page: currentPage - 1 }) }}" title="{{ 'предыдущая страница'|_ }}">{{ 'пред.'|_ }}</a>
     {% endif %}
         <ol class="pagination__list">
         {% for arPagination in arPaginationList %}
@@ -21,15 +22,15 @@
             {% elseif arPagination.code == 'first-more' or arPagination.code == 'last-more' %}
                 <div class="pagination__btn">{{ arPagination.name }}</div>
             {% else %}
-                <a class="pagination__btn {{ arPagination.class }}" href="{{ url_current() }}?page={{ arPagination.value }}" aria-label="{{ 'загрузить страницу'|_ }} {{ arPagination.value }}" data-code="{{ arPagination.code }}">{{ arPagination.name }}</a>
+                <a class="pagination__btn {{ arPagination.class }}" href="{{ this.request.fullUrlWithQuery({ page: arPagination.value }) }}" aria-label="{{ 'загрузить страницу'|_ }} {{ arPagination.value }}" data-code="{{ arPagination.code }}">{{ arPagination.name }}</a>
             {% endif %}
             </li>
         {% endfor %}
         </ol>
     {% if currentPage == maxPage %}
-        <button class="pagination__btn pagination__btn--next is-disabled" type="button" aria-label="{{ 'следующая страница' }}">{{ 'след.' }}</button>
+        <button class="pagination__btn pagination__btn--next is-disabled" type="button" aria-label="{{ 'следующая страница'|_ }}">{{ 'след.'|_ }}</button>
     {% else %}
-        <a class="pagination__btn pagination__btn--next" href="{{ url_current() }}?page={{ currentPage + 1 }}" title="{{ 'следующая страница' }}">{{ 'след.' }}</a>
+        <a class="pagination__btn pagination__btn--next" href="{{ this.request.fullUrlWithQuery({ page: currentPage + 1 }) }}" title="{{ 'следующая страница'|_ }}">{{ 'след.'|_ }}</a>
     {% endif %}
     </div>
 </div>

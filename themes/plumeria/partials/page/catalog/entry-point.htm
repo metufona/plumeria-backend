@@ -1,34 +1,22 @@
-[ProductList]
-sorting = "new"
-
-[Pagination]
-available_count_per_page = "5,10,15"
-count_per_page = 1
-pagination_limit = 3
-active_class = "is-active"
-button_list = "first,first-more,main,last-more,last"
-first_button_name = "First"
-first_button_limit = 1
-first_button_number = 1
-first-more_button_name = "..."
-first-more_button_limit = 3
-prev_button_name = 0
-prev_button_limit = 1
-prev-more_button_name = "..."
-prev-more_button_limit = 1
-next-more_button_name = "..."
-next-more_button_limit = 1
-next_button_name = 0
-next_button_limit = 1
-last-more_button_name = "..."
-last-more_button_limit = 3
-last_button_name = "Last"
-last_button_limit = 1
-last_button_number = 1
-==
 {% set category = CategoryPage.get() %}
-{% set currentSortCode = ProductList.getSorting() %}
-{{ dump(currentSortCode) }}
+{% set items = ProductList.make().sort(currentSortCode).active().category(category.id) %}
+
+{% set searchText = input('search') %}
+{% set hasSearchText = searchText is not empty %}
+{% if hasSearchText %}
+    {% set items = items.search(searchText|lower) %}
+{% endif %}
+
+{% set appliedProperties = getAppliedFilters(category.product_filter_property, this.request.fullUrl()) %}
+
+{% if hasFilterPlugin and appliedProperties is not empty %}
+    {% set items = items.filterByProperty(appliedProperties, category.product_filter_property) %}
+{% endif %}
+
+{% if hasFilterPlugin %}
+    {% set items = items.filterByPrice(input('price_from'), input('price_to')) %}
+{% endif %}
+
 <main class="catalog-page page__main">
     <section class="head-section head-section--width-l head-section--padding">
         <div class="width">
@@ -36,48 +24,54 @@ last_button_number = 1
                 {% partial 'page/catalog/head-section-title' %}
                 <div class="head-section__text">{{ this.page.description }}</div>
                 <div class="head-section__block">
-                    {% partial 'page/catalog/search-form.htm' %}
+                    {% component 'CatalogSearch' searchText=searchText hasSearchText=hasSearchText %}
                 </div>
             </div>
         </div>
     </section>
     <div class="catalog-section">
-        <div class="catalog-section__count catalog-section__count--tablet">12 объектов</div>
+        {% set itemsDisplayCount = pluralize(items.count, ['объект'|_, 'объекта'|_, 'объектов'|_]) %}
+        <div class="catalog-section__count catalog-section__count--tablet js-catalog-items-count">{{ itemsDisplayCount }}</div>
         <div class="width catalog-section__width">
             <div class="catalog-section__head catalog-section__head--desktop">
                 <div class="catalog-section__head-left">
-                    {% partial 'page/catalog/filters-form.htm' %}
+                    {% partial 'page/catalog/filters-form.htm' items=items category=category appliedProperties=appliedProperties %}
                 </div>
                 <div class="catalog-section__head-right">
-                    <div class="catalog-section__count">{{ pluralize(category.product_count, ['объект', 'объекта', 'объектов']) }}</div>
+                    <div class="catalog-section__count js-catalog-items-count">{{ itemsDisplayCount }}</div>
                     {% component 'CatalogSorting' currentSortCode=currentSortCode %}
                 </div>
             </div>
             {% partial 'page/catalog/head-mobile.htm' %}
-            {% set items = ProductList.make().sort(currentSortCode).active().category(category.id) %}
             {% set currentPage = Pagination.getPageFromRequest() %}
             {% set itemsCount = items.count() %}
             {% set arItems = items.page(currentPage, Pagination.getCountPerPage()) %}
-        {% if arItems is not empty %}
-            <div class="catalog-section__grid">
-            {% for item in arItems %}
-                {% partial 'page/catalog/card' item=item %}
-            {% endfor %}
+            <div class="js-catalog-wrapper">
+            {% if arItems is not empty %}
+                <div class="catalog-section__grid">
+                {% for item in arItems %}
+                    {% partial 'page/catalog/card' item=item %}
+                {% endfor %}
+                </div>
+                {% partial 'page/catalog/pagination' currentPage=currentPage itemsCount=itemsCount %}
+            {% else  %}
+                <div class="catalog-section__info">
+                    <svg class="icn catalog-section__info-icn" width="32" height="32" aria-hidden="true" role="img">
+                        <use href="#icn-decor-5"></use>
+                    </svg>
+                {% if hasSearchText %}
+                    {% set searchInfoText = 'Ничего не найдено по запросу'|_ ~ ' “' ~ searchText ~ '”' %}
+                    <p class="catalog-section__info-text">{{ searchInfoText }}</p>
+                {% else %}
+                    <p class="catalog-section__info-text">{{ 'Ничего не найдено'|_ }}</p>
+                {% endif %}
+                </div>
+            {% endif %}
             </div>
-            {% partial 'page/catalog/pagination' currentPage=currentPage itemsCount=itemsCount %}
-        {% else  %}
-            <div class="catalog-section__info">
-                <svg class="icn catalog-section__info-icn" width="32" height="32" aria-hidden="true" role="img">
-                    <use href="#icn-decor-5"></use>
-                </svg>
-                {# TODO <p class="catalog-section__info-text">Ничего не найдено по запросу “пкркули”</p> #}
-                <p class="catalog-section__info-text">{{ 'Ничего не найдено' }}</p>
-            </div>
-        {% endif %}
         </div>
     </div>
     {% partial 'page/catalog/call-section.htm' %}
     {% partial 'page/catalog/info-section.htm'  category=category %}
     {% component 'subscriptionForm' %}
 </main>
-{% partial 'page/catalog/category-modals.htm' %}
+{% partial 'page/catalog/category-modals.htm' itemsDisplayCount=itemsDisplayCount %}

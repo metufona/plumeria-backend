@@ -1,0 +1,8 @@
+{% if __SELF__.items %}
+<button class="tooltip-filter tooltip-filter__name" type="button" aria-label="{{ 'выберите сортировку'|_ }}" data-open-modal="#modal-sort">
+    <div class="tooltip-filter__text">{{ __SELF__.currentSortLabel }}</div>
+    <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+        <use href="#icn-arrow-down"></use>
+    </svg>
+</button>
+{% endif %}

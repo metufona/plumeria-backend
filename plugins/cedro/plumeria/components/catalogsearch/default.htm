@@ -1,0 +1,43 @@
+<form class="search-form" data-request="{{ __SELF__ ~ '::onSubmit' }}">
+    <div class="input-main js-input-reset input-main--second" data-parent>
+        <div class="input-main__field">
+            <div class="input-main__icons">
+                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                    <use href="#icn-search-line"></use>
+                </svg>
+            </div>
+            <input class="input-main__input" name="search" type="text" placeholder="{{ 'Название объекта/района'|_ }}" value="{{ __SELF__.searchText }}">
+            <div class="input-main__controls">
+                <div class="input-main__control">
+                    <div class="input-main__control-inner">
+                        <div class="input-main__control-btn">
+                        {% if __SELF__.hasSearchText %}
+                            <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-request="{{ __SELF__ ~ '::onClear' }}">
+                        {% else %}
+                            <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                        {% endif %}
+                                <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-close"></use>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="input-main__aside">
+            <div class="input-main__error">
+                <div class="input-main__error-inner">
+                    <span class="input-main__error-text"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn btn--size-l btn--var-primary{# has-load #}" type="submit" disabled>
+        <span class="btn__text">{{ 'Найти'|_ }}</span>
+        <svg class="icn btn__load" width="16" height="16" aria-hidden="true" role="img">
+            <use href="#icn-loading"></use>
+        </svg>
+    </button>
+</form>

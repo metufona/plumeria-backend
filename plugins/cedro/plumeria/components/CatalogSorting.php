@@ -1,8 +1,10 @@
 <?php
 
 namespace Cedro\Plumeria\Components;
+
 use Cedro\Plumeria\Models\CatalogSorting as CatalogSortingModel;
 use Cms\Classes\ComponentBase;
+use Cookie;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection as LaravelCollection;
 use Illuminate\Validation\Rule;
@@ -63,6 +65,8 @@ class CatalogSorting extends ComponentBase
     {
         $sortCode = Request::validate(['code' => ['required', Rule::in($this->sortCodes)]])['code'];
         $newUri = Request::fullUrlWithQuery(['sort' => $sortCode]);
+        $cookie = Cookie::forever('catalog-sort', $sortCode);
+        Cookie::queue($cookie);
         return Redirect::to($newUri);
     }
 }

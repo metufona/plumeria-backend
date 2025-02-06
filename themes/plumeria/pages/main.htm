@@ -1,110 +1,117 @@
 ##
+
 title = "Главная"
 url = "/"
 layout = "default"
 meta_title = "Главная"
+
+[ProductList]
 ==
 {% put body_extra_classes = 'preloading no-css' %}
 {% put preloader %}
     {% partial 'page/main/preloading' %}
 {% endput %}
-<div class="cursor js-custom-cursor js-cursor-page" data-cursor-area=".section-hero, .section-about">
-    <div class="cursor__text"><span>загрузка</span><span>0%</span></div>
-</div>
-<script>const textCursor = document.querySelector('.js-cursor-page .cursor__text')
-const audio = document.querySelector('.js-audio-bg')
-const cursor = document.querySelector('.js-cursor-page')
-let timeStart
-let state = 0
-let isDone = false
+<script>
+    const textCursor = document.querySelector('.js-cursor-page .cursor__text')
+    const audio = document.querySelector('.js-audio-bg')
+    const cursor = document.querySelector('.js-cursor-page')
+    let timeStart
+    let state = 0
+    let isDone = false
 
-audio?.addEventListener('canplay', () => {
-    document.body.classList.add('has-audio')
-})
-
-const audioPlay = () => {
-    audio?.play()
-    document.body.classList.add('play-audio')
-}
-
-Pace.on('progress', (a) => {
-    const initProgress = Math.floor(a)
-
-    if (state === 0) {
-        timeStart = Date.now()
-
-        setTimeout(() => {
-            document.body.classList.add('preloader-start')
-        }, 1000)
-
-        state = 1
+    const lang = document.documentElement.getAttribute('lang')?.toLowerCase() === 'ru' ? 0 : 1
+    const txt = {
+        loading: ['загрузка', 'loading'],
+        scroll: ['листай', 'scroll']
     }
 
-    if (initProgress > 30 && (state === 1)) {
-        const diff = Date.now() - timeStart
+    audio?.addEventListener('canplay', () => {
+        document.body.classList.add('has-audio')
+    })
 
-        setTimeout(() => {
-            textCursor.innerHTML = `<span>загрузка</span><span>${isDone ? '33' : initProgress}%</span>`
-            document.documentElement.style.setProperty('--size-title-mask', 33)
-        }, 2000 - diff)
-
-        state = 2
+    const audioPlay = () => {
+        audio?.play()
+        document.body.classList.add('play-audio')
     }
 
-    if (initProgress > 60 && (state === 2)) {
-        const diff = Date.now() - timeStart
+    Pace.on('progress', (a) => {
+        const initProgress = Math.floor(a)
 
-        setTimeout(() => {
-            textCursor.innerHTML = `<span>загрузка</span><span>${isDone ? '66' : initProgress}%</span>`
-            document.documentElement.style.setProperty('--size-title-mask', 66)
-        }, 4500 - diff)
+        if (state === 0) {
+            timeStart = Date.now()
 
-        state = 3
-    }
+            setTimeout(() => {
+                document.body.classList.add('preloader-start')
+            }, 1000)
 
-    if (initProgress > 90 && (state === 3)) {
-        const diff = Date.now() - timeStart
+            state = 1
+        }
 
-        setTimeout(() => {
-            textCursor.innerHTML = `<span>загрузка</span><span>99%</span>`
-            document.documentElement.style.setProperty('--size-title-mask', 100)
-            document.body.classList.remove('no-css')
-        }, 6500 - diff)
+        if (initProgress > 30 && (state === 1)) {
+            const diff = Date.now() - timeStart
 
-        state = 4
-    }
-})
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>${isDone ? '33' : initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 33)
+            }, 2000 - diff)
 
-Pace.on('done', () => {
-    isDone = true
-    const diff = Date.now() - timeStart
-    const video = document.querySelector('.section-hero__video video')
-    const isTouchDevice = !!('ontouchstart' in window || navigator.maxTouchPoints)
-    const viewport = window.innerWidth
+            state = 2
+        }
 
-    video.addEventListener('ended', () => {
-        textCursor.innerText = 'листай'
-        window.lenis?.start()
+        if (initProgress > 60 && (state === 2)) {
+            const diff = Date.now() - timeStart
 
-        if (viewport >= 1024) {
-            window.lenis?.scrollTo(window.innerHeight / 100 * 59, {
-                duration: 1.5,
-                easing: function (x) { return Math.sqrt(1 - Math.pow(x - 1, 2)) }
-            })
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>${isDone ? '66' : initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 66)
+            }, 4500 - diff)
+
+            state = 3
+        }
+
+        if (initProgress > 90 && (state === 3)) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>99%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 100)
+                document.body.classList.remove('no-css')
+            }, 6500 - diff)
+
+            state = 4
         }
     })
 
-    setTimeout(() => {
-        document.body.classList.remove('preloading')
-        document.body.classList.remove('no-css')
+    Pace.on('done', () => {
+        isDone = true
+        const diff = Date.now() - timeStart
+        const video = document.querySelector('.section-hero__video video')
+        const isTouchDevice = !!('ontouchstart' in window || navigator.maxTouchPoints)
+        const viewport = window.innerWidth
 
-        video.play()
+        video.addEventListener('ended', () => {
+            textCursor.innerText = txt.scroll[lang]
+            window.lenis?.start()
 
-        if (isTouchDevice) {
-            cursor?.classList.add('is-hidden')
-        }
-    }, 8500 - diff)
-})
+            if (viewport >= 1024) {
+                window.lenis?.scrollTo(window.innerHeight / 100 * 59, {
+                    duration: 1.5,
+                    easing: function (x) { return Math.sqrt(1 - Math.pow(x - 1, 2)) }
+                })
+            }
+        })
+
+        setTimeout(() => {
+            document.body.classList.remove('preloading')
+            document.body.classList.remove('no-css')
+
+            video.play()
+
+            if (isTouchDevice) {
+                cursor?.classList.add('is-hidden')
+            }
+        }, 8500 - diff)
+    })
 </script>
 <section class="section-hero js-cursor-section">
     <div class="width">

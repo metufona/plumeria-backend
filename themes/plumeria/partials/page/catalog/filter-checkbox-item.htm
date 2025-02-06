@@ -1,0 +1,40 @@
+<div class="tooltip-filter _shopaholic-filter-wrapper" data-tooltip="tooltip" data-filter="{{ property.code }}">
+    <div class="tooltip-filter__control">
+        <button class="tooltip-filter__name" type="button" aria-label="{{ 'выберите'|_ ~ ' ' ~ property.filter_name }}" data-tooltip="opener">
+            <div class="tooltip-filter__text">{{ property.filter_name }}</div>
+            <svg class="icn tooltip-filter__name-icn" width="16" height="16" aria-hidden="true" role="img">
+                <use href="#icn-arrow-down"></use>
+            </svg>
+        </button>
+        <div class="tooltip-filter__aside">
+            <div class="filter-count">
+                <div class="filter-count__info">
+                    <div class="filter-count__value" data-filter-count>1</div>
+                </div>
+                <button class="filter-count__btn" type="button" data-property-code="{{ property.code }}" aria-label="{{ 'сбросить фильтр'|_ }}" data-filter-reset>
+                    <svg class="icn filter-count__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-close"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="tooltip-filter__body" data-tooltip="body">
+        <div class="tooltip-filter__title">{{ 'выберите'|_ ~ ' ' ~ property.filter_name }}</div>
+        <div class="tooltip-filter__list">
+        {% set options = property.property_value %}
+        {% for option in options|sort((a, b) => a.label <=> b.label) %}
+            <label class="checkbox">
+                <input
+                    class="checkbox__input js-filter-input"
+                    type="checkbox"
+                    name="{{ property.code }}"
+                    value="{{ option.slug }}"
+                    {% if option.slug in appliedValues %}{{ 'checked' }}{% endif %}
+                >
+                <span class="checkbox__title">{{ option.label }}</span>
+            </label>
+        {% endfor %}
+        </div>
+    </div>
+</div>

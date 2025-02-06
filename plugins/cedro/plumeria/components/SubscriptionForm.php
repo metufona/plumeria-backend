@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
 use October\Rain\Exception\AjaxException;
-
 use Validator;
 
 /**
@@ -60,7 +59,6 @@ class SubscriptionForm extends ComponentBase
         $this->initLazyProperties();
 
         $data = post();
-        trace_log($data);
         $validation = Validator::make($data, $this->validationRules, $this->validationErrorMessages);
 
         if ($validation->fails()) {

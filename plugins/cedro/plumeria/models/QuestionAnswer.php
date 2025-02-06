@@ -1,6 +1,8 @@
-<?php namespace Cedro\Plumeria\Models;
+<?php
 
-use Cedro\Plumeria\Classes\ActiveScopeTrait;
+namespace Cedro\Plumeria\Models;
+
+use Cedro\Plumeria\Classes\Traits\ActiveScopeTrait;
 use Model;
 use October\Rain\Database\Traits\SoftDelete;
 use RainLab\Translate\Behaviors\TranslatableModel;

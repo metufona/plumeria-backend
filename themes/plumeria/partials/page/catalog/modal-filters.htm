@@ -1,0 +1,70 @@
+{% if hasFilterPlugin %}
+{% set category = CategoryPage.get() %}
+{% set properties = category.product_filter_property %}
+{% set propertiesGroups = properties.getGroupList() %}
+{% set beforePriceGroup = propertiesGroups.getByCode('filters-before-price') %}
+{% set afterPriceGroup = propertiesGroups.getByCode('filters-after-price') %}
+{% set beforePriceProperties = properties.group(beforePriceGroup.id) %}
+{% set afterPriceProperties = properties.group(afterPriceGroup.id) %}
+{% set appliedProperties = getAppliedFilters(category.product_filter_property, this.request.fullUrl()) %}
+
+{% set allCategoryItems = ProductList.make().active().category(category.id) %}
+{% set minPrice = allCategoryItems.getOfferMinPrice().price_value %}
+{% set maxPrice = allCategoryItems.getOfferMaxPrice().price_value %}
+
+{% set inputPriceFrom = input('price_from') %}
+{% set inputPriceTo = input('price_to') %}
+{% set hasInputPrice = inputPriceFrom is not empty or inputPriceTo is not empty %}
+
+{% set currentMinPrice = input('price_from') ?: minPrice %}
+{% set currentMaxPrice = input('price_to') ?: maxPrice %}
+
+<div class="hystmodal modal hystmodal--filter modal--filter" id="modal-filter" aria-hidden="true" data-lenis-prevent>
+    <div class="hystmodal__wrap modal__wrap">
+        <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+            <div class="modal-sort modal-filter">
+                <form class="modal-filter__box js-filters-short" action="{{ this|page }}" data-category-id="{{ category.id }}" data-lang="{{ this.site.locale }}" data-request="CatalogFiltration::onModalFiltersFormSubmit">
+                    <input type="hidden" name="category_id" value="{{ category.id }}">
+                    <input type="hidden" name="init_price_from" value="{{ minPrice }}">
+                    <input type="hidden" name="init_price_to" value="{{ maxPrice }}">
+                    <header class="modal-filter__head">
+                        <h3 class="modal-filter__title">{{ 'Все фильтры'|_ }}</h3>
+                        <button class="btn-circle btn-circle--var-secondary" type="button" data-hystclose>
+                            <svg class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                                <use href="#icn-menu-close"></use>
+                            </svg>
+                        </button>
+                    </header>
+                    <div class="modal-filter__body">
+                    {% for property in beforePriceProperties %}
+                        {% if property.hasValue() %}
+                            {% if property.filter_type == 'checkbox' %}
+                                {% set appliedValues = appliedProperties[property.id] %}
+                                {% partial 'page/catalog/modal-filter-checkbox-item' property=property appliedValues=appliedValues %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% partial 'page/catalog/modal-filter-price-item' hasInputPrice=hasInputPrice minPrice=minPrice maxPrice=maxPrice currentMinPrice=currentMinPrice currentMaxPrice=currentMaxPrice %}
+
+                    {% for property in afterPriceProperties %}
+                        {% if property.hasValue() %}
+                            {% if property.filter_type == 'checkbox' %}
+                                {% set appliedValues = appliedProperties[property.id] %}
+                                {% partial 'page/catalog/modal-filter-checkbox-item' property=property appliedValues=appliedValues %}
+                            {% endif %}
+                        {% endif %}
+                   {% endfor %}
+                        <div class="modal-filter__bottom">
+                            <button class="btn btn--size-l btn--var-primary" id="modal-filter-submit-btn" type="submit">
+                                <div class="btn__text">{{ 'сохранить'|_ }}</div>
+                            </button>
+                            <output class="modal-filter__count">{{ itemsDisplayCount }}</output>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}

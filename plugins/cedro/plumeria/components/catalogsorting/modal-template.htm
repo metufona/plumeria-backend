@@ -1,0 +1,33 @@
+{% if __SELF__.items %}
+{% set handler = __SELF__ ~ '::onSortChecked' %}
+{% set dataRequestAttribute = 'data-request=' ~ handler %}
+<template id="template-modal-sort" data-template="modal-body">
+    <div class="modal-sort modal-filter">
+        <div class="modal-filter__box">
+            <div class="modal-filter__head">
+                <div class="modal-filter__title">{{ 'выберите сортировку'|_ }}</div>
+                <button class="btn-circle btn-circle--var-secondary" type="button" data-hystclose>
+                    <svg class="icn btn-circle__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-menu-close"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-filter__body">
+            {% for item in __SELF__.items %}
+                <label class="radio">
+                    {% if item.code == __SELF__.currentSortCode %}
+                    <input class="radio__input" type="radio" name="sort" value="{{ item.code }}" checked>
+                    {% else %}
+                    <input class="radio__input" type="radio" name="sort" value="{{ item.code }}" {{dataRequestAttribute}} data-request-data="code: '{{ item.code }}'">
+                    {% endif %}
+                    <div class="radio__box">
+                        <div class="radio__custom-input"></div>
+                        <span class="radio__title">{{ item.label }}</span>
+                    </div>
+                </label>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+</template>
+{% endif %}

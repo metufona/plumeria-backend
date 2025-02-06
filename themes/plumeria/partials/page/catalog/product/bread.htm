@@ -1,0 +1,28 @@
+<ol class="breadcrumbs__items">
+    <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/">главная</a></li>
+    {% for arItem in arBreadcrumbs %}
+    {% if loop.last == true %}
+    <li class="breadcrumbs__item"><span class="breadcrumbs__divider"><svg class="icn"
+                                                                          width="8"
+                                                                          height="8"
+                                                                          aria-hidden="true"
+                                                                          role="img"><use
+        href="#icn-sheet"></use></svg></span><span class="breadcrumbs__link">{{ arItem.name }}</span>
+    </li>
+    {% else %}
+    {% if arItem.item.nest_depth == 0 %}
+    {% set sPage = 'category' %}
+    {% else %}
+    {% set sPage = 'product_list' %}
+    {% endif %}
+    <li class="breadcrumbs__item"><span class="breadcrumbs__divider"><svg class="icn"
+                                                                          width="8"
+                                                                          height="8"
+                                                                          aria-hidden="true"
+                                                                          role="img"><use
+        href="#icn-sheet"></use></svg></span><a class="breadcrumbs__link" href="{{ arItem.item.getPageUrl(sPage) }}">{{ arItem.name }}</a>
+    </li>
+    {% endif %}
+    {% endfor %}
+
+</ol>

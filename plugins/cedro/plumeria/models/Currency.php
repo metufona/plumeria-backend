@@ -1,6 +1,6 @@
 <?php namespace Cedro\Plumeria\Models;
 
-use Cedro\Plumeria\Classes\ActiveScopeTrait;
+use Cedro\Plumeria\Classes\Traits\ActiveScopeTrait;
 use Model;
 
 /**

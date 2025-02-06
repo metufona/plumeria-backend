@@ -5,6 +5,10 @@ description = "Покупка жилья на Пхукете — отличн�
 
 [subscriptionForm]
 
+[CatalogFiltration]
+
+[CatalogSearch]
+
 [CatalogSorting]
 
 [CategoryPage]
@@ -16,7 +20,37 @@ skip_error = 0
 
 [ProductList]
 sorting = "new"
+
+[Pagination]
+available_count_per_page = "5,10,15"
+count_per_page = 1
+pagination_limit = 3
+active_class = "is-active"
+button_list = "first,first-more,main,last-more,last"
+first_button_name = "First"
+first_button_limit = 1
+first_button_number = 1
+first-more_button_name = "..."
+first-more_button_limit = 3
+prev_button_name = 0
+prev_button_limit = 1
+prev-more_button_name = "..."
+prev-more_button_limit = 1
+next-more_button_name = "..."
+next-more_button_limit = 1
+next_button_name = 0
+next_button_limit = 1
+last-more_button_name = "..."
+last-more_button_limit = 3
+last_button_name = "Last"
+last_button_limit = 1
+last_button_number = 1
+
+[viewBag]
+localeDescription[en] = "Buying a property in Phuket is a great way to invest in real estate on this beautiful island. We have collected the best options in the catalog"
 ==
+<?php
+use Cedro\SiteSettings\Models\SiteSetting;
 use Lovata\Shopaholic\Classes\Helper\CurrencyHelper;
 use Lovata\Shopaholic\Classes\Helper\PriceTypeHelper;
 function onStart()
@@ -24,7 +58,16 @@ function onStart()
     $this['currentSortCode'] = Cookie::get('catalog-sort', SiteSetting::get('default_sort_code', 'new'));
     CurrencyHelper::instance()->switchActive($this['currentCurrency']);
     PriceTypeHelper::instance()->switchActive($this['currentCurrency']);
+    $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
+    $this->addJs('assets/js/catalog.js');
 }
+
+function onInit()
+{
+    $this['hasFilterPlugin'] = \System\Classes\PluginManager::instance()->hasPlugin('Lovata.FilterShopaholic')
+        && !\System\Classes\PluginManager::instance()->isDisabled('Lovata.FilterShopaholic');
+}
+?>
 ==
 {% put div_page_extra_classes = 'page--padding' %}
 {% put header_extra_classes = 'header--invert header--bg' %}

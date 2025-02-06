@@ -8,6 +8,12 @@
     let isVideoLoaded = false
     let isDone = false
 
+    const lang = document.documentElement.getAttribute('lang')?.toLowerCase() === 'ru' ? 0 : 1
+    const txt = {
+        loading: ['загрузка', 'loading'],
+        scroll: ['листай', 'scroll']
+    }
+
     const showBg = () => {
         video && video.closest('.about-preloader__bg')?.classList.add('is-show')
     }
@@ -42,7 +48,7 @@
             const diff = Date.now() - timeStart
 
             setTimeout(() => {
-                textCursor.innerHTML = `<span>загрузка</span><span>${isDone ? '33' : initProgress}%</span>`
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>${isDone ? '33' : initProgress}%</span>`
                 document.documentElement.style.setProperty('--size-title-mask', 36)
                 sectionPreload?.classList.add('is-anim')
             }, 2000 - diff)
@@ -54,7 +60,7 @@
             const diff = Date.now() - timeStart
 
             setTimeout(() => {
-                textCursor.innerHTML = `<span>загрузка</span><span>${isDone ? '66' : initProgress}%</span>`
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>${isDone ? '66' : initProgress}%</span>`
                 document.documentElement.style.setProperty('--size-title-mask', 66)
 
                 isVideoLoaded && showBg()
@@ -67,7 +73,7 @@
             const diff = Date.now() - timeStart
 
             setTimeout(() => {
-                !isDone && (textCursor.innerHTML = `<span>загрузка</span><span>99%</span>`)
+                !isDone && (textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>99%</span>`)
                 document.documentElement.style.setProperty('--size-title-mask', 100)
                 document.body.classList.remove('no-css')
             }, 6500 - diff)
@@ -83,7 +89,7 @@
         const isTouchDevice = !!('ontouchstart' in window || navigator.maxTouchPoints)
 
         setTimeout(() => {
-            textCursor.innerText = 'листай'
+            textCursor.innerText = txt.scroll[lang]
             window.lenis?.start()
             document.body.classList.remove('preloading')
             document.body.classList.remove('no-css')

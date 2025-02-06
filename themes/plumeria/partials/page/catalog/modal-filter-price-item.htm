@@ -1,0 +1,21 @@
+<fieldset class="modal-filter__elem" data-filter="price">
+    <legend class="modal-filter__name">{{ 'выберите диапазон'|_ }}</legend>
+    <div class="modal-filter__range">
+        <div class="range js-range">
+            <div class="range__display">
+                <label class="range__result">
+                    <span class="range__text">{{ 'от'|_ }}</span>
+                    <input class="range__input js-modal-filter-input" id="modal-filter-min-price" type="text" data-range="input-min" name="price_from" value="{{ currentMinPrice }}" data-base-value="{{ minPrice }}">
+                    <span class="range__units">{{ currentCurrencyObject.symbol }}</span>
+                </label>
+                <span class="range__dash" aria-hidden="true"></span>
+                <label class="range__result">
+                    <span class="range__text">{{ 'до'|_ }}</span>
+                    <input class="range__input js-modal-filter-input" id="modal-filter-max-price" type="text" data-range="input-max" name="price_to" value="{{ currentMaxPrice }}" data-base-value="{{ maxPrice }}">
+                    <span class="range__units">{{ currentCurrencyObject.symbol }}</span>
+                </label>
+            </div>
+            <div class="range__slider" data-range="slider" data-range-name="price" data-min="{{ minPrice }}" data-max="{{ maxPrice }}" data-start-min="{{ currentMinPrice }}" data-start-max="{{ currentMaxPrice }}"></div>
+        </div>
+    </div>
+</fieldset>
