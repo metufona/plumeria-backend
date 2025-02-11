@@ -1,19 +1,19 @@
 columns:
     label:
-        label: Название/метка
+        label: 'cedro.plumeria::lang.field.name_label'
         type: text
         searchable: true
         sortable: true
     code:
-        label: Код
+        label: Code
         type: text
         searchable: true
         sortable: true
     active:
-        label: Активный
+        label: Active
         type: switch
         sortable: true
     order:
-        label: Порядок/Сортировка
+        label: 'cedro.plumeria::lang.field.order_sort'
         type: number
         sortable: true

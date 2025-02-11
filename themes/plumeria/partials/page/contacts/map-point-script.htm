@@ -1,7 +1,7 @@
 <script>
     window.mapPoint = [
         {
-            coordinates: { lat: {{ siteSetting('latitude') }}, {{ siteSetting('longitude') }} },
+            coordinates: { lat: {{ siteSetting('latitude') }}, lng: {{ siteSetting('longitude') }} },
             properties: {
                 heading: '{{ 'Офис Plumeria'|_ }}',
                 descript: '{{ siteSetting('address') }}',

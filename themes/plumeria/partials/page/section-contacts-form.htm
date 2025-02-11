@@ -121,7 +121,7 @@
                         </svg>
                     </button>
                     {% set policyLink = 'privacy'|page %}
-                    <div class="form__note">{{ 'Нажимая на кнопку «отправить» я соглашаюсь на&nbsp;обработку <a href=":href">персональных данных</a>'|trans({ href: policyLink }) }}</div>
+                    <div class="form__note">{{ 'Нажимая на кнопку «отправить» я соглашаюсь на&nbsp;обработку <a href=":href">персональных данных</a>'|trans({ href: policyLink })|raw }}</div>
                 </div>
             </form>
         </div>

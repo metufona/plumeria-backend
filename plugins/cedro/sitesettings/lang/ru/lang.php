@@ -15,6 +15,8 @@ return [
         'faq_elements_init_display' => 'Количество отображенных изначально элементов FAQ',
         'latitude' => 'Широта',
         'longitude' => 'Долгота',
+        'max_map_points_for_filter_category' =>
+            'Максимальное количество точек на карте для одной категории окружающих объектов',
         'phone_number' => 'Номер телефона',
     ],
 ];

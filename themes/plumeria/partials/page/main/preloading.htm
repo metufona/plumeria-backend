@@ -26,5 +26,8 @@ body.no-css {
 }</style>
 <script src="{{ 'assets/js/pace.min.js'|theme }}" data-pace-options='{"eventLag": false,"restartOnRequestAfter": false}'></script>
 <div class="cursor js-custom-cursor js-cursor-page" data-cursor-area=".section-hero, .section-about">
-    <div class="cursor__text"><span>загрузка</span><span>0%</span></div>
+    <div class="cursor__text">
+        <span>{{ 'загрузка'|_ }}</span>
+        <span>0%</span>
+    </div>
 </div>

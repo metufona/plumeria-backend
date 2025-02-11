@@ -10,8 +10,12 @@ navigation:
         url: /
         icon: icon-globe
         sideMenu:
+            cardinal_numerals:
+                label: 'cedro.plumeria::lang.menu.cardinal_numbers'
+                url: cedro/plumeria/cardinalnumeralscontroller
+                icon: icon-sort-numeric-asc
             catalog-sorting:
-                label: 'Сортировки каталога'
+                label: 'cedro.plumeria::lang.menu.catalog_sortings'
                 url: cedro/plumeria/catalogsortingcontroller
                 icon: icon-sort
             currencies:
@@ -42,7 +46,3 @@ navigation:
                 label: 'cedro.plumeria::lang.menu.team'
                 url: cedro/plumeria/teamcontroller
                 icon: icon-users
-            cardinal_numerals:
-                label: Числительные
-                url: cedro/plumeria/cardinalnumeralscontroller
-                icon: icon-sort-numeric-asc

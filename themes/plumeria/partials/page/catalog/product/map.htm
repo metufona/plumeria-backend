@@ -1,0 +1,83 @@
+<section class="product-map">
+    <div class="width">
+        <div class="product-map__head">
+            <span class="tag tag--var-black tag--size-l product-map__tag">{{ 'инфраструктура и удобства'|_ }}</span>
+            <p class="product-map__info">{{ 'Лично проверили и выбрали для вас лучшие заведения и места рядом с комплексом'|_ }}</p>
+        </div>
+        <div class="product-map__map">
+            <div class="map js-map map--height" data-map="product">
+                <div class="map__map" id="map"></div>
+                <div class="map__controls">
+                    <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomIn">
+                        <span class="visually-hidden-pz">{{ 'увеличить зум карты'|_ }}</span>
+                        <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-plus"></use>
+                        </svg>
+                    </button>
+                    <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomOut">
+                        <span class="visually-hidden-pz">{{ 'уменьшить зум карты'|_ }}</span>
+                        <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-minus"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="map__filters js-map-filters" data-filter-count="{{ siteSetting('max_map_points_for_filter_category') }}">
+                    <button class="tag-main tag-main--stroke tag-main--xl js-map-filter" type="button" data-map-filter="store,shopping_mall,supermarket">
+                        <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
+                            <use href="#icn-cart"></use>
+                        </svg>
+                        <span class="tag-main__text">{{ 'магазины'|_ }}</span>
+                    </button>
+                    <button class="tag-main tag-main--stroke tag-main--xl js-map-filter" type="button" data-map-filter="hospital,pharmacy,doctor">
+                        <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
+                            <use href="#icn-plus"></use>
+                        </svg>
+                        <span class="tag-main__text">{{ 'медицина'|_ }}</span>
+                    </button>
+                    <button class="tag-main tag-main--stroke tag-main--xl js-map-filter" type="button" data-map-filter="school,university">
+                        <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
+                            <use href="#icn-education"></use>
+                        </svg>
+                        <span class="tag-main__text">{{ 'образование'|_ }}</span>
+                    </button>
+                    <button class="tag-main tag-main--stroke tag-main--xl js-map-filter" type="button" data-map-filter="bank,atm">
+                        <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
+                            <use href="#icn-wallet"></use>
+                        </svg>
+                        <span class="tag-main__text">{{ 'финансы'|_ }}</span>
+                    </button>
+                    <button class="tag-main tag-main--stroke tag-main--xl js-map-filter" type="button" data-map-filter="restaurant,cafe">
+                        <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
+                            <use href="#icn-burger"></use>
+                        </svg>
+                        <span class="tag-main__text">{{ 'еда'|_ }}</span>
+                    </button>
+                    <button class="tag-main tag-main--stroke tag-main--xl js-map-filter" type="button" data-map-filter="gym,stadium">
+                        <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
+                            <use href="#icn-sport"></use>
+                        </svg>
+                        <span class="tag-main__text">{{ 'спорт'|_ }}</span>
+                    </button>
+                </div>
+                <template class="js-template-marker">
+                    <div class="map-marker">
+                        <div class="map-marker__img">
+                            <img src width="80" height="88" alt="">
+                        </div>
+                        <div class="map-marker__body">
+                            <div class="map-marker__heading"></div>
+                            <div class="map-marker__descript"></div>
+                        </div>
+                    </div>
+                </template>
+                <template class="js-template-point">
+                    <div class="map-point">
+                        <div class="map-point__icon">
+                            <svg><use href=""></use></svg>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</section>

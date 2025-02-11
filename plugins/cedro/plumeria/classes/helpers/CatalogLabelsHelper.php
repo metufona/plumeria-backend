@@ -5,6 +5,7 @@ namespace Cedro\Plumeria\Classes\Helpers;
 use Cedro\Plumeria\Models\CardinalNumerals;
 use Cedro\TwigExtension\Classes\StringHandler;
 use Lovata\PropertiesShopaholic\Classes\Collection\PropertyCollection;
+use Lovata\PropertiesShopaholic\Classes\Collection\PropertyValueCollection;
 use Lovata\PropertiesShopaholic\Classes\Item\PropertyItem;
 
 class CatalogLabelsHelper
@@ -24,7 +25,7 @@ class CatalogLabelsHelper
 
             $result[] = match ($property->type) {
                 'number' => self::formatNumberType($property, $numeralsCollection->get($property->code)),
-                'select' => $property->property_value->getValueString(),
+                'select' => self::getPropertyValueLabelsString($property->property_value),
                 default => $property->name,
             };
         }
@@ -63,5 +64,20 @@ class CatalogLabelsHelper
     private static function propertyHasValue(PropertyItem $property): bool
     {
         return ($property->property_value->getValueString() != 0);
+    }
+
+    private static function getPropertyValueLabelsString(
+        PropertyValueCollection $propertyValue,
+        string $separator = ', '
+    ): string {
+        $labels = [];
+
+        foreach ($propertyValue as $value) {
+            $labels[] = $value?->label;
+        }
+
+        $labels = array_filter($labels);
+
+        return implode($separator, $labels);
     }
 }

@@ -1,0 +1,53 @@
+{% set properties = item.property %}
+{% set propertiesGroups = properties.getGroupList() %}
+{% set labelsGroup = propertiesGroups.getByCode('card-labels') %}
+{% set labelProperties = properties.group(labelsGroup.id) %}
+{% set labels = getLabels(labelProperties) %}
+{% set offer = item.offer.active().first() %}
+{% set categoryCode = item.category.code %}
+{% set address = item.property.getByCode('address').property_value.getValueString() %}
+<div class="swiper-slide">
+    <article class="card-object">
+        <div class="card-object__img">
+        {% if item.preview_image is not empty %}
+            {% set pic264 = item.preview_image.getThumb(264, 252, { mode: 'crop' }) %}
+            {% set pic264Webp = item.preview_image.getThumb(264, 252, { mode: 'crop', extension: 'webp' }) %}
+            {% set pic440 = item.preview_image.getThumb(440, 420, { mode: 'crop' }) %}
+            {% set pic440Webp = item.preview_image.getThumb(440, 420, { mode: 'crop', extension: 'webp' }) %}
+            {% set pic528 = item.preview_image.getThumb(528, 504, { mode: 'crop' }) %}
+            {% set pic528Webp = item.preview_image.getThumb(528, 504, { mode: 'crop', extension: 'webp' }) %}
+            {% set pic880 = item.preview_image.getThumb(880, 840, { mode: 'crop' }) %}
+            {% set pic880Webp = item.preview_image.getThumb(880, 840, { mode: 'crop', extension: 'webp' }) %}
+            <picture>
+                <source type="image/webp" media="(min-width: 768px)" srcset="{{ pic440Webp }} 440w, {{ pic880Webp }} 880w">
+                <source media="(min-width: 768px)" srcset="{{ pic440 }} 440w, {{ pic880 }} 880w">
+                <source type="image/webp" media="(max-width: 767px)" srcset="{{ pic264Webp }} 264w, {{ pic528Webp }} 528w">
+                <source media="(max-width: 767px)" srcset="{{ pic264 }} 264w, {{ pic528 }} 528w">
+                <img src="{{ pic440 }}" width="440" height="420" alt="">
+            </picture>
+        {% endif %}
+        </div>
+        <div class="card-object__tags">
+            <span class="tag-main tag-main--base tag-main--sm">
+            {% if address is not empty %}
+                <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
+                    <use href="#icn-map"></use>
+                </svg>
+                <span class="tag-main__text">{{ address }}</span>
+            {% endif %}
+            </span>
+        </div>
+        <div class="card-object__body">
+            <div class="card-object__name">{{ item.name }}</div>
+            <div class="card-object__price">{{ offer.price|number_format(0, '.', ' ') }}</div>
+            <div class="card-object__props">
+            {% for label in labels %}
+                <div class="card-object__prop">{{ label }}</div>
+            {% endfor %}
+            </div>
+        </div>
+        <a class="card-object__link" href="{{ item.getPageUrl(categoryCode ~ '-product') }}" title="{{ item.name }}">
+            <span class="visually-hidden-pz">{{ item.name }}</span>
+        </a>
+    </article>
+</div>

@@ -1,11 +1,11 @@
 columns:
     name:
-        label: 'Название свойства'
+        label: 'cedro.plumeria::lang.field.property_name'
         type: text
         searchable: true
         sortable: true
     code:
-        label: 'Код свойства'
+        label: 'cedro.plumeria::lang.field.property_code'
         type: text
         searchable: true
         sortable: true

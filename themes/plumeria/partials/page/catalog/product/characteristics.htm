@@ -1,0 +1,56 @@
+<section class="char-section" id="anchor-char">
+    <div class="width"><h2 class="char-section__title">{{ 'основные'|_ }} <span
+            class="char-section__title-desktop">{{ 'характеристики'|_ }}</span><span
+            class="char-section__title-mobile">{{ 'удобства'|_ }}</span></h2>
+        <div class="char-section__grid">
+            {% if obProduct.preview_text is not empty %}
+            <div class="char-section__left">
+                <div class="char-section__content"> {{ obProduct.description|raw }}</div>
+            </div>
+            {% endif %}
+            <div class="char-section__right">
+                <div class="char-section__list">
+                    {% for obProperty in obCharsPropertyList %}
+                    {% if propertyQuantity == 0 %}
+                    <div class="char-section__accordion js-accordion">
+                        <div class="char-section__accordion-item" data-accordion-item>
+                            <div class="char-section__list-more" data-accordion-block>
+                                {% endif %}
+                                <div class="char-section__item">
+                                    <span class="char-section__name">{{ obProperty.name }}</span>
+                                    {% if obProperty.type == 'select' %}
+                                    <span class="char-section__info">
+                                         {{obProperty.property_value.first().label}}
+                                     </span>
+                                    {% elseif obProperty.type == 'single_checkbox' %}
+                                    <span class="char-section__info">{% if obProperty.property_value.getValueString()==1 %}{{ 'есть'|_ }}{% else %}{{ 'нет'|_ }}{% endif %}</span>
+                                    {% else %}
+                                    <span class="char-section__info">{{ obProperty.property_value.getValueString() }} {{ obProperty.measure.name }}</span>
+                                    {% endif %}
+                                </div>
+                                {% set propertyQuantity = propertyQuantity - 1 %}
+
+
+
+                                {% endfor %}
+                                {% if propertyQuantity < 0 %}
+                            </div>
+                            <button class="btn btn--size-xl btn--var-secondary char-section__more"
+                                    type="button" data-accordion-btn>
+                                <div class="btn__text" data-accordion-btn-text>{{ 'развернуть'|_ }}</div>
+                                <svg class="icn btn__icn" width="16" height="16" aria-hidden="true"
+                                     role="img">
+                                    <use href="#icn-arrow-down"></use>
+                                </svg>
+                            </button>
+                        </div></div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <svg class="icn char-section__bg" width="16" height="16" aria-hidden="true" role="img">
+        <use href="#icn-logo"></use>
+    </svg>
+</section>

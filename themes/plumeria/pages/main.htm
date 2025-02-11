@@ -1,11 +1,14 @@
-##
-
-title = "Главная"
 url = "/"
 layout = "default"
-meta_title = "Главная"
+title = "Main Page"
+meta_title = "Main Page"
 
 [ProductList]
+sorting = "new"
+
+[viewBag]
+localeTitle[ru] = "Главная"
+localeMeta_title[ru] = "Главная"
 ==
 {% put body_extra_classes = 'preloading no-css' %}
 {% put preloader %}

@@ -1,0 +1,33 @@
+{# @var string activityClass #}
+{# @var string tabName #}
+{# @var string uri #}
+<div class="section-preview-object__panel {{ activityClass }}" data-tab-panel="{{ tabName }}">
+    <div class="section-preview-object__panel-inner">
+        <div class="section-preview-object__list">
+            <div class="list-preview js-list-preview">
+            {% for item in items %}
+                {% partial 'page/main/object-card' item=item %}
+            {% endfor %}
+            </div>
+        </div>
+        <div class="section-preview-object__carousel">
+            <div class="width">
+                <div class="carousel swiper" data-carousel="preview">
+                    <div class="swiper-wrapper">
+                    {% for item in items %}
+                        {% partial 'page/main/object-slide' item=item %}
+                    {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="section-preview-object__carousel-aside">
+                <a class="btn btn--size-l btn--var-secondary" href="{{ uri }}">
+                    <div class="btn__text">{{ 'смотреть все объекты'|_ }} </div>
+                    <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-arrow-link"></use>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -41,8 +41,21 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
 {% set labelsGroup = propertiesGroupList.getByCode('card-labels') %}
 {% set labelProperties = properties.group(labelsGroup.id) %}
 {% set labelsArray = getLabels(labelProperties, true) %}
-<main class="catalog-page page__main">
 
+{% set obPropertyList = obProduct.property %}
+{% set obCharsPropertyList = obPropertyList.group(6) %}
+{% set propertyQuantity = 7 %}
+{% set longitude  = obProduct.property.getByCode('longitude').property_value.getValueString() %}
+{% set latitude = obProduct.property.getByCode('latitude').property_value.getValueString() %}
+{% set hasCoordinates = latitude is not empty and longitude is not empty %}
+
+{% if hasCoordinates %}
+    {% put map_script %}
+        {% partial 'page/map-script' %}
+    {% endput %}
+{% endif %}
+
+<main class="catalog-page page__main">
     <div class="section-product">
         <div class="width">
             <div class="section-product__grid">
@@ -60,8 +73,7 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
                                     </svg>
                                 </div>
                                 {% if obOffer.notEmpty() and obOffer.price_value > 0 %}
-                                <div class="prod-data__text">{{ obOffer.currency }}{{ obOffer.price|number_format(0,
-                                    '.', ' ') }}
+                                <div class="prod-data__text">{{ obOffer.currency }}{{ obOffer.price|number_format(0, '.', ' ') }}
                                 </div>
                                 {% else %}
                                 <div class="prod-data__text">{{ 'Цена по запросу'|_ }}</div>
@@ -82,7 +94,6 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
                             {% endif %}
                         </div>
                     </div>
-
                     <div class="section-product__body">
                         <div class="section-product__content">
                             {% if obProduct.preview_text is not empty %}
@@ -90,16 +101,15 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
                                 {{ obProduct.preview_text }}
                             </div>
                             {% endif %}
-                            <a class="section-product__link link link--secondary" href="#anchor-char">{{ 'Читать
-                                подробнее'|_ }}</a></div>
-{{dump(labelProperties.getGroupList())}}
+                            <a class="section-product__link link link--secondary" href="#anchor-char">{{ 'Читать подробнее'|_ }}</a></div>
                         <div class="section-product__info">
                             {% for textLabel in labelsArray %}
-                            <span class="tag-main tag-main--transparent tag-main--lg"><span class="tag-main__text">{{textLabel}}</span></span>
+                                <span class="tag-main tag-main--transparent tag-main--lg"><span class="tag-main__text">{{textLabel}}</span></span>
                             {% endfor %}
-                      <a
-                                class="tag-main tag-main--transparent tag-main--lg" href="#anchor-char"><span
-                                class="tag-main__text">Еще 3+</span></a></div>
+                            <a class="tag-main tag-main--transparent tag-main--lg" href="#anchor-char">
+                                <span class="tag-main__text">Еще 3+</span>
+                            </a>
+                        </div>
                         <div class="section-product__btns">
                             <button class="btn btn--size-l btn--var-primary section-product__btn" type="button"
                                     data-open-modal="#modal-rent">
@@ -123,169 +133,13 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
         </div>
     </div>
     <div class="js-box-popover">
-        <section class="char-section" id="anchor-char">
-            <div class="width"><h2 class="char-section__title">{{ 'основные'|_ }} <span
-                    class="char-section__title-desktop">{{ 'характеристики'|_ }}</span><span
-                    class="char-section__title-mobile">{{ 'удобства'|_ }}</span></h2>
-                <div class="char-section__grid">
-                    {% if obProduct.preview_text is not empty %}
-                    <div class="char-section__left">
-                        <div class="char-section__content"> {{ obProduct.description|raw }}</div>
-                    </div>
-                    {% endif %}
-                    <div class="char-section__right">
-                        <div class="char-section__list">
-                            <div class="char-section__item"><span class="char-section__name">Тип</span><span
-                                    class="char-section__info">вилла</span></div>
-                            <div class="char-section__item"><span class="char-section__name">комнаты</span><span
-                                    class="char-section__info">5</span></div>
-                            <div class="char-section__item"><span class="char-section__name">ванные</span><span
-                                    class="char-section__info">4</span></div>
-                            <div class="char-section__item"><span
-                                    class="char-section__name">кондиционер</span><span
-                                    class="char-section__info">в каждой комнате</span></div>
-                            <div class="char-section__item"><span class="char-section__name">бассейн</span><span
-                                    class="char-section__info">есть</span></div>
-                            <div class="char-section__item"><span
-                                    class="char-section__name">парковка</span><span
-                                    class="char-section__info">есть</span>
-                            </div>
-                            <div class="char-section__item"><span class="char-section__name">тип владения</span><span
-                                    class="char-section__info">leasehold</span></div>
-                            <div class="char-section__accordion js-accordion">
-                                <div class="char-section__accordion-item" data-accordion-item>
-                                    <div class="char-section__list-more" data-accordion-block>
-                                        <div class="char-section__item"><span
-                                                class="char-section__name">Тип</span><span
-                                                class="char-section__info">вилла</span></div>
-                                        <div class="char-section__item"><span
-                                                class="char-section__name">комнаты</span><span
-                                                class="char-section__info">5</span></div>
-                                        <div class="char-section__item"><span
-                                                class="char-section__name">ванные</span><span
-                                                class="char-section__info">4</span></div>
-                                        <div class="char-section__item"><span
-                                                class="char-section__name">кондиционер</span><span
-                                                class="char-section__info">в каждой комнате</span></div>
-                                        <div class="char-section__item"><span
-                                                class="char-section__name">бассейн</span><span
-                                                class="char-section__info">есть</span></div>
-                                        <div class="char-section__item"><span class="char-section__name">парковка</span><span
-                                                class="char-section__info">есть</span></div>
-                                        <div class="char-section__item"><span
-                                                class="char-section__name">тип владения</span><span
-                                                class="char-section__info">leasehold</span></div>
-                                    </div>
-                                    <button class="btn btn--size-xl btn--var-secondary char-section__more"
-                                            type="button" data-accordion-btn>
-                                        <div class="btn__text" data-accordion-btn-text>развернуть</div>
-                                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true"
-                                             role="img">
-                                            <use href="#icn-arrow-down"></use>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <svg class="icn char-section__bg" width="16" height="16" aria-hidden="true" role="img">
-                <use href="#icn-logo"></use>
-            </svg>
-        </section>
-        <section class="product-map">
-            <div class="width">
-                <div class="product-map__head"><span class="tag tag--var-black tag--size-l product-map__tag">{{ 'инфраструктура и удобства'|_ }}</span>
-                    <p class="product-map__info">Лично проверили и выбрали для вас лучшие заведения и места
-                        рядом с комплексом</p></div>
-                <div class="product-map__map">
-                    <div class="map js-map map--height" data-map="product">
-                        <div class="map__map" id="map"></div>
-                        <div class="map__controls">
-                            <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomIn"><span
-                                    class="visually-hidden-pz">{{ 'увеличить зум карты'|_ }}</span>
-                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
-                                    <use href="#icn-plus"></use>
-                                </svg>
-                            </button>
-                            <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomOut"><span
-                                    class="visually-hidden-pz">{{ 'уменьшить зум карты'|_ }}</span>
-                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
-                                    <use href="#icn-minus"></use>
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="map__filters">
-                            <button class="tag-main tag-main--stroke tag-main--xl" type="button">
-                                <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
-                                    <use href="#icn-cart"></use>
-                                </svg>
-                                <span class="tag-main__text">{{ 'магазины'|_ }}</span></button>
-                            <button class="tag-main tag-main--stroke tag-main--xl" type="button">
-                                <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
-                                    <use href="#icn-plus"></use>
-                                </svg>
-                                <span class="tag-main__text">{{ 'медицина'|_ }}</span></button>
-                            <button class="tag-main tag-main--stroke tag-main--xl" type="button">
-                                <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
-                                    <use href="#icn-education"></use>
-                                </svg>
-                                <span class="tag-main__text">{{ 'образование'|_ }}</span></button>
-                            <button class="tag-main tag-main--stroke tag-main--xl" type="button">
-                                <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
-                                    <use href="#icn-wallet"></use>
-                                </svg>
-                                <span class="tag-main__text">{{ 'финансы'|_ }}</span></button>
-                            <button class="tag-main tag-main--stroke tag-main--xl" type="button">
-                                <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
-                                    <use href="#icn-burger"></use>
-                                </svg>
-                                <span class="tag-main__text">{{ 'еда'|_ }}</span></button>
-                            <button class="tag-main tag-main--stroke tag-main--xl" type="button">
-                                <svg class="icn" width="12" height="12" aria-hidden="true" role="img">
-                                    <use href="#icn-sport"></use>
-                                </svg>
-                                <span class="tag-main__text">{{ 'спорт'|_ }}</span></button>
-                        </div>
-                        <template class="js-template-marker">
-                            <div class="map-marker">
-                                <div class="map-marker__img"><img src width="80" height="88" alt=""></div>
-                                <div class="map-marker__body">
-                                    <div class="map-marker__heading"></div>
-                                    <div class="map-marker__descript"></div>
-                                </div>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="call-section">
-            <div class="width">
-                <div class="call-section__box"><img class="call-section__decor-bg" src="./img/bg/flower/big.svg"
-                                                    alt="" draggable="false" aria-hidden="true">
-                    <div class="call-section__content">
-                        <svg class="icn call-section__icon" width="56" height="56" aria-hidden="true"
-                             role="img">
-                            <use href="#icn-decor-4"></use>
-                        </svg>
-                        <hgroup class="call-section__title-box"><h2 class="call-section__title">Не знаете, что
-                            выбрать? Напишите и мы вам поможем</h2>
-                            <p class="call-section__subtitle">Подберём квартиру под ваши запросы</p></hgroup>
-                        <button class="btn btn--size-l btn--var-primary call-section__btn" type="button"
-                                data-open-modal="#modal-get">
-                            <div class="btn__text">Подобрать квартиру</div>
-                            <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
-                                <use href="#icn-arrow-link"></use>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-        {% partial 'page/catalog/product/similar-objects' %}
+        {% partial 'page/catalog/product/characteristics' %}
+        {% if latitude is not empty and longitude is not empty %}
+            {% partial 'page/catalog/product/map' %}
+        {% endif %}
+        {% partial 'page/catalog/product/action' %}
 
+        {% partial 'page/catalog/product/similar-objects' %}
         {% component 'subscriptionForm' %}
 
         <div class="popover-contacts popover-contacts--product" data-popover>
@@ -326,4 +180,17 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
         </div>
     </div>
 </main>
-
+{% if hasCoordinates %}
+<script>
+    window.mapPoint = [
+    {
+        coordinates: {lat: '{{ latitude }}', lng: '{{ longitude }}'},
+        properties: {
+            heading: '{{ obProduct.name }}',
+            descript: '{{ address }}',
+            img: '{{ obProduct.images.first().getThumb(120, 120, {mode: "crop"})  }}',
+        }
+    }
+]
+</script>
+{% endif %}

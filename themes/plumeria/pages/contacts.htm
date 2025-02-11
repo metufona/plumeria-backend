@@ -1,15 +1,21 @@
-title = "Контакты"
-layout = "default"
 url = "/contacts"
-meta_title = "Контакты"
+layout = "default"
+title = "Contacts"
+meta_title = "Contacts"
+
 [subscriptionForm]
 
 [viewBag]
 localeTitle[en] = "Contacts"
+localeTitle[ru] = "Контакты"
 localeMeta_title[en] = "Contacts"
+localeMeta_title[ru] = "Контакты"
 ==
 {% put div_page_extra_classes = 'page--padding' %}
 {% put header_extra_classes = 'header--invert header--bg' %}
+{% put map_script %}
+    {% partial 'page/map-script' %}
+{% endput %}
 <main class="contacts-page page__main js-box-popover">
     <section class="head-section">
         <div class="width">

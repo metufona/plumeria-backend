@@ -98,7 +98,6 @@
                     {% set picResWebp = obImage.getThumb(galleryWidth, galleryHeight, {mode: 'crop', extension: 'webp'}) %}
                     {% set picResWebp2x = obImage.getThumb(galleryWidth * 2, galleryHeight * 2, {mode: 'crop', extension: 'webp'}) %}
                     <div class="swiper-slide">
-                        {{ dump(obImage) }}meow
                         <picture class="picture product-slider__card-pic">
                             <source type="image/webp" srcset="{{ picResWebp }}, {{ picResWebp2x }} 2x">
                             <img class="product-slider__card-img"

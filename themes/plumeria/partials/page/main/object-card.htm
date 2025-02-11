@@ -1,0 +1,86 @@
+{% set properties = item.property %}
+{% set propertiesGroups = properties.getGroupList() %}
+{% set charsGroup = propertiesGroups.getByCode('main-chars') %}
+{% set charsProperties = properties.group(charsGroup.id) %}
+{% set labels = getLabels(charsProperties) %}
+{% set offer = item.offer.active().first() %}
+{% set categoryCode = item.category.code %}
+{% set address = item.property.getByCode('address').property_value.getValueString() %}
+<div class="list-preview__item">
+    <div class="list-preview__item-overlay"></div>
+    <div class="width">
+        <div class="preview-object">
+            <div class="preview-object__header">
+                <div class="preview-object__heading">{{ item.name }}</div>
+                <div class="preview-object__props">
+                    <ul class="list-props">
+                        <li class="list-props__item">
+                            <div class="list-props__icon">
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-banknote"></use>
+                                </svg>
+                            </div>
+                            <span class="list-props__text">{{ offer.price|number_format(0, '.', ' ') }}</span>
+                        </li>
+                        <li class="list-props__item">
+                        {% if address is not empty %}
+                            <div class="list-props__icon">
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-map"></use>
+                                </svg>
+                            </div>
+                            <span class="list-props__text">{{ address }}</span>
+                        {% endif %}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="preview-object__aside">
+                <div class="preview-object__descript">{{ item.preview_text }}</div>
+                <div class="preview-object__tags">
+                {% set labelsCount = labels|length %}
+                {% set moreDiff = labelsCount - 5 %}
+                {% for label in labels %}
+                    {% if loop.index < 6 %}
+                        <span class="tag-main tag-main--transparent tag-main--lg">
+                            <span class="tag-main__text">{{ label }}</span>
+                        </span>
+                    {% endif %}
+                {% endfor %}
+                {% if moreDiff > 0 %}
+                    <span class="tag-main tag-main--transparent tag-main--lg">
+                        <span class="tag-main__text">{{ 'Еще'|_ }} {{ moreDiff }}+</span>
+                    </span>
+                {% endif %}
+                </div>
+                <div class="preview-object__controls">
+                    <a class="btn btn--size-l btn--var-primary" href="{{ item.getPageUrl(categoryCode ~ '-product') }}" title="{{ item.name }}">
+                        <div class="btn__text">{{ 'подробнее'|_ }}</div>
+                        <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-arrow-link"></use>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="preview-object__img">
+            {% if item.preview_image is not empty %}
+                {% set pic688 = item.preview_image.getThumb(688, 740, { mode: 'crop' }) %}
+                {% set pic688Webp = item.preview_image.getThumb(688, 740, { mode: 'crop', extension: 'webp' }) %}
+                {% set pic928 = item.preview_image.getThumb(928, 920, { mode: 'crop' }) %}
+                {% set pic928Webp = item.preview_image.getThumb(928, 920, { mode: 'crop', extension: 'webp' }) %}
+                {% set pic1376 = item.preview_image.getThumb(1376, 1480, { mode: 'crop' }) %}
+                {% set pic1376Webp = item.preview_image.getThumb(1376, 1480, { mode: 'crop', extension: 'webp' }) %}
+                {% set pic1856 = item.preview_image.getThumb(1856, 1840, { mode: 'crop' }) %}
+                {% set pic1856Webp = item.preview_image.getThumb(1856, 1840, { mode: 'crop', extension: 'webp' }) %}
+                <picture>
+                    <source type="image/webp" media="(min-width: 1440px)" srcset="{{ pic928Webp }} 928w, {{ pic1856Webp }} 1856w">
+                    <source media="(min-width: 1440px)" srcset="{{ pic928 }} 928w, {{ pic1856 }} 1856w">
+                    <source type="image/webp" media="(max-width: 1439px)" srcset="{{ pic688Webp }} 688w, {{ pic1376Webp }} 1376w">
+                    <source media="(max-width: 1439px)" srcset="{{ pic688 }} 688w, {{ pic1376 }} 1376w">
+                    <img src="{{ pic928 }}" width="928" height="920" alt="">
+                </picture>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

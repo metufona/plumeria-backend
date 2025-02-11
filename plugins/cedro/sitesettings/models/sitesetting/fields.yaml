@@ -38,3 +38,7 @@ fields:
     longitude:
         label: 'cedro.sitesettings::lang.fields.longitude'
         type: text
+    max_map_points_for_filter_category:
+        label: 'cedro.sitesettings::lang.fields.max_map_points_for_filter_category'
+        type: number
+        default: 20

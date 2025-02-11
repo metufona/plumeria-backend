@@ -1,25 +1,25 @@
 fields:
     name:
-        label: 'Название свойства'
+        label: 'cedro.plumeria::lang.field.property_name'
         span: auto
         type: text
     code:
-        label: 'Код свойства'
+        label: 'cedro.plumeria::lang.field.property_code'
         span: auto
         type: text
     one:
-        label: 'Один (яблоко)'
+        label: 'cedro.plumeria::lang.field.numerals_one'
         span: auto
         type: text
     many:
-        label: 'Много (яблок)'
+        label: 'cedro.plumeria::lang.field.numerals_many'
         span: auto
         type: text
     special:
-        label: 'Особые (яблока)'
+        label: 'cedro.plumeria::lang.field.numerals_special'
         span: auto
         type: text
     extra1:
-        label: 'Экстра (-1)'
+        label: 'cedro.plumeria::lang.field.numerals_extra1'
         span: auto
         type: text

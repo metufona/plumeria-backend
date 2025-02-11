@@ -2,7 +2,7 @@ items:
     -
         title: Продажа
         type: url
-        url: /buy
+        url: /ru/buy
         code: ''
         viewBag:
             isHidden: '0'
@@ -12,16 +12,12 @@ items:
             locale:
                 en:
                     title: Selling
-                    url: /buy
+                    url: /en/buy
     -
         title: Аренда
-        nesting: null
         type: url
-        url: /rent
+        url: /ru/rent
         code: ''
-        reference: null
-        cmsPage: null
-        replace: null
         viewBag:
             isHidden: '0'
             cssClass: header__item--tablet
@@ -30,16 +26,12 @@ items:
             locale:
                 en:
                     title: Rent
-                    url: /rent
+                    url: /en/rent
     -
         title: Управление
-        nesting: null
         type: url
-        url: /management
+        url: /ru/management
         code: ''
-        reference: null
-        cmsPage: null
-        replace: null
         viewBag:
             isHidden: '0'
             cssClass: header__item--tablet
@@ -48,16 +40,12 @@ items:
             locale:
                 en:
                     title: Management
-                    url: /management
+                    url: /en/management
     -
         title: Контакты
-        nesting: null
         type: url
-        url: /contacts
+        url: /ru/contacts
         code: ''
-        reference: null
-        cmsPage: null
-        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
@@ -66,16 +54,12 @@ items:
             locale:
                 en:
                     title: Contacts
-                    url: /contacts
+                    url: /en/contacts
     -
         title: Вопрос-ответ
-        nesting: null
         type: url
-        url: /faq
+        url: /ru/faq
         code: ''
-        reference: null
-        cmsPage: null
-        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
@@ -84,16 +68,12 @@ items:
             locale:
                 en:
                     title: FAQ
-                    url: /faq
+                    url: /en/faq
     -
         title: 'О компании'
-        nesting: null
         type: url
-        url: /about
+        url: /ru/about
         code: ''
-        reference: null
-        cmsPage: null
-        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
@@ -102,5 +82,5 @@ items:
             locale:
                 en:
                     title: About
-                    url: /about
+                    url: /en/about
 name: 'Главное меню'
