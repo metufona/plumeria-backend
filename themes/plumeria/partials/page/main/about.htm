@@ -6,51 +6,13 @@
             </div>
             <div class="section-about__main">
                 <div class="section-about__petals" aria-hidden="true">
-                    <div class="section-about__petals-item">
-                        <picture>
-                            <source type="image/webp" media="(min-width: 1440px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-218w.webp 218w'|theme }}, {{ 'assets/img/bg/petals/4-436w.webp 436w'|theme }}">
-                            <source type="image/jpg" media="(min-width: 1440px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-218w.jpg 218w'|theme }}, {{ 'assets/img/bg/petals/4-436w.jpg 436w'|theme }}">
-                            <source type="image/webp" media="(min-width: 1280px) and (max-width: 1439px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-164w.webp 164w'|theme }}, {{ 'assets/img/bg/petals/4-328w.webp 328w'|theme }}">
-                            <source type="image/jpg" media="(min-width: 1280px) and (max-width: 1439px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-164w.jpg 164w'|theme }}, {{ 'assets/img/bg/petals/4-328w.jpg 328w'|theme }}">
-                            <source type="image/webp" media="(min-width: 768px) and (max-width: 1279px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-88w.webp 88w'|theme }}, {{ 'assets/img/bg/petals/4-164w.webp 164w'|theme }}">
-                            <source type="image/jpg" media="(min-width: 768px) and (max-width: 1279px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-88w.jpg 88w'|theme }}, {{ 'assets/img/bg/petals/4-164w.jpg 164w'|theme }}">
-                            <source type="image/webp" media="(max-width: 767px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-88w.webp 88w'|theme }}">
-                            <source type="image/jpg" media="(max-width: 767px)"
-                                    srcset="{{ 'assets/img/bg/petals/4-88w.jpg 88w'|theme }}">
-                            <img src="{{ 'assets/img/bg/petals/4-218w.jpg'|theme }}" width="218" height="218" alt=""></picture>
-                    </div>
-                    <div class="section-about__petals-item">
-                        <picture>
-                            <source type="image/webp" media="(min-width: 1440px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-218w.webp 218w'|theme }}, {{ 'assets/img/bg/petals/5-436w.webp 436w'|theme }}">
-                            <source type="image/jpg" media="(min-width: 1440px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-218w.jpg 218w'|theme }}, {{ 'assets/img/bg/petals/5-436w.jpg 436w'|theme }}">
-                            <source type="image/webp" media="(min-width: 1280px) and (max-width: 1439px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-164w.webp 164w'|theme }}, {{ 'assets/img/bg/petals/5-328w.webp 328w'|theme }}">
-                            <source type="image/jpg" media="(min-width: 1280px) and (max-width: 1439px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-164w.jpg 164w'|theme }}, {{ 'assets/img/bg/petals/5-328w.jpg 328w'|theme }}">
-                            <source type="image/webp" media="(min-width: 768px) and (max-width: 1279px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-88w.webp 88w'|theme }}, {{ 'assets/img/bg/petals/5-164w.webp 164w'|theme }}">
-                            <source type="image/jpg" media="(min-width: 768px) and (max-width: 1279px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-88w.jpg 88w'|theme }}, {{ 'assets/img/bg/petals/5-164w.jpg 164w'|theme }}">
-                            <source type="image/webp" media="(max-width: 767px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-88w.webp 88w'|theme }}">
-                            <source type="image/jpg" media="(max-width: 767px)"
-                                    srcset="{{ 'assets/img/bg/petals/5-88w.jpg 88w'|theme }}">
-                            <img src="{{ 'assets/img/bg/petals/5-218w.jpg'|theme }}" width="218" height="218" alt=""></picture>
-                    </div>
+                    {% partial 'page/main/about-petals-item' file='main-petal-left.jpg' %}
+                    {% partial 'page/main/about-petals-item' file='main-petal-right.jpg' %}
                 </div>
                 <div class="section-about__video" data-open-modal="#modal-player">
                     <div class="player js-player is-disabled">
                         <div class="player__video">
-                            <video src="{{ 'assets/media/video/1.mp4'|theme }}" muted loop
+                            <video src="{{ 'main-petal.mp4'|media }}" muted loop
                                    playsinline autoplay disablepictureinpicture data-player="video"></video>
                         </div>
                         <div class="player__controls">

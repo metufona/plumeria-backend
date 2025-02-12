@@ -12,13 +12,13 @@
                 {% partial 'page/about/screen-icon' %}
             </div>
             <div class="about-preloader__info-box">
-                {% component 'contenteditor' file='about/h1_title.htm' fixture='h1' class='about-preloader__info' %}
+                <h1 class="about-preloader__info">{% content 'about/h1_title.htm' %}</h1>
             </div>
         </div>
         <div class="about-preloader__bg">
             <video class="js-about-preloader-video" muted loop playsinline autoplay disablepictureinpicture>
-                <source media="(min-width: 1024px)" src="{{ 'about_1920w.mp4'|media }}">
-                <source media="(orientation: portrait) and (max-width: 1023px)" src="{{ 'about_768w.mp4'|media }}">
+                <source media="(min-width: 1024px)" src="{{ 'about-desktop.mp4'|media }}">
+                <source media="(orientation: portrait) and (max-width: 1023px)" src="{{ 'about-mobile.mp4'|media }}">
             </video>
         </div>
     </div>

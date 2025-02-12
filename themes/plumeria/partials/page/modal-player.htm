@@ -1,0 +1,19 @@
+<div class="hystmodal modal hystmodal--player modal--player" id="modal-player" aria-hidden="true" data-lenis-prevent>
+    <div class="cursor js-custom-cursor" data-cursor-area="#modal-player">
+        <div class="cursor__text">{{ 'Закрыть'|_ }}</div>
+    </div>
+    <div class="hystmodal__wrap modal__wrap">
+        <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+            <div class="modal__head">
+                <button class="btn-circle modal__close" type="button" aria-label="{{ 'Закрыть окно'|_ }}" data-hystclose>
+                    <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-menu-close"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-player">
+                <div class="modal-player__video js-modal-target"></div>
+            </div>
+        </div>
+    </div>
+</div>

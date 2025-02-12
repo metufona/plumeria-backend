@@ -1,0 +1,36 @@
+{# @var string file #}
+
+{% set w88 = 88 %}
+{% set w164 = 164 %}
+{% set w218 = 218 %}
+{% set w328 = 328 %}
+{% set w436 = 436 %}
+
+{% set pic88 = file|media|resize(w88, w88, { mode: 'crop', extension: 'jpg' }) %}
+{% set pic88Webp = file|media|resize(w88, w88, { mode: 'crop', extension: 'webp' }) %}
+
+{% set pic164 = file|media|resize(w164, w164, { mode: 'crop', extension: 'jpg' }) %}
+{% set pic164Webp = file|media|resize(w164, w164, { mode: 'crop', extension: 'webp' }) %}
+
+{% set pic218 = file|media|resize(w218, w218, { mode: 'crop', extension: 'jpg' }) %}
+{% set pic218Webp = file|media|resize(w218, w218, { mode: 'crop', extension: 'webp' }) %}
+
+{% set pic328 = file|media|resize(w328, w328, { mode: 'crop', extension: 'jpg' }) %}
+{% set pic328Webp = file|media|resize(w328, w328, { mode: 'crop', extension: 'webp' }) %}
+
+{% set pic436 = file|media|resize(w436, w436, { mode: 'crop', extension: 'jpg' }) %}
+{% set pic436Webp = file|media|resize(w436, w436, { mode: 'crop', extension: 'webp' }) %}
+
+<div class="section-about__petals-item">
+    <picture>
+        <source type="image/webp" media="(min-width: 1440px)" srcset="{{ pic218Webp }} 218w, {{ pic436Webp }} 436w">
+        <source type="image/jpg" media="(min-width: 1440px)" srcset="{{ pic218 }} 218w, {{ pic436 }} 436w">
+        <source type="image/webp" media="(min-width: 1280px) and (max-width: 1439px)" srcset="{{ pic164Webp }} 164w, {{ pic328Webp }} 328w">
+        <source type="image/jpg" media="(min-width: 1280px) and (max-width: 1439px)" srcset="{{ pic164 }} 164w, {{ pic328 }} 328w">
+        <source type="image/webp" media="(min-width: 768px) and (max-width: 1279px)" srcset="{{ pic88Webp }} 88w, {{ pic164Webp }} 164w">
+        <source type="image/jpg" media="(min-width: 768px) and (max-width: 1279px)" srcset="{{ pic88 }} 88w, {{ pic164 }} 164w">
+        <source type="image/webp" media="(max-width: 767px)" srcset="{{ pic88Webp }} 88w">
+        <source type="image/jpg" media="(max-width: 767px)" srcset="{{ pic88 }} 88w">
+        <img src="{{ pic218 }}" width="{{ w218 }}" height="{{ w218 }}" alt="">
+    </picture>
+</div>
