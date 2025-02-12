@@ -23,8 +23,9 @@ fields:
         type: text
     link:
         label: Link
+        singleMode: 1
         span: left
-        type: text
+        type: pagefinder
     button_label:
         label: 'cedro.plumeria::lang.field.button_label'
         span: right

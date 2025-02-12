@@ -39,7 +39,7 @@
     <div class="slider-service__controls">
         <div class="slider-service__controls-inner">
         {% if item.link and item.button_label %}
-            <a class="btn btn--size-l btn--var-invert" href="{{ item.link }}">
+            <a class="btn btn--size-l btn--var-invert" href="{{ item.link|link }}">
                 <div class="btn__text">{{ item.button_label }}</div>
                 <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
                     <use href="#icn-arrow-link"></use>
