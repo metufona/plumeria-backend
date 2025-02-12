@@ -17,7 +17,7 @@ class Team extends Model
         TranslatableModel::class
     ];
 
-    public array $translatable = ['name', 'position'];
+    public array $translatable = ['active', 'name', 'position'];
 
     /**
      * @var bool timestamps are disabled.

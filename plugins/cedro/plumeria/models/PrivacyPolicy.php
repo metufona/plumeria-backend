@@ -28,5 +28,5 @@ class PrivacyPolicy extends Model
      */
     public $table = 'cedro_plumeria_privacy_policy';
 
-    public array $translatable = ['title', 'text'];
+    public array $translatable = ['active', 'title', 'text'];
 }

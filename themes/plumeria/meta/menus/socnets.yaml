@@ -17,46 +17,81 @@ items:
                 en:
                     title: Instagram
                     url: 'https://www.instagram.com/'
+                ru:
+                    title: Instagram
+                    url: 'https://www.instagram.com/'
     -
         title: Twitter
+        nesting: null
         type: url
         url: 'https://x.com/'
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
             isExternal: '1'
             iconID: icn-tw
+            locale:
+                ru:
+                    title: Twitter
+                    url: 'https://x.com/'
     -
         title: Telegram
+        nesting: null
         type: url
         url: 'https://telegram.org/'
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
             isExternal: '1'
             iconID: icn-telegram
+            locale:
+                ru:
+                    title: Telegram
+                    url: 'https://telegram.org/'
     -
         title: YouTube
+        nesting: null
         type: url
         url: 'https://www.youtube.com/'
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
             isExternal: '1'
             iconID: icn-yt
+            locale:
+                ru:
+                    title: YouTube
+                    url: 'https://www.youtube.com/'
     -
         title: WhatsApp
+        nesting: null
         type: url
         url: 'https://web.whatsapp.com/'
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
             isExternal: '1'
             iconID: icn-wats
+            locale:
+                ru:
+                    title: WhatsApp
+                    url: 'https://web.whatsapp.com/'
     -
         title: Facebook
         type: url
@@ -67,4 +102,8 @@ items:
             cssClass: ''
             isExternal: '1'
             iconID: icn-f
+            locale:
+                ru:
+                    title: Facebook
+                    url: 'https://www.facebook.com'
 name: 'Социальные сети'

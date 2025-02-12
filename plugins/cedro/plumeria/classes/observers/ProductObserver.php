@@ -11,14 +11,9 @@ class ProductObserver
     private array $searchFields = ['name'];
     private array $searchProperties = ['location-area'];
 
-    public function created(Product $product): void
+    public function saving(Product &$product): void
     {
-        $this->updateSearchContent($product);
-    }
-
-    public function updated(Product $product): void
-    {
-        $this->updateSearchContent($product);
+        $this->setSearchContent($product);
     }
 
     private function getFieldsKeyWords(Product $product): array
@@ -70,15 +65,15 @@ class ProductObserver
         return implode(' ', $keyWords);
     }
 
+    private function setSearchContent(Product &$product): void
+    {
+        $product->search_content = $this->getSearchContent($product);
+    }
+
     private function unifyArrayElements(array $array): array
     {
         $array = array_filter($array);
         $array = array_map(fn($item) => mb_strtolower($item), $array);
         return array_values(array_unique($array));
-    }
-
-    private function updateSearchContent(Product $product): void
-    {
-        $product->updateQuietly(['search_content' => $this->getSearchContent($product)]);
     }
 }

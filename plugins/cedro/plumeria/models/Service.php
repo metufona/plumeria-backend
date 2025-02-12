@@ -18,6 +18,7 @@ class Service extends Model
     ];
 
     public array $translatable = [
+        'active',
         'title',
         'description',
         'stat_num',

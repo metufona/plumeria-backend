@@ -1,9 +1,13 @@
 items:
     -
-        title: Продажа
+        title: Selling
+        nesting: null
         type: url
-        url: /ru/buy
+        url: /en/buy
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: header__item--tablet
@@ -13,11 +17,18 @@ items:
                 en:
                     title: Selling
                     url: /en/buy
+                ru:
+                    title: Продажа
+                    url: /ru/buy
     -
-        title: Аренда
+        title: Rent
+        nesting: null
         type: url
-        url: /ru/rent
+        url: /en/rent
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: header__item--tablet
@@ -27,11 +38,18 @@ items:
                 en:
                     title: Rent
                     url: /en/rent
+                ru:
+                    title: Аренда
+                    url: /ru/rent
     -
-        title: Управление
+        title: Management
+        nesting: null
         type: url
-        url: /ru/management
+        url: /en/management
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: header__item--tablet
@@ -41,11 +59,18 @@ items:
                 en:
                     title: Management
                     url: /en/management
+                ru:
+                    title: Управление
+                    url: /ru/management
     -
-        title: Контакты
+        title: Contacts
+        nesting: null
         type: url
-        url: /ru/contacts
+        url: /en/contacts
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
@@ -55,11 +80,18 @@ items:
                 en:
                     title: Contacts
                     url: /en/contacts
+                ru:
+                    title: Контакты
+                    url: /ru/contacts
     -
-        title: Вопрос-ответ
+        title: FAQ
+        nesting: null
         type: url
-        url: /ru/faq
+        url: /en/faq
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
@@ -69,11 +101,18 @@ items:
                 en:
                     title: FAQ
                     url: /en/faq
+                ru:
+                    title: Вопрос-ответ
+                    url: /ru/faq
     -
-        title: 'О компании'
+        title: About
+        nesting: null
         type: url
-        url: /ru/about
+        url: /en/about
         code: ''
+        reference: null
+        cmsPage: null
+        replace: null
         viewBag:
             isHidden: '0'
             cssClass: ''
@@ -83,4 +122,7 @@ items:
                 en:
                     title: About
                     url: /en/about
+                ru:
+                    title: 'О компании'
+                    url: /ru/about
 name: 'Главное меню'
