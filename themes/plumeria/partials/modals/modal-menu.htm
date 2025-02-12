@@ -24,7 +24,7 @@
                 {% partial 'modals/modal-menu-logo' %}
                 <div class="modal-menu__head-right">
                     {% component 'modalSitePicker' %}
-                    {% component 'currencyPicker' type='modal' currentCurrency=this.page.currentCurrency %}
+                    {% component 'CurrencyPicker' type='modal' currentCurrency=this.page.currentCurrency %}
                     {% partial 'modals/modal-menu-buttons' %}
                 </div>
             </div>
@@ -91,7 +91,7 @@
                 </button>
             </div>
             <div class="modal-filter__body">
-                {% component 'currencyPicker' type='extra-modal' currentCurrency=this.page.currentCurrency %}
+                {% component 'CurrencyPicker' type='extra-modal' currentCurrency=this.page.currentCurrency %}
             </div>
         </div>
     </div>

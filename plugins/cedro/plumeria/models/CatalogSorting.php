@@ -28,5 +28,5 @@ class CatalogSorting extends Model
      */
     public $table = 'cedro_plumeria_catalog_sorting';
 
-    public array $translatable = ['active', 'label'];
+    public array $translatable = ['active', 'label', 'order'];
 }

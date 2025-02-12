@@ -3,11 +3,11 @@ layout = "default"
 title = "About us"
 meta_title = "About us"
 
-[teamlist]
+[Teamlist]
 
-[servicesSlider]
+[ServicesSlider]
 
-[subscriptionForm]
+[SubscriptionForm]
 
 [viewBag]
 localeTitle[en] = "About"
@@ -28,10 +28,10 @@ localeMeta_title[ru] = "О компании"
         {% partial 'page/about/quote-section' %}
         {% partial 'page/about/slogan-section' %}
         {% partial 'page/about/features-section' %}
-        {% component 'teamlist' dataAnimation='header-invert' showTeamPhoto=true %}
+        {% component 'Teamlist' dataAnimation='header-invert' showTeamPhoto=true %}
         <div class="page__sections">
             {% partial 'page/service-section' %}
-            {% component 'subscriptionForm' extraClasses='section-subscribe--scalle js-about-subscribe' dataAnimation='header-invert' %}
+            {% component 'SubscriptionForm' extraClasses='section-subscribe--scalle js-about-subscribe' dataAnimation='header-invert' %}
         </div>
     </div>
 </main>

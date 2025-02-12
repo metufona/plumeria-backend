@@ -34,5 +34,5 @@ class QuestionAnswer extends Model
      */
     public $table = 'cedro_plumeria_faq';
 
-    public array $translatable = ['active', 'answer', 'question'];
+    public array $translatable = ['active', 'answer', 'order', 'question'];
 }

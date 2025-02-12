@@ -3,9 +3,9 @@ layout = "default"
 title = "Management"
 meta_title = "Property Management"
 
-[teamlist]
+[TeamList]
 
-[teamlist teamPhoto]
+[TeamList TeamPhoto]
 
 [viewBag]
 localeTitle[en] = "Property managment"
@@ -30,7 +30,7 @@ localeMeta_title[ru] = "Управление недвижимостью"
         {% partial 'page/popover' %}
         <section class="info-section info-section--short">
             <div class="width">
-                {% component 'teamPhoto' renderOnlyTeamPhoto=true %}
+                {% component 'TeamPhoto' renderOnlyTeamPhoto=true %}
                 <div class="info-section__box">
                     {% component 'contenteditor' file='management/section-title' fixture='h2' class='info-section__title' %}
                     <div class="info-section__content content-section" data-box-toggle="cut-text">
@@ -46,7 +46,7 @@ localeMeta_title[ru] = "Управление недвижимостью"
                 </div>
             </div>
         </section>
-        {% component 'teamlist' showBottomTeamPhoto=false %}
+        {% component 'TeamList' showBottomTeamPhoto=false %}
         {% partial 'page/management/why-section' %}
         {% partial 'page/section-contacts' sectionTitle='Передайте объект в управление и увеличьте свой доход'|_ %}
     </div>

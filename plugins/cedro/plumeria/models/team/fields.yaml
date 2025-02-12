@@ -9,19 +9,20 @@ fields:
         size: ''
         span: auto
         type: textarea
-    order:
-        label: 'cedro.plumeria::lang.field.order_sort'
-        span: auto
-        type: number
     photo:
         label: 'cedro.plumeria::lang.field.photo'
-        mode: file
+        mode: image
         useCaption: true
         thumbOptions:
             mode: crop
             extension: auto
         span: auto
         type: fileupload
+        comment: '672x772'
+    order:
+        label: 'cedro.plumeria::lang.field.order_sort'
+        span: auto
+        type: number
     active:
         default: 1
         label: Active

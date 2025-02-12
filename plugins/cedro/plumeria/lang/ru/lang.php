@@ -25,6 +25,7 @@ return [
         'numerals_special' => 'Два (яблока)',
         'numerals_many' => 'Много (яблок)',
         'numerals_extra1' => 'Экстра (значение -1)',
+        'object_comment' => 'Только для аренды (rent)',
         'object1_name' => 'Название 1-го объекта',
         'object1_price' => 'Цена 1-го объекта',
         'object2_name' => 'Название 2-го объекта',

@@ -55,14 +55,14 @@ class Plugin extends PluginBase
         return [
             CatalogFiltration::class => 'CatalogFiltration',
             CatalogSorting::class => 'CatalogSorting',
-            CurrencyPicker::class => 'currencyPicker',
+            CurrencyPicker::class => 'CurrencyPicker',
             CatalogSearch::class => 'CatalogSearch',
-            FaqList::class => 'faqList',
-            Feedback::class => 'feedback',
+            FaqList::class => 'FaqList',
+            Feedback::class => 'Feedback',
             PrivacyPolicyContent::class => 'PrivacyPolicyContent',
-            ServicesSlider::class => 'servicesSlider',
-            SubscriptionForm::class => 'subscriptionForm',
-            Teamlist::class => 'teamlist',
+            ServicesSlider::class => 'ServicesSlider',
+            SubscriptionForm::class => 'SubscriptionForm',
+            Teamlist::class => 'TeamList',
         ];
     }
 

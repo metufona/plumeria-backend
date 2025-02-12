@@ -6,8 +6,8 @@ description = "Default layout"
 [staticMenu footerMenu]
 [staticMenu headerMenu]
 [staticMenu socialMenu]
-[currencyPicker]
-[feedback]
+[CurrencyPicker]
+[Feedback]
 ==
 use Cedro\SiteSettings\Models\SiteSetting;
 function onStart()
@@ -37,7 +37,7 @@ function onStart()
                     {% component 'headerMenu' code='main-menu' %}
                     <div class="header__right">
                         {% component 'sitePicker' %}
-                        {% component 'currencyPicker' type='regular' currentCurrency=currentCurrency %}
+                        {% component 'CurrencyPicker' type='regular' currentCurrency=currentCurrency %}
                         {% partial 'header/buttons' %}
                     </div>
                 </div>

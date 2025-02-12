@@ -7,18 +7,26 @@
             </svg>
         </button>
         <ul class="list-social">
-            <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('telegram') }}"><span
-                class="visually-hidden-pz"></span>
-                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
-                    <use href="#icn-telegram"></use>
-                </svg>
-            </a></li>
-            <li class="list-contacts__item"><a class="btn-icon btn-icon--social" href="{{ siteSetting('whatsapp') }}"><span
-                class="visually-hidden-pz">{{ 'ссылка на whatsapp'|_ }}</span>
-                <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
-                    <use href="#icn-wats"></use>
-                </svg>
-            </a></li>
+            {% if siteSetting('telegram') %}
+            <li class="list-contacts__item">
+                <a class="btn-icon btn-icon--social" href="{{ siteSetting('telegram') }}" target="_blank">
+                    <span class="visually-hidden-pz">{{ 'ссылка на telegram'|_ }}</span>
+                    <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                        <use href="#icn-telegram"></use>
+                    </svg>
+                </a>
+            </li>
+            {% endif %}
+            {% if siteSetting('whatsapp') %}
+            <li class="list-contacts__item">
+                <a class="btn-icon btn-icon--social" href="{{ siteSetting('whatsapp') }}" target="_blank">
+                    <span class="visually-hidden-pz">{{ 'ссылка на whatsapp'|_ }}</span>
+                    <svg class="icn" width="24" height="24" aria-hidden="true" role="img">
+                        <use href="#icn-wats"></use>
+                    </svg>
+                </a>
+            </li>
+            {% endif %}
         </ul>
     </div>
     <button class="popover-contacts__chat popover-contacts__chat-btn" type="button">

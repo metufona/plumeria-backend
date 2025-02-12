@@ -28,6 +28,10 @@ class Service extends Model
         'object1_name',
         'object2_name',
         'object3_name',
+        'object1_price',
+        'object2_price',
+        'object3_price',
+        'order',
     ];
 
     public $timestamps = false;

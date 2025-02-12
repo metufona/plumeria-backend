@@ -6,6 +6,8 @@ fields:
     type:
         label: Type
         span: right
+        disabled: 1
+        readOnly: 1
         type: text
     description:
         label: Description
@@ -36,6 +38,7 @@ fields:
             extension: auto
         span: auto
         type: fileupload
+        comment: 'sell: 302x302, rent: 520x520, management: 2049x2046 (desktop)'
     photo_2:
         label: 'cedro.plumeria::lang.field.photo_2'
         mode: image
@@ -45,6 +48,7 @@ fields:
             extension: auto
         span: auto
         type: fileupload
+        comment: 'sell: 1608x1462, rent: 520x520, management: 572x934 (mobile)'
     photo_3:
         label: 'cedro.plumeria::lang.field.photo_3'
         mode: image
@@ -54,30 +58,37 @@ fields:
             extension: auto
         span: full
         type: fileupload
+        comment: 'rent: 520x520'
     object1_name:
         label: 'cedro.plumeria::lang.field.object1_name'
         span: left
         type: text
+        comment: 'cedro.plumeria::lang.field.object_comment'
     object1_price:
         label: 'cedro.plumeria::lang.field.object1_price'
         span: right
         type: text
+        comment: 'cedro.plumeria::lang.field.object_comment'
     object2_name:
         label: 'cedro.plumeria::lang.field.object2_name'
         span: left
         type: text
+        comment: 'cedro.plumeria::lang.field.object_comment'
     object2_price:
         label: 'cedro.plumeria::lang.field.object2_price'
         span: right
         type: text
+        comment: 'cedro.plumeria::lang.field.object_comment'
     object3_name:
         label: 'cedro.plumeria::lang.field.object3_name'
         span: left
         type: text
+        comment: 'cedro.plumeria::lang.field.object_comment'
     object3_price:
         label: 'cedro.plumeria::lang.field.object3_price'
         span: auto
         type: text
+        comment: 'cedro.plumeria::lang.field.object_comment'
     active:
         label: Active
         span: auto

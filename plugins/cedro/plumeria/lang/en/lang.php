@@ -25,6 +25,7 @@ return [
         'numerals_special' => 'Two (objects)',
         'numerals_many' => 'Many (objects)',
         'numerals_extra1' => 'Extra (for value -1)',
+        'object_comment' => 'Only for rent',
         'object1_name' => '1st object name',
         'object1_price' => '1st object price',
         'object2_name' => '2nd object name',
