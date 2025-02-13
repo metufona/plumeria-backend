@@ -1,12 +1,64 @@
+==
+<?php
+use Cedro\SiteSettings\Models\SiteSetting;
+function onStart()
+{
+    $this['cookieSortCode'] = Cookie::get('catalog-sort', SiteSetting::get('default_sort_code', 'new'));
+}
+==
+{% if not currentPage %}
+    {% set currentPage = Pagination.getPageFromRequest() %}
+{% endif %}
+
+{% set requestSortCode = input('sort') %}
+
+{% if requestSortCode is not empty %}
+    {% set sortCode = requestSortCode %}
+{% else %}
+    {% set sortCode = cookieSortCode %}
+{% endif %}
+
+{% if not itemsCount %}
+    {% set category = CategoryPage.get() %}
+
+    {% set pipedSortCode = sortCode|replace({'-': '|'}) %}
+    {% set items = ProductList.make().sort(pipedSortCode).active().category(category.id) %}
+
+    {% set searchText = input('search') %}
+    {% set hasSearchText = searchText is not empty %}
+    {% if hasSearchText %}
+        {% set items = items.search(searchText|lower) %}
+    {% endif %}
+
+    {% set appliedProperties = getAppliedFilters(category.product_filter_property, this.request.fullUrl()) %}
+
+    {% if hasFilterPlugin and appliedProperties is not empty %}
+        {% set items = items.filterByProperty(appliedProperties, category.product_filter_property) %}
+    {% endif %}
+
+    {% if hasFilterPlugin %}
+        {% set items = items.filterByPrice(input('price_from'), input('price_to')) %}
+    {% endif %}
+
+    {% set itemsCount = items.count() %}
+{% endif %}
+
 {% set arPaginationList = Pagination.get(currentPage, itemsCount) %}
 {% if arPaginationList is not empty %}
 {% set maxPage = Pagination.getMaxPage(itemsCount) %}
 <div class="catalog-section__pagination-box">
-    {# if maxPage > currentPage #}
-    {% if false %}
-        <button class="btn btn--size-m btn--var-primary" type="button">
+    {% if maxPage > currentPage %}
+        <button class="btn btn--size-m btn--var-primary js-show-more-btn" data-next-page="{{ currentPage + 1 }}" type="button" data-request="CatalogPagination::onShowMore">
             <div class="btn__text">{{ 'Показать ещё'|_ }}</div>
         </button>
+        <script>
+            document.querySelector('.js-show-more-btn').addEventListener('click', function () {
+                const nextPage = parseInt(this.dataset.nextPage);
+                let currentUri = new URL(window.location.href);
+                currentUri.searchParams.set('page', nextPage.toString());
+                history.pushState({}, '', currentUri.href);
+            });
+        </script>
     {% endif %}
     <div class="pagination catalog-section__pagination">
     {% if currentPage == 1 %}

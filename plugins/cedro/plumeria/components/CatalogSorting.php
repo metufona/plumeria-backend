@@ -8,6 +8,7 @@ use Cookie;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection as LaravelCollection;
 use Illuminate\Validation\Rule;
+use Lang;
 use October\Rain\Database\Collection;
 use Redirect;
 use Request;
@@ -58,13 +59,13 @@ class CatalogSorting extends ComponentBase
         $this->currentSortLabel = CatalogSortingModel::active()
             ->where('code', $this->currentSortCode)
             ->first()
-            ?->label ?? 'cedro.plumeria::lang.unsorted.by_default';
+            ?->label ?? Lang::get('cedro.plumeria::lang.unsorted.by_default');
     }
 
     public function onSortChecked(): RedirectResponse
     {
         $sortCode = Request::validate(['code' => ['required', Rule::in($this->sortCodes)]])['code'];
-        $newUri = Request::fullUrlWithQuery(['sort' => $sortCode]);
+        $newUri = Request::fullUrlWithQuery(['page' => null, 'sort' => $sortCode]);
         $cookie = Cookie::forever('catalog-sort', $sortCode);
         Cookie::queue($cookie);
         return Redirect::to($newUri);

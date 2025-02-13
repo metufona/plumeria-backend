@@ -8,6 +8,7 @@ use Cedro\Plumeria\Classes\observers\PropertyValueLinkObserver;
 use Cedro\Plumeria\Classes\Sorting\CustomCatalogSorting;
 use Cedro\Plumeria\Classes\Helpers\CatalogLabelsHelper;
 use Cedro\Plumeria\Components\CatalogFiltration;
+use Cedro\Plumeria\Components\CatalogPagination;
 use Cedro\Plumeria\Components\CatalogSearch;
 use Cedro\Plumeria\Components\CatalogSorting;
 use Cedro\Plumeria\Components\CurrencyPicker;
@@ -54,6 +55,7 @@ class Plugin extends PluginBase
     {
         return [
             CatalogFiltration::class => 'CatalogFiltration',
+            CatalogPagination::class => 'CatalogPagination',
             CatalogSorting::class => 'CatalogSorting',
             CurrencyPicker::class => 'CurrencyPicker',
             CatalogSearch::class => 'CatalogSearch',

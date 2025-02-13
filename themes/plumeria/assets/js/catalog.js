@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
     addListenersToFilterInputs();
     addListenersToFilterResetButtons();
     addListenerToModalFilterInputs();
+    //addListenersToShowMoreButton();
 });
 
 function addListenersToFilterInputs() {
@@ -37,6 +38,8 @@ function addListenersToFilterResetButtons() {
                 currentUri.searchParams.delete(this.dataset.propertyCode);
             }
 
+            currentUri.searchParams.delete('page');
+
             history.pushState({}, '', currentUri.href);
             updateCatalogWrapper();
 
@@ -65,6 +68,15 @@ function addListenerToModalFilterInputs() {
                 }
             );
         });
+    });
+}
+
+function addListenersToShowMoreButton() {
+    document.querySelector('.js-show-more-btn').addEventListener('click', function () {
+        const nextPage = parseInt(this.dataset.nextPage);
+        let currentUri = new URL(window.location.href);
+        currentUri.searchParams.set('page', nextPage.toString());
+        history.pushState({}, '', currentUri.href);
     });
 }
 
@@ -97,6 +109,8 @@ function processCheckboxChanges(checkbox) {
         }
     }
 
+    currentUri.searchParams.delete('page');
+
     history.pushState({}, '', currentUri.href);
     updateCatalogWrapper();
 }
@@ -104,6 +118,7 @@ function processCheckboxChanges(checkbox) {
 function processPriceChanges(input) {
     let currentUri = new URL(window.location.href);
     currentUri.searchParams.set(input.name, input.value);
+    currentUri.searchParams.delete('page');
     history.pushState({}, '', currentUri.href);
     updateCatalogWrapper();
 }

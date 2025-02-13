@@ -21,15 +21,16 @@
 {% endif %}
 
 {% set itemsCount = items.count() %}
-{% set currentPage = Pagination.getPageFromRequest() %}
+{# set currentPage = Pagination.getPageFromRequest() #}
+{% set currentPage = 1 %}
 {% set itemsOnPage = Pagination.getCountPerPage() %}
 
-{% set arItems = items.page(page, itemsOnPage) %}
+{% set arItems = items.page(currentPage, itemsOnPage) %}
 
 {% if arItems is not empty %}
 <div class="catalog-section__grid">
     {% for item in arItems %}
-    {% partial 'page/catalog/card' item=item %}
+        {% partial 'page/catalog/card' item=item %}
     {% endfor %}
 </div>
 {% partial 'page/catalog/pagination' currentPage=currentPage itemsCount=itemsCount %}

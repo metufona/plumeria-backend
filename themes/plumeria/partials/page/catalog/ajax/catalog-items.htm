@@ -1,0 +1,49 @@
+==
+<?php
+use Cedro\SiteSettings\Models\SiteSetting;
+function onStart()
+{
+    $this['cookieSortCode'] = Cookie::get('catalog-sort', SiteSetting::get('default_sort_code', 'new'));
+}
+==
+{% if category is empty %}
+    {% set category = CategoryPage.get() %}
+{% endif %}
+
+{% set requestSortCode = input('sort') %}
+
+{% if requestSortCode is not empty %}
+    {% set sortCode = requestSortCode %}
+{% else %}
+    {% set sortCode = cookieSortCode %}
+{% endif %}
+
+{% set pipedSortCode = sortCode|replace({'-': '|'}) %}
+{% set items = ProductList.make().sort(pipedSortCode).active().category(category.id) %}
+{% set searchText = input('search') %}
+{% set hasSearchText = searchText is not empty %}
+{% if hasSearchText %}
+    {% set items = items.search(searchText|lower) %}
+{% endif %}
+
+{% set appliedProperties = getAppliedFilters(category.product_filter_property, this.request.fullUrl()) %}
+
+{% if hasFilterPlugin and appliedProperties is not empty %}
+    {% set items = items.filterByProperty(appliedProperties, category.product_filter_property) %}
+{% endif %}
+
+{% if hasFilterPlugin %}
+    {% set items = items.filterByPrice(input('price_from'), input('price_to')) %}
+{% endif %}
+
+{% set itemsCount = items.count() %}
+{% set currentPage = Pagination.getPageFromRequest() %}
+{% set itemsOnPage = Pagination.getCountPerPage() %}
+
+{% set arItems = items.page(currentPage, itemsOnPage) %}
+
+{% if arItems is not empty %}
+    {% for item in arItems %}
+        {% partial 'page/catalog/card' item=item isFirst=loop.first %}
+    {% endfor %}
+{% endif %}

@@ -2,10 +2,10 @@ items:
     -
         title: Selling
         nesting: null
-        type: url
-        url: /en/buy
+        type: cms-page
+        url: null
         code: ''
-        reference: null
+        reference: buy
         cmsPage: null
         replace: null
         viewBag:
@@ -16,17 +16,15 @@ items:
             locale:
                 en:
                     title: Selling
-                    url: /en/buy
                 ru:
                     title: Продажа
-                    url: /ru/buy
     -
         title: Rent
         nesting: null
-        type: url
-        url: /en/rent
+        type: cms-page
+        url: null
         code: ''
-        reference: null
+        reference: rent
         cmsPage: null
         replace: null
         viewBag:
@@ -37,17 +35,15 @@ items:
             locale:
                 en:
                     title: Rent
-                    url: /en/rent
                 ru:
                     title: Аренда
-                    url: /ru/rent
     -
         title: Management
         nesting: null
-        type: url
-        url: /en/management
+        type: cms-page
+        url: null
         code: ''
-        reference: null
+        reference: management
         cmsPage: null
         replace: null
         viewBag:
@@ -58,17 +54,15 @@ items:
             locale:
                 en:
                     title: Management
-                    url: /en/management
                 ru:
                     title: Управление
-                    url: /ru/management
     -
         title: Contacts
         nesting: null
-        type: url
-        url: /en/contacts
+        type: cms-page
+        url: null
         code: ''
-        reference: null
+        reference: contacts
         cmsPage: null
         replace: null
         viewBag:
@@ -79,17 +73,15 @@ items:
             locale:
                 en:
                     title: Contacts
-                    url: /en/contacts
                 ru:
                     title: Контакты
-                    url: /ru/contacts
     -
         title: FAQ
         nesting: null
-        type: url
-        url: /en/faq
+        type: cms-page
+        url: null
         code: ''
-        reference: null
+        reference: faq
         cmsPage: null
         replace: null
         viewBag:
@@ -100,17 +92,15 @@ items:
             locale:
                 en:
                     title: FAQ
-                    url: /en/faq
                 ru:
                     title: Вопрос-ответ
-                    url: /ru/faq
     -
         title: About
         nesting: null
-        type: url
-        url: /en/about
+        type: cms-page
+        url: null
         code: ''
-        reference: null
+        reference: about
         cmsPage: null
         replace: null
         viewBag:
@@ -121,8 +111,6 @@ items:
             locale:
                 en:
                     title: About
-                    url: /en/about
                 ru:
                     title: 'О компании'
-                    url: /ru/about
 name: 'Главное меню'

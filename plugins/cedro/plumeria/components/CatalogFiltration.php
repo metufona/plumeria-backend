@@ -73,8 +73,6 @@ class CatalogFiltration extends ComponentBase
             $items->filterByPrice($arPrices['price_from'] ?? 0, $arPrices['price_to'] ?? PHP_INT_MAX);
         }
 
-        \Log::debug($items->count());
-
         return ['countText' => StringHandler::pluralize($items->count(), $this->countWords[$data['lang']])];
     }
 

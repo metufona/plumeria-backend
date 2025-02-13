@@ -5,8 +5,12 @@
 {% set labelsGroup = propertiesGroupList.getByCode('card-labels') %}
 {% set labelProperties = properties.group(labelsGroup.id) %}
 {% set offer = item.offer.active().first() %}
+
+{% if isFirst is empty %}
+    {% set isFirst = false %}
+{% endif %}
 {# 'USD'|currency_symbol #}
-<article class="card catalog-section__item" itemscope itemtype="https://schema.org/Product">
+<article class="card catalog-section__item {{ isFirst ? 'js-first-item' : '' }}" itemscope itemtype="https://schema.org/Product">
     <div class="card__head">
     {% if item.preview_image is not empty %}
         {% set imgWidth = 613 %}
@@ -42,4 +46,10 @@
             <div class="card__text" itemprop="description">{{ getLabels(labelProperties, false) }}</div>
         </div>
     </div>
+    {% if isFirst %}
+        <script>
+            document.querySelector('.js-first-item:last-of-type').scrollIntoView();
+        </script>
+    {% endif %}
 </article>
+
