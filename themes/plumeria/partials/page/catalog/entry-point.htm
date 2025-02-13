@@ -1,5 +1,6 @@
 {% set category = CategoryPage.get() %}
-{% set items = ProductList.make().sort(currentSortCode).active().category(category.id) %}
+{% set pipedSortCode = currentSortCode|replace({'-': '|'}) %}
+{% set items = ProductList.make().sort(pipedSortCode).active().category(category.id) %}
 
 {% set searchText = input('search') %}
 {% set hasSearchText = searchText is not empty %}
