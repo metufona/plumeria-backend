@@ -1,0 +1,102 @@
+<script>
+    const textCursor = document.querySelector('.js-cursor-page .cursor__text')
+    const audio = document.querySelector('.js-audio-bg')
+    const cursor = document.querySelector('.js-cursor-page')
+    let timeStart
+    let state = 0
+    let isDone = false
+
+    const lang = document.documentElement.getAttribute('lang')?.toLowerCase() === 'ru' ? 0 : 1
+    const txt = {
+        loading: ['загрузка', 'loading'],
+        scroll: ['листай', 'scroll']
+    }
+
+    audio?.addEventListener('canplay', () => {
+        document.body.classList.add('has-audio')
+    })
+
+    const audioPlay = () => {
+        audio?.play()
+        document.body.classList.add('play-audio')
+    }
+
+    Pace.on('progress', (a) => {
+        const initProgress = Math.floor(a)
+
+        if (state === 0) {
+            timeStart = Date.now()
+
+            setTimeout(() => {
+                document.body.classList.add('preloader-start')
+            }, 1000)
+
+            state = 1
+        }
+
+        if (initProgress > 30 && (state === 1)) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>${isDone ? '33' : initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 33)
+            }, 2000 - diff)
+
+            state = 2
+        }
+
+        if (initProgress > 60 && (state === 2)) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>${isDone ? '66' : initProgress}%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 66)
+            }, 4500 - diff)
+
+            state = 3
+        }
+
+        if (initProgress > 90 && (state === 3)) {
+            const diff = Date.now() - timeStart
+
+            setTimeout(() => {
+                textCursor.innerHTML = `<span>${txt.loading[lang]}</span><span>99%</span>`
+                document.documentElement.style.setProperty('--size-title-mask', 100)
+                document.body.classList.remove('no-css')
+            }, 6500 - diff)
+
+            state = 4
+        }
+    })
+
+    Pace.on('done', () => {
+        isDone = true
+        const diff = Date.now() - timeStart
+        const video = document.querySelector('.section-hero__video video')
+        const isTouchDevice = !!('ontouchstart' in window || navigator.maxTouchPoints)
+        const viewport = window.innerWidth
+
+        video.addEventListener('ended', () => {
+            textCursor.innerText = txt.scroll[lang]
+            window.lenis?.start()
+
+            if (viewport >= 1024) {
+                window.lenis?.scrollTo(window.innerHeight / 100 * 59, {
+                    duration: 1.5,
+                    easing: function (x) { return Math.sqrt(1 - Math.pow(x - 1, 2)) }
+                })
+            }
+        })
+
+        setTimeout(() => {
+            document.body.classList.remove('preloading')
+            document.body.classList.remove('no-css')
+
+            video.play()
+
+            if (isTouchDevice) {
+                cursor?.classList.add('is-hidden')
+            }
+        }, 8500 - diff)
+    })
+</script>

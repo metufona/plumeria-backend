@@ -41,12 +41,12 @@
     {% set searchInfoText = 'Ничего не найдено по запросу'|_ ~ ' “' ~ searchText ~ '”' %}
     <p class="catalog-section__info-text">{{ searchInfoText }}</p>
     {% else %}
-    <p class="catalog-section__info-text">{{ 'Ничего не найдено' }}</p>
+    <p class="catalog-section__info-text">{{ 'Ничего не найдено'|_ }}</p>
     {% endif %}
 </div>
 {% endif %}
 <script>
     document.querySelectorAll('.js-catalog-items-count').forEach(function (element) {
-        element.textContent = '{{ pluralize(itemsCount, ['объект', 'объекта', 'объектов']) }}';
+        element.textContent = '{{ pluralize(itemsCount, ['объект'|_, 'объекта'|_, 'объектов'|_]) }}';
     });
 </script>

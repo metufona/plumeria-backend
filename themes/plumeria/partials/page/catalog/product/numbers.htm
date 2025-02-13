@@ -1,0 +1,34 @@
+{% set interest = obProduct.property.getByCode('interest').property_value.getValueString() %}
+{% set payback = obProduct.property.getByCode('payback').property_value.getValueString() %}
+{% set tax = obProduct.property.getByCode('tax').property_value.getValueString() %}
+{% if interest is not empty or payback is not empty or tax is not empty %}
+<section class="data-section data-section--width">
+    <div class="width data-section__width">
+        <div class="data-section__head">
+            <span class="tag tag--var-black tag--size-l data-section__tag">{{ 'инвестиционная привлекательность'|_ }}</span>
+            <p class="data-section__info">{{ 'Зарабатывайте на&nbsp;сдаче&nbsp;недвижимости в&nbsp;аренду&nbsp;самостоятельно или через агентство, опираясь на наш 10-&#8288;летний&nbsp;опыт работы'|_ }}</p></div>
+        <div class="data-section__list js-animation-list" data-animation-list="0.2">
+            {% if interest is not empty %}
+            <div class="data-section__elem">
+                <div class="data-section__title" data-fade-in-up>{{ interest }}%</div>
+                <div class="data-section__text" data-fade-in-up>{{ 'годовых'|_ }}</div>
+            </div>
+            {% endif %}
+            {% if payback is not empty %}
+            <div class="data-section__elem js-animation-slow">
+                <div class="data-section__title" data-fade-in-up>
+                    {{ pluralize(payback, ['год', 'года', 'лет'], false) }}
+                </div>
+                <div class="data-section__text" data-fade-in-up>{{ 'окупаемость'|_ }}</div>
+            </div>
+            {% endif %}
+            {% if tax is not empty %}
+            <div class="data-section__elem">
+                <div class="data-section__title" data-fade-in-up>{{ tax }}%</div>
+                <div class="data-section__text" data-fade-in-up>{{ 'налог'|_ }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}

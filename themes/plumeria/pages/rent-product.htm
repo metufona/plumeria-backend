@@ -26,6 +26,8 @@ PriceTypeHelper::instance()->switchActive($this['currentCurrency']);
 $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
 }
 ==
+{% put header_extra_classes = 'header--invert header--bg' %}
+
 {# Get product item #}
 {# @var obProduct \Lovata\Shopaholic\Classes\Item\ProductItem #}
 {% set obProduct = ProductPage.get() %}
@@ -104,7 +106,7 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
                             <a class="section-product__link link link--secondary" href="#anchor-char">{{ 'Читать подробнее'|_ }}</a></div>
                         <div class="section-product__info">
                             {% for textLabel in labelsArray %}
-                                <span class="tag-main tag-main--transparent tag-main--lg"><span class="tag-main__text">{{textLabel}}</span></span>
+                                <span class="tag-main tag-main--transparent tag-main--lg"><span class="tag-main__text">{{ textLabel }}</span></span>
                             {% endfor %}
                             <a class="tag-main tag-main--transparent tag-main--lg" href="#anchor-char">
                                 <span class="tag-main__text">Еще 3+</span>
@@ -133,6 +135,9 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
         </div>
     </div>
     <div class="js-box-popover">
+        {% if obProduct.category.code == 'rent' %}
+            {% partial 'page/catalog/product/numbers' %}
+        {% endif %}
         {% partial 'page/catalog/product/characteristics' %}
         {% if latitude is not empty and longitude is not empty %}
             {% partial 'page/catalog/product/map' %}
