@@ -12,6 +12,16 @@ sorting = "new"
 localeTitle[ru] = "Главная"
 localeMeta_title[ru] = "Главная"
 ==
+<?php
+use Lovata\Shopaholic\Classes\Helper\CurrencyHelper;
+use Lovata\Shopaholic\Classes\Helper\PriceTypeHelper;
+
+function onStart()
+{
+    CurrencyHelper::instance()->switchActive($this['currentCurrency']);
+    PriceTypeHelper::instance()->switchActive($this['currentCurrency']);
+}
+==
 {% put body_extra_classes = 'preloading no-css' %}
 {% put preloader %}
     {% partial 'page/main/preloading' %}

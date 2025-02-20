@@ -4,6 +4,9 @@
             <use href="#icn-decor-6"></use>
         </svg>
         <div class="cookie__text">{{ 'Мы используем'|_ }} <a href="{{ 'cookie'|page }}">{{ 'файлы&nbsp;cookie'|_|raw }}</a>,<wbr> {{ 'чтобы улучшить сайт для вас'|_ }}</div>
-        <button class="btn btn--size-l btn--var-primary cookie__btn" type="button">{{ 'принять'|_ }}</button>
+        <div class="cookie__btns">
+            <button class="btn btn--size-l btn--var-secondary cookie__btn" type="button" data-cookie="decline">{{ 'отклонить'|_ }}</button>
+            <button class="btn btn--size-l btn--var-primary cookie__btn" type="button" data-cookie="accept">{{ 'принять'|_ }}</button>
+        </div>
     </div>
 </div>
