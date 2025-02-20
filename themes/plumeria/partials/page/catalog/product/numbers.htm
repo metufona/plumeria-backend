@@ -17,7 +17,11 @@
             {% if payback is not empty %}
             <div class="data-section__elem js-animation-slow">
                 <div class="data-section__title" data-fade-in-up>
+                    {% if this.site.locale == 'ru' %}
                     {{ pluralize(payback, ['год', 'года', 'лет'], false) }}
+                    {% else %}
+                    {{ pluralize(payback, ['year', 'years', 'years'], false) }}
+                    {% endif %}
                 </div>
                 <div class="data-section__text" data-fade-in-up>{{ 'окупаемость'|_ }}</div>
             </div>

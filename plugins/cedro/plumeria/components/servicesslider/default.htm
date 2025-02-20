@@ -22,8 +22,7 @@
             </div>
             <div class="slider-service__pagination">
                 <div class="slider-service__counter">
-                    <span class='slider-service__count'>01</span>
-                    <span>—{{ itemsCount }}</span>
+                    <span class='slider-service__count'>01</span><span>—{{ itemsCount }}</span>
                 </div>
             {% for i in 1..itemsCount %}
                 <button class="slider-service__pag {% if loop.first %}is-active{% endif %}"></button>

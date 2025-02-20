@@ -20,7 +20,7 @@
                                     <use href="#icn-banknote"></use>
                                 </svg>
                             </div>
-                            <span class="list-props__text">{{ offer.price|number_format(0, '.', ' ') }}</span>
+                            <span class="list-props__text">{{ offer.currency }}{{ offer.price|number_format(0, '.', ' ') }}</span>
                         </li>
                         <li class="list-props__item">
                         {% if address is not empty %}
@@ -54,7 +54,7 @@
                 {% endif %}
                 </div>
                 <div class="preview-object__controls">
-                    <a class="btn btn--size-l btn--var-primary" href="{{ item.getPageUrl(categoryCode ~ '-product') }}" title="{{ item.name }}">
+                    <a class="btn btn--size-l btn--var-primary" href="{{ item.getPageUrl('product') }}" title="{{ item.name }}">
                         <div class="btn__text">{{ 'подробнее'|_ }}</div>
                         <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
                             <use href="#icn-arrow-link"></use>

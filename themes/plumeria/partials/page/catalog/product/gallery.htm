@@ -119,9 +119,11 @@
                 {% endif %}
             {% endfor %}
         </div>
+        {% if plan is not empty %}
         <button class="tag-main tag-main--base tag-main--md product-slider__btn-plan"
                 type="button" data-open-modal="#modal-gallery" data-open-plan><span
             class="tag-main__text">{{ 'смотреть планировку'|_ }}</span></button>
+        {% endif %}
     </div>
 </div>
 <template data-template="modal">

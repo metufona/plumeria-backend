@@ -50,7 +50,7 @@ return [
     ],
     'feedback_form' => [
         'error' => 'Form fields are filled in incorrectly',
-        'success' => 'Form has been successfully submitted',
+        'success' => 'Successfully sent! We will contact you soon',
     ],
     'subscription_form' => [
         'error_occurred' => 'There was an error:',

@@ -22,15 +22,11 @@ items:
                     url: 'https://www.instagram.com/'
     -
         title: Twitter
-        nesting: null
         type: url
         url: 'https://x.com/'
         code: ''
-        reference: null
-        cmsPage: null
-        replace: null
         viewBag:
-            isHidden: '0'
+            isHidden: '1'
             cssClass: ''
             isExternal: '1'
             iconID: icn-tw
@@ -98,7 +94,7 @@ items:
         url: 'https://www.facebook.com'
         code: ''
         viewBag:
-            isHidden: '0'
+            isHidden: '1'
             cssClass: ''
             isExternal: '1'
             iconID: icn-f

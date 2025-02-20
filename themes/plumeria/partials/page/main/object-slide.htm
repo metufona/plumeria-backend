@@ -39,14 +39,14 @@
         </div>
         <div class="card-object__body">
             <div class="card-object__name">{{ item.name }}</div>
-            <div class="card-object__price">{{ offer.price|number_format(0, '.', ' ') }}</div>
+            <div class="card-object__price">{{ offer.currency }}{{ offer.price|number_format(0, '.', ' ') }}</div>
             <div class="card-object__props">
             {% for label in labels %}
                 <div class="card-object__prop">{{ label }}</div>
             {% endfor %}
             </div>
         </div>
-        <a class="card-object__link" href="{{ item.getPageUrl(categoryCode ~ '-product') }}" title="{{ item.name }}">
+        <a class="card-object__link" href="{{ item.getPageUrl('product') }}" title="{{ item.name }}">
             <span class="visually-hidden-pz">{{ item.name }}</span>
         </a>
     </article>

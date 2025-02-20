@@ -34,7 +34,7 @@
     {%endif %}
     </div>
     <div class="card__bottom">
-        <a class="card__name" itemprop="url" href="{{ item.getPageUrl(categoryCode ~ '-product') }}" title="{{ item.name }}">
+        <a class="card__name" itemprop="url" href="{{ item.getPageUrl('product') }}" title="{{ item.name }}">
             <span itemprop="name">{{ item.name }}</span>
         </a>
     {% if offer.notEmpty() and offer.price_value > 0 %}

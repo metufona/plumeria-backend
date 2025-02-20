@@ -45,45 +45,47 @@ function onStart()
 
 {% set arPaginationList = Pagination.get(currentPage, itemsCount) %}
 {% if arPaginationList is not empty %}
-{% set maxPage = Pagination.getMaxPage(itemsCount) %}
-<div class="catalog-section__pagination-box">
-    {% if maxPage > currentPage %}
-        <button class="btn btn--size-m btn--var-primary js-show-more-btn" data-next-page="{{ currentPage + 1 }}" type="button" data-request="CatalogPagination::onShowMore">
-            <div class="btn__text">{{ 'Показать ещё'|_ }}</div>
-        </button>
-        <script>
-            document.querySelector('.js-show-more-btn').addEventListener('click', function () {
-                const nextPage = parseInt(this.dataset.nextPage);
-                let currentUri = new URL(window.location.href);
-                currentUri.searchParams.set('page', nextPage.toString());
-                history.pushState({}, '', currentUri.href);
-            });
-        </script>
-    {% endif %}
-    <div class="pagination catalog-section__pagination">
-    {% if currentPage == 1 %}
-        <button class="pagination__btn pagination__btn--prev is-disabled" type="button" aria-label="{{ 'предыдущая страница'|_ }}">{{ 'пред.'|_ }}</button>
-    {% else %}
-        <a class="pagination__btn pagination__btn--prev" href="{{ this.request.fullUrlWithQuery({ page: currentPage - 1 }) }}" title="{{ 'предыдущая страница'|_ }}">{{ 'пред.'|_ }}</a>
-    {% endif %}
-        <ol class="pagination__list">
-        {% for arPagination in arPaginationList %}
-            <li class="pagination__elem">
-            {% if arPagination.code == 'act' %}
-                <button class="pagination__btn is-active is-disabled" type="button" aria-label="{{ 'загрузить страницу'|_ }} {{ arPagination.value }}">{{ arPagination.name }}</button>
-            {% elseif arPagination.code == 'first-more' or arPagination.code == 'last-more' %}
-                <div class="pagination__btn">{{ arPagination.name }}</div>
-            {% else %}
-                <a class="pagination__btn {{ arPagination.class }}" href="{{ this.request.fullUrlWithQuery({ page: arPagination.value }) }}" aria-label="{{ 'загрузить страницу'|_ }} {{ arPagination.value }}" data-code="{{ arPagination.code }}">{{ arPagination.name }}</a>
-            {% endif %}
-            </li>
-        {% endfor %}
-        </ol>
-    {% if currentPage == maxPage %}
-        <button class="pagination__btn pagination__btn--next is-disabled" type="button" aria-label="{{ 'следующая страница'|_ }}">{{ 'след.'|_ }}</button>
-    {% else %}
-        <a class="pagination__btn pagination__btn--next" href="{{ this.request.fullUrlWithQuery({ page: currentPage + 1 }) }}" title="{{ 'следующая страница'|_ }}">{{ 'след.'|_ }}</a>
-    {% endif %}
+    {% set maxPage = Pagination.getMaxPage(itemsCount) %}
+    {% if maxPage > 1 %}
+    <div class="catalog-section__pagination-box">
+        {% if maxPage > currentPage %}
+            <button class="btn btn--size-m btn--var-primary js-show-more-btn" data-next-page="{{ currentPage + 1 }}" type="button" data-request="CatalogPagination::onShowMore">
+                <div class="btn__text">{{ 'Показать ещё'|_ }}</div>
+            </button>
+            <script>
+                document.querySelector('.js-show-more-btn').addEventListener('click', function () {
+                    const nextPage = parseInt(this.dataset.nextPage);
+                    let currentUri = new URL(window.location.href);
+                    currentUri.searchParams.set('page', nextPage.toString());
+                    history.pushState({}, '', currentUri.href);
+                });
+            </script>
+        {% endif %}
+        <div class="pagination catalog-section__pagination">
+        {% if currentPage == 1 %}
+            <button class="pagination__btn pagination__btn--prev is-disabled" type="button" aria-label="{{ 'предыдущая страница'|_ }}">{{ 'пред.'|_ }}</button>
+        {% else %}
+            <a class="pagination__btn pagination__btn--prev" href="{{ this.request.fullUrlWithQuery({ page: currentPage - 1 }) }}" title="{{ 'предыдущая страница'|_ }}">{{ 'пред.'|_ }}</a>
+        {% endif %}
+            <ol class="pagination__list">
+            {% for arPagination in arPaginationList %}
+                <li class="pagination__elem">
+                {% if arPagination.code == 'act' %}
+                    <button class="pagination__btn is-active is-disabled" type="button" aria-label="{{ 'загрузить страницу'|_ }} {{ arPagination.value }}">{{ arPagination.name }}</button>
+                {% elseif arPagination.code == 'first-more' or arPagination.code == 'last-more' %}
+                    <div class="pagination__btn">{{ arPagination.name }}</div>
+                {% else %}
+                    <a class="pagination__btn {{ arPagination.class }}" href="{{ this.request.fullUrlWithQuery({ page: arPagination.value }) }}" aria-label="{{ 'загрузить страницу'|_ }} {{ arPagination.value }}" data-code="{{ arPagination.code }}">{{ arPagination.name }}</a>
+                {% endif %}
+                </li>
+            {% endfor %}
+            </ol>
+        {% if currentPage == maxPage %}
+            <button class="pagination__btn pagination__btn--next is-disabled" type="button" aria-label="{{ 'следующая страница'|_ }}">{{ 'след.'|_ }}</button>
+        {% else %}
+            <a class="pagination__btn pagination__btn--next" href="{{ this.request.fullUrlWithQuery({ page: currentPage + 1 }) }}" title="{{ 'следующая страница'|_ }}">{{ 'след.'|_ }}</a>
+        {% endif %}
+        </div>
     </div>
-</div>
+    {% endif %}
 {% endif %}

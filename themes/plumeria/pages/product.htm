@@ -1,7 +1,6 @@
-title = "Product page"
 url = "/:category/:slug"
 layout = "default"
-meta_title = "Product page"
+is_hidden = 0
 
 [CategoryPage]
 slug = "{{ :category }}"
@@ -26,11 +25,13 @@ PriceTypeHelper::instance()->switchActive($this['currentCurrency']);
 $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
 }
 ==
-{% put header_extra_classes = 'header--invert header--bg' %}
 
 {# Get product item #}
 {# @var obProduct \Lovata\Shopaholic\Classes\Item\ProductItem #}
 {% set obProduct = ProductPage.get() %}
+
+{% put header_extra_classes = 'header--invert header--bg' %}
+
 
 {# Get breadcrumbs #}
 {% set arBreadcrumbs = CatalogBreadcrumbs.getByProductID(obProduct.id) %}
@@ -57,6 +58,12 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
     {% endput %}
 {% endif %}
 
+{% set obProductList = obProduct.related.active() %}
+
+{% put meta %}
+<title>Plumeria | {{ obProduct.name }}</title>
+<meta name="description" content="{{ obProduct.description }}">
+{% endput %}
 <main class="catalog-page page__main">
     <div class="section-product">
         <div class="width">
@@ -143,8 +150,9 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
             {% partial 'page/catalog/product/map' %}
         {% endif %}
         {% partial 'page/catalog/product/action' %}
-
+        {% if obProductList.isNotEmpty() == true %}
         {% partial 'page/catalog/product/similar-objects' %}
+        {% endif %}
         {% component 'SubscriptionForm' %}
 
         <div class="popover-contacts popover-contacts--product" data-popover>

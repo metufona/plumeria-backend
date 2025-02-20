@@ -4,5 +4,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="format-detection" content="telephone=no">
+{% if this.page.id == 'product' %}
+{% placeholder meta default %}
+<title>{{ this.page.meta_title }}</title>
+<meta name="description" content="{{ this.page.meta_description }}">
+{% endplaceholder %}
+{% else %}
 {% component 'seo' %}
 {% meta %}
+{% endif %}
+
+
+
