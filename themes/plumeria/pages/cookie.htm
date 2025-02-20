@@ -1,4 +1,28 @@
-title = "Cookie"
+title = "PLUMERIA Cookie Policy"
 layout = "default"
 url = "/cookie"
+meta_title = "Cookie Policy"
+
+[CookiePolicy]
+[SubscriptionForm]
+
+[viewBag]
+localeTitle[ru] = "Политика PLUMERIA в&nbsp;отношении файлов cookie"
+localeMeta_title[ru] = "Cookie"
 ==
+{% put div_page_extra_classes = 'page--padding' %}
+{% put header_extra_classes = 'header--invert header--bg' %}
+<main class="politic-page page__main">
+    <section class="head-section head-section--cookie">
+        <div class="width">
+            <div class="head-section__core">
+                <span class="tag tag--var-black tag--size-l head-section__tag">{{ 'читайте подробнее'|_ }}</span>
+                <h1 class="head-section__title">{{ this.page.title|raw }}</h1>
+                {% component 'contenteditor' file="cookie/description.htm" fixture="div" class="head-section__text" %}
+                <div class="head-section__block"></div>
+            </div>
+        </div>
+    </section>
+    {% component 'CookiePolicy' %}
+    {% component 'SubscriptionForm' %}
+</main>

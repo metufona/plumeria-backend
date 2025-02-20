@@ -1,0 +1,10 @@
+name: CookieController
+form: $/cedro/plumeria/models/cookie/fields.yaml
+modelClass: Cedro\Plumeria\Models\Cookie
+defaultRedirect: cedro/plumeria/cookiecontroller
+create:
+    redirect: 'cedro/plumeria/cookiecontroller/update/:id'
+    redirectClose: cedro/plumeria/cookiecontroller
+update:
+    redirect: cedro/plumeria/cookiecontroller
+    redirectClose: cedro/plumeria/cookiecontroller

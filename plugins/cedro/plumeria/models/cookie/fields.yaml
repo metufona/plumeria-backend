@@ -1,0 +1,19 @@
+fields:
+    title:
+        label: Title
+        span: full
+        type: text
+    text:
+        label: Text
+        size: giant
+        span: full
+        type: richeditor
+    active:
+        label: Active
+        span: auto
+        default: 1
+        type: switch
+    order:
+        label: 'cedro.plumeria::lang.field.order_sort'
+        span: auto
+        type: number

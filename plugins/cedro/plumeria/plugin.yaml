@@ -18,6 +18,10 @@ navigation:
                 label: 'cedro.plumeria::lang.menu.catalog_sortings'
                 url: cedro/plumeria/catalogsortingcontroller
                 icon: icon-sort
+            cookie-policy:
+                label: 'Cookie Policy'
+                url: cedro/plumeria/cookiecontroller
+                icon: icon-user-secret
             currencies:
                 label: 'cedro.plumeria::lang.menu.currencies'
                 url: cedro/plumeria/currenciescontroller

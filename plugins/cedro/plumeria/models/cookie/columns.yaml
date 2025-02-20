@@ -1,0 +1,14 @@
+columns:
+    title:
+        label: Title
+        type: text
+        searchable: true
+        sortable: true
+    order:
+        label: 'cedro.plumeria::lang.field.order_sort'
+        type: number
+        sortable: true
+    active:
+        label: Active
+        type: switch
+        sortable: true

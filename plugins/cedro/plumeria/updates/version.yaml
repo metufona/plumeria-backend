@@ -63,3 +63,9 @@ v1.0.21:
 v1.0.22:
     - 'Updated table cedro_plumeria_cardinal_numerals'
     - builder_table_update_cedro_plumeria_cardinal_numerals_3.php
+v1.0.23:
+    - 'Created table cedro_plumeria_cookie'
+    - builder_table_create_cedro_plumeria_cookie.php
+v1.0.24:
+    - 'Updated table cedro_plumeria_cookie'
+    - builder_table_update_cedro_plumeria_cookie.php

@@ -1,0 +1,12 @@
+{% if __SELF__.items %}
+<div class="content-section content-section--cookie">
+    <div class="width width--sm">
+        <div class="content-section__core">
+        {% for item in __SELF__.items %}
+            <h2>{{ item.title|raw }}</h2>
+            {{ item.text|raw }}
+        {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
