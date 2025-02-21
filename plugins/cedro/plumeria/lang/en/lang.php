@@ -8,6 +8,7 @@ return [
     'menu' => [
         'catalog_sortings' => 'Catalog sortings',
         'cardinal_numbers' => 'Cardinal numbers',
+        'cookie-policy' => 'Cookie Policy',
         'currencies' => 'Currencies',
         'feedback' => 'Feedback',
         'privacy_policy' => 'Privacy policy',

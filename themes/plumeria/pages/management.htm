@@ -27,7 +27,6 @@ localeMeta_title[ru] = "Управление недвижимостью"
         </div>
     </section>
     <div class="js-box-popover">
-        {% partial 'page/popover' %}
         <section class="info-section info-section--short">
             <div class="width">
                 {% component 'TeamPhoto' renderOnlyTeamPhoto=true %}
@@ -48,6 +47,6 @@ localeMeta_title[ru] = "Управление недвижимостью"
         </section>
         {% component 'TeamList' showBottomTeamPhoto=false %}
         {% partial 'page/management/why-section' %}
-        {% partial 'page/section-contacts' sectionTitle='Передайте объект в управление и увеличьте свой доход'|_ %}
+        {% partial 'page/section-contacts' sectionExtraClasses='section-contacts--bg' sectionTitle='Передайте объект в управление и увеличьте свой доход'|_ %}
     </div>
 </main>

@@ -19,7 +19,7 @@ navigation:
                 url: cedro/plumeria/catalogsortingcontroller
                 icon: icon-sort
             cookie-policy:
-                label: 'Cookie Policy'
+                label: 'cedro.plumeria::lang.menu.cookie-policy'
                 url: cedro/plumeria/cookiecontroller
                 icon: icon-user-secret
             currencies:

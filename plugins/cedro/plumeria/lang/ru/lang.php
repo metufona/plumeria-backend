@@ -8,6 +8,7 @@ return [
     'menu' => [
         'catalog_sortings' => 'Сортировки каталога',
         'cardinal_numbers' => 'Числительные',
+        'cookie-policy' => 'Политика cookie',
         'currencies' => 'Валюты',
         'feedback' => 'Обратная связь',
         'privacy_policy' => 'Политика конфиденциальности',
