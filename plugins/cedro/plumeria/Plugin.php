@@ -11,6 +11,7 @@ use Cedro\Plumeria\Components\CatalogFiltration;
 use Cedro\Plumeria\Components\CatalogPagination;
 use Cedro\Plumeria\Components\CatalogSearch;
 use Cedro\Plumeria\Components\CatalogSorting;
+use Cedro\Plumeria\Components\CookieConsent;
 use Cedro\Plumeria\Components\CookiePolicy;
 use Cedro\Plumeria\Components\CurrencyPicker;
 use Cedro\Plumeria\Components\FaqList;
@@ -60,6 +61,7 @@ class Plugin extends PluginBase
             CatalogSearch::class => 'CatalogSearch',
             CatalogSorting::class => 'CatalogSorting',
             CurrencyPicker::class => 'CurrencyPicker',
+            CookieConsent::class => 'CookieConsent',
             CookiePolicy::class => 'CookiePolicy',
             FaqList::class => 'FaqList',
             Feedback::class => 'Feedback',

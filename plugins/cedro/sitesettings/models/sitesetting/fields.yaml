@@ -42,3 +42,8 @@ fields:
         label: 'cedro.sitesettings::lang.fields.max_map_points_for_filter_category'
         type: number
         default: 20
+    cookie_choice_expiration_time:
+        label: 'cedro.sitesettings::lang.fields.cookie_choice_expiration_time'
+        type: number
+        comment: 'cedro.sitesettings::lang.fields.cookie_choice_expiration_time_comment'
+        default: 10080

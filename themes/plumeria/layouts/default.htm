@@ -1,19 +1,31 @@
 ##
 description = "Default layout"
+
 [contenteditor]
 [sitePicker]
+
 [staticMenu formSocialMenu]
 [staticMenu footerMenu]
 [staticMenu headerMenu]
 [staticMenu socialMenu]
+
+[CookieConsent]
 [CurrencyPicker]
 [Feedback]
 ==
 use Cedro\SiteSettings\Models\SiteSetting;
 function onStart()
 {
+    $cookieRejected = Cookie::get('cookie_rejected', null);
+    $this['showCookieConsent'] = !isset($cookieRejected);
+    $this['cookieRejected'] = filter_var($cookieRejected, FILTER_VALIDATE_BOOLEAN);
     $this['currentCurrency'] = Cookie::get('currency', SiteSetting::get('default_currency'));
 }
+
+/*
+    Чтобы рендерить какую либо метрику только в случае согласия с куками нужно воспользоваться twig условием:
+    {% if not cookieRejected %}
+*/
 ==
 <!DOCTYPE html>
 <html lang="{{ this.site.locale }}">
@@ -61,7 +73,9 @@ function onStart()
         </div>
     </footer>
 </div>
-{% partial 'body/cookie-consent' %}
+{% if showCookieConsent %}
+    {% partial 'body/cookie-consent' %}
+{% endif %}
 {% partial 'modals/modal-menu' %}
 {% partial 'modals/modal-get' %}
 {% scripts %}
