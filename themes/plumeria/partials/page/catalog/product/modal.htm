@@ -1,0 +1,244 @@
+<template data-template="modal">
+    <div class="hystmodal modal" id="modal-rent" aria-hidden="true" data-lenis-prevent>
+        <div class="modal__cursor js-cursor">{{ 'Закрыть'|_ }}</div>
+        <div class="hystmodal__wrap modal__wrap">
+            <div class="hystmodal__window modal__window" role="dialog" aria-modal="true" data-modal-body>
+                <span class="modal__loader" aria-hidden="true" data-modal-loader>
+                    <svg class="icn modal__loader-icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-loading"></use>
+                        </svg>
+                </span>
+                <div class="modal__head">
+                    <button class="btn-circle modal__close btn-circle--var-secondary" type="button" aria-label="{{ 'Закрыть окно'|_ }}" data-hystclose>
+                        <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                            <use href="#icn-menu-close"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+<template id="template-modal-rent" data-template="modal-body">
+    <div class="modal-content modal-content--rent">
+        <div class="form-result js-result modal-content__result">
+            <div class="form-result__head">
+                <svg class="icn form-result__icn" width="44" height="44" aria-hidden="true" role="img">
+                    <use href="#icn-decor-1"></use>
+                </svg>
+                <b class="form-result__title">{{ 'Ваша заявка отправлена'|_ }}</b>
+            </div>
+            <div class="form-result__content">{{ 'Мы свяжемся с вами в ближайшее время, чтобы уточнить все детали'|_ }}</div>
+            <div class="form-result__footer">
+                <a class="btn btn--size-l btn--var-primary" href="{{ 'rent'|page }}">
+                    <span class="btn__text">{{ 'В каталог'|_ }}</span>
+                    <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-arrow-link"></use>
+                    </svg>
+                </a>
+                <a class="btn btn--size-l btn--var-secondary" href="/">
+                    <span class="btn__text">{{ 'на главную'|_ }}</span>
+                </a>
+            </div>
+        </div>
+        <form class="modal-content__core" data-handler="Feedback::onFormSubmit" data-form="ask">
+            {{ form_token() }}
+            <div class="modal-content__head">
+                <svg class="icn modal-content__icn" width="46" height="40" aria-hidden="true" role="img">
+                    <use href="#icn-decor-3"></use>
+                </svg>
+                <div class="modal-content__text">
+                    {% if obProduct.category.code == 'rent' %}
+                        {{ 'Выберите даты заезда и выезда. Поможем разобраться со всеми нюансами и документами'|_ }}
+                    {% endif %}
+                    {% if obProduct.category.code == 'buy' %}
+                        {{ 'Подберем идеальное предложение и сопроводим на&nbsp;всех этапах сделки'|_ }}
+                    {% endif %}
+                </div>
+                <div class="modal-content__error js-send-error">{{ 'произошла ошибка при отправке. повторите попытку'|_ }}</div>
+            </div>
+            {% if obProduct.category.code == 'rent' %}
+            <div class="modal-content__info-box" data-parent>
+                <div class="modal-content__calendar js-calendar-period">
+                    <div class="input-calendar js-input-reset">
+                        <div class="input-calendar__box">
+                            <div class="input-calendar__icn">
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-calendar"></use>
+                                </svg>
+                            </div>
+                            <input class="js-calendar-input input-calendar__input js-calendar-min" type="text"
+                                   placeholder="{{ 'дата заезда'|_ }}" readonly required name="date_in"
+                                   data-error="{{ 'заполните даты въезда и выезда'|_ }}">
+                            <div class="input-calendar__clear">
+                                <button class="btn-icon btn-icon--bare btn-icon--xs" type="button"
+                                        data-controller-type="reset-input"><span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                    <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                        <use href="#icn-close"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-calendar__aside">
+                            <div class="input-calendar__error">
+                                <div class="input-calendar__error-inner"><span
+                                        class="input-calendar__error-text"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-calendar js-input-reset">
+                        <div class="input-calendar__box">
+                            <div class="input-calendar__icn">
+                                <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                    <use href="#icn-calendar"></use>
+                                </svg>
+                            </div>
+                            <input class="js-calendar-input input-calendar__input js-calendar-max" type="text"
+                                   placeholder="{{ 'дата выезда'|_ }}" readonly required name="date_out"
+                                   data-error="{{ 'заполните даты въезда и выезда'|_ }}">
+                            <div class="input-calendar__clear">
+                                <button class="btn-icon btn-icon--bare btn-icon--xs" type="button"
+                                        data-controller-type="reset-input"><span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                    <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                        <use href="#icn-close"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-calendar__aside">
+                            <div class="input-calendar__error">
+                                <div class="input-calendar__error-inner"><span
+                                        class="input-calendar__error-text"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-content__info modal-content__info--error js-send-error"><span
+                        class="modal-content__info-text">{{ 'произошла ошибка при отправке. повторите попытку'|_ }}</span></div>
+                <div class="modal-content__info" id="js-rent-result"><span class="modal-content__info-text">{{ 'ориентировочная стоимость'|_ }}:&nbsp;</span><span
+                        class="modal-content__info-count">$<span data-rent-price>300</span></span></div>
+            </div>
+            {% endif %}
+
+            <div class="modal-content__form">
+                <div class="input-main js-input-reset" data-parent>
+                    <div class="input-main__field">
+                        <input class="input-main__input js-name" name="name" type="text" placeholder="{{ 'имя'|_ }}*" required data-error="введите имя">
+                        <div class="input-main__controls">
+                            <div class="input-main__control">
+                                <div class="input-main__control-inner">
+                                    <div class="input-main__control-btn">
+                                        <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                            <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                            <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                <use href="#icn-close"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-main__aside">
+                        <div class="input-main__error">
+                            <div class="input-main__error-inner">
+                                <span class="input-main__error-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-main js-input-reset" data-parent>
+                    <div class="input-main__field">
+                        <input class="input-main__input js-mail" name="email" type="email" placeholder="e-mail*" required data-error="{{ 'введите e-mail'|_ }}">
+                        <div class="input-main__controls">
+                            <div class="input-main__control">
+                                <div class="input-main__control-inner">
+                                    <div class="input-main__control-btn">
+                                        <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                            <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                            <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                <use href="#icn-close"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-main__aside">
+                        <div class="input-main__error">
+                            <div class="input-main__error-inner">
+                                <span class="input-main__error-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-main js-input-reset" data-parent>
+                    <div class="input-main__field">
+                        <input class="input-main__input js-number" name="phone_number" type="text" placeholder="{{ 'телефон'|_ }}*" required data-error="{{ 'введите телефон'|_ }}" maxlength="20">
+                        <div class="input-main__controls">
+                            <div class="input-main__control">
+                                <div class="input-main__control-inner">
+                                    <div class="input-main__control-btn">
+                                        <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                            <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                            <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                <use href="#icn-close"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-main__aside">
+                        <div class="input-main__error">
+                            <div class="input-main__error-inner">
+                                <span class="input-main__error-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-main js-input-reset" data-parent>
+                    <div class="input-main__field">
+                        <textarea name="message" class="input-main__input" rows="1" type="text" placeholder="{{ 'сообщение'|_ }}"></textarea>
+                        <div class="input-main__controls">
+                            <div class="input-main__control">
+                                <div class="input-main__control-inner">
+                                    <div class="input-main__control-btn">
+                                        <button class="btn-icon btn-icon--bare btn-icon--xs" type="button" data-controller-type="reset-input">
+                                            <span class="visually-hidden-pz">{{ 'очистить поле'|_ }}</span>
+                                            <svg class="icn" width="16" height="16" aria-hidden="true" role="img">
+                                                <use href="#icn-close"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-main__aside">
+                        <div class="input-main__error">
+                            <div class="input-main__error-inner">
+                                <span class="input-main__error-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-content__footer">
+                <button class="btn btn--size-l btn--var-primary btn--fluid modal-content__btn" type="submit">
+                    <span class="btn__text">{{ 'Забронировать'|_ }}</span>
+                    <svg class="icn btn__icn" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-arrow-link"></use>
+                    </svg>
+                    <svg class="icn btn__load" width="16" height="16" aria-hidden="true" role="img">
+                        <use href="#icn-loading"></use>
+                    </svg>
+                </button>
+                <p class="modal-content__policy">{{ 'Нажимая на кнопку «Забронировать» я соглашаюсь на обработку персональных данных'|_ }}</p>
+            </div>
+            {% component 'formSocialMenu' code='form-socnets' %}
+        </form>
+    </div>
+</template>

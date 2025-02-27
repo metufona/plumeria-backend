@@ -62,6 +62,8 @@ class Feedback extends ComponentBase
         $this->componentNamespace = 'cedro.plumeria';
 
         $this->validationRules = [
+            'date_in' => 'date',
+            'date_out' => 'date',
             'name' => 'required',
             'email' => 'required|email',
             'phone_number' => 'required|min:7|max:25',

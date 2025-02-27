@@ -10,7 +10,7 @@ fields:
         readOnly: 1
         type: text
     phone_number:
-        label: 'cedro.plumeria::lang.field.question'
+        label: 'cedro.plumeria::lang.field.phone_number'
         span: auto
         readOnly: 1
         type: text
@@ -24,6 +24,16 @@ fields:
         span: full
         readOnly: 1
         type: text
+    date_in:
+        label: 'cedro.plumeria::lang.field.date_in'
+        mode: datetime
+        span: auto
+        type: datepicker
+    date_out:
+        label: 'cedro.plumeria::lang.field.date_out'
+        span: right
+        mode: datetime
+        type: datepicker
     request_page:
         label: 'cedro.plumeria::lang.field.request_page'
         span: auto

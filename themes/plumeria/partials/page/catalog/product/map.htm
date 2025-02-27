@@ -5,7 +5,7 @@
             <p class="product-map__info">{{ 'Лично проверили и выбрали для вас лучшие заведения и места рядом с комплексом'|_ }}</p>
         </div>
         <div class="product-map__map">
-            <div class="map js-map map--height" data-map="product">
+            <div class="map js-map map--height" data-map="product" data-latitude="{{ latitude }}" data-longitude="{{ longitude }}">
                 <div class="map__map" id="map"></div>
                 <div class="map__controls">
                     <button class="btn-icon btn-icon--md" type="button" data-map-control="zoomIn">

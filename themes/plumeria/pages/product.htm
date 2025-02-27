@@ -12,7 +12,7 @@ slug = "{{ :slug }}"
 slug_required = 1
 
 [CatalogBreadcrumbs]
-
+[SubscriptionForm]
 [ProductData]
 
 ==
@@ -30,6 +30,7 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
 {# @var obProduct \Lovata\Shopaholic\Classes\Item\ProductItem #}
 {% set obProduct = ProductPage.get() %}
 
+{% put div_page_extra_classes = 'page--padding' %}
 {% put header_extra_classes = 'header--invert header--bg' %}
 
 
@@ -142,7 +143,7 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
         </div>
     </div>
     <div class="js-box-popover">
-        {% if obProduct.category.code == 'rent' %}
+        {% if obProduct.category.code == 'buy' %}
             {% partial 'page/catalog/product/numbers' %}
         {% endif %}
         {% partial 'page/catalog/product/characteristics' %}
@@ -194,16 +195,25 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
     </div>
 </main>
 {% if hasCoordinates %}
+{% set miniPic = obProduct.images|first %}
 <script>
-    window.mapPoint = [
-    {
-        coordinates: {lat: '{{ latitude }}', lng: '{{ longitude }}'},
-        properties: {
-            heading: '{{ obProduct.name }}',
-            descript: '{{ address }}',
-            img: '{{ obProduct.images.first().getThumb(120, 120, {mode: "crop"})  }}',
-        }
+    let blockWithCoords = document.querySelector('[data-map]');
+    if(blockWithCoords){
+        let latitude = parseFloat(blockWithCoords.getAttribute('data-latitude'));
+        let longitude =  parseFloat(blockWithCoords.getAttribute('data-longitude'));
+        console.log(latitude);
+        console.log(longitude);
+        window.mapPoint = [
+            {
+                coordinates: {lat: latitude, lng: longitude},
+                properties: {
+                    heading: '{{ obProduct.name }}',
+                    descript: '{{ address }}',
+                    img: '{{ miniPic.getThumb(120, 120, {mode: "crop"})  }}',
+                }
+            }
+        ]
     }
-]
 </script>
 {% endif %}
+{% partial 'page/catalog/product/modal' %}

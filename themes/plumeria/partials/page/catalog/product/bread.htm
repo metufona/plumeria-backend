@@ -7,7 +7,7 @@
                                                                           height="8"
                                                                           aria-hidden="true"
                                                                           role="img"><use
-        href="#icn-sheet"></use></svg></span><span class="breadcrumbs__link">{{ arItem.name }}</span>
+            href="#icn-sheet"></use></svg></span><span class="breadcrumbs__link">{{ arItem.name }}</span>
     </li>
     {% else %}
     {% if arItem.item.nest_depth == 0 %}
@@ -20,7 +20,8 @@
                                                                           height="8"
                                                                           aria-hidden="true"
                                                                           role="img"><use
-        href="#icn-sheet"></use></svg></span><a class="breadcrumbs__link" href="{{ arItem.item.getPageUrl(sPage) }}">{{ arItem.name }}</a>
+            href="#icn-sheet"></use></svg></span><a class="breadcrumbs__link"
+                                                    href="{{ arItem.item.getPageUrl(sPage) }}">{{ arItem.name }}</a>
     </li>
     {% endif %}
     {% endfor %}

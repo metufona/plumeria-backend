@@ -20,6 +20,8 @@ return [
         'answer' => 'Ответ',
         'button_label' => 'Подпись кнопки',
         'currency_sign' => 'Символ',
+        'date_in' => 'Дата заезда',
+        'date_out' => 'Дата выезда',
         'message' => 'Сообщение',
         'name_label' => 'Название/метка',
         'numerals_one' => 'Один (яблоко)',

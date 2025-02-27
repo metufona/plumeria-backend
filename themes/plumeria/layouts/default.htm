@@ -77,7 +77,9 @@ function onStart()
     {% partial 'body/cookie-consent' %}
 {% endif %}
 {% partial 'modals/modal-menu' %}
-{% partial 'modals/modal-get' %}
+{% if this.page.id != 'product' %}
+    {% partial 'modals/modal-get' %}
+{% endif %}
 {% scripts %}
 </body>
 

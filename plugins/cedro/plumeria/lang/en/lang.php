@@ -20,6 +20,8 @@ return [
         'answer' => 'Answer',
         'button_label' => 'Button label',
         'currency_sign' => 'Sign',
+        'date_in' => 'Check-in date',
+        'date_out' => 'Check-out date',
         'message' => 'Message',
         'name_label' => 'Name/Label',
         'numerals_one' => 'One (object)',
