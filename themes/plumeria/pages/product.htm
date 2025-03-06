@@ -83,7 +83,9 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
                                     </svg>
                                 </div>
                                 {% if obOffer.notEmpty() and obOffer.price_value > 0 %}
-                                <div class="prod-data__text"><span class="currency">{{ obOffer.currency }}</span>{{ obOffer.price|number_format(0, '.', ' ') }}
+                                <div class="prod-data__text">
+                                    <span class="currency">{{ obOffer.currency }}</span>
+                                    {{ obOffer.price|number_format(0, '.', ' ') }}
                                 </div>
                                 {% else %}
                                 <div class="prod-data__text">{{ 'Цена по запросу'|_ }}</div>
@@ -164,7 +166,9 @@ $this['currentCurrencyObject'] =  CurrencyHelper::instance()->getActive();
                         <use href="#icn-sheet"></use>
                     </svg>
                     {% if obOffer.notEmpty() and obOffer.price_value > 0 %}
-                    <div class="popover-contacts__price"><span class="currency">{{ obOffer.currency }}</span>{{ obOffer.price|number_format(0, '.', '
+                    <div class="popover-contacts__price">
+                        <span class="currency">{{ obOffer.currency }}</span>
+                        {{ obOffer.price|number_format(0, '.', '
                         ') }}
                     </div>
                     {% else %}

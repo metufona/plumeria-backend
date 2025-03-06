@@ -38,7 +38,10 @@
                         </div>
                         <div class="card__bottom"><a class="card__name" href="{{ item.getPageUrl('product') }}" title="{{ item.name }}">{{ item.name }}</a>
                             {% if offer.notEmpty() and offer.price_value > 0 %}
-                            <div class="card__price"><span class="currency">{{ offer.currency }}</span>{{ offer.price|number_format(0, '.', ' ') }}</div>
+                            <div class="card__price">
+                                <span class="currency">{{ offer.currency }}</span>
+                                {{ offer.price|number_format(0, '.', ' ') }}
+                            </div>
                             {% else %}
                             <div class="card__price">{{ 'Цена по запросу'|_ }}</div>
                             {% endif %}
