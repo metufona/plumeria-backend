@@ -1,5 +1,6 @@
-<div class="choice modal-menu__choice" data-elem-toggle="toggle-choice">
-    <div class="choice__name link link--primary modal-menu__choice-mobile" data-btn-toggle="toggle-choice">
+<div class="choice modal-menu__choice">
+    <div class="choice__name link link--primary modal-menu__choice-mobile"
+         data-open-modal="#modal-lang" data-stacked>
     {% set currentSiteLabel = '' %}
     {% for site in __SELF__.sites %}
     {% if this.site.code == site.code %}
