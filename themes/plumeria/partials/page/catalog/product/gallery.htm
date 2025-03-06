@@ -17,7 +17,9 @@
 {% set galleryHeight = 976 %}
 {% set galleryModalWidth = 1600 %}
 {% set galleryModalHeight = 1500 %}
-
+{% if obProduct.images is empty and plan is empty and video is empty %}
+<div class="card__head"></div>
+{% else %}
 <div class="section-product__slider product-slider" data-carousel="product">
     <div class="product-slider__thumbs-box">
         <div class="product-slider__thumbs swiper" data-slider-thumbs>
@@ -203,3 +205,4 @@
         </div>
     </div>
 </template>
+{% endif %}

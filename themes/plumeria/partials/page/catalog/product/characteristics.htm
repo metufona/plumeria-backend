@@ -3,7 +3,7 @@
             class="char-section__title-desktop">{{ 'характеристики'|_ }}</span><span
             class="char-section__title-mobile">{{ 'удобства'|_ }}</span></h2>
         <div class="char-section__grid">
-            {% if obProduct.preview_text is not empty %}
+            {% if obProduct.description is not empty %}
             <div class="char-section__left">
                 <div class="char-section__content"> {{ obProduct.description|raw }}</div>
             </div>

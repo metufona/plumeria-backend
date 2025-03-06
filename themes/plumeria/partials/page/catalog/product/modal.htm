@@ -115,8 +115,10 @@
                 </div>
                 <div class="modal-content__info modal-content__info--error js-send-error"><span
                         class="modal-content__info-text">{{ 'произошла ошибка при отправке. повторите попытку'|_ }}</span></div>
+                {% if obOffer.price != '' and obOffer.price != '0' %}
                 <div class="modal-content__info" id="js-rent-result"><span class="modal-content__info-text">{{ 'ориентировочная стоимость'|_ }}:&nbsp;</span><span
-                        class="modal-content__info-count">$<span data-rent-price>300</span></span></div>
+                        class="modal-content__info-count"><span class="currency">{{ obOffer.currency }}</span><span data-rent-price="{{obOffer.price}}">300</span></span></div>
+                {% endif %}
             </div>
             {% endif %}
 

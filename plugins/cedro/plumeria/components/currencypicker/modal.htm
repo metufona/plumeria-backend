@@ -1,5 +1,6 @@
-<div class="choice modal-menu__choice" data-elem-toggle="toggle-choice">
-    <div class="choice__name modal-menu__choice-mobile" data-btn-toggle="toggle-choice">
+<div class="choice modal-menu__choice">
+    <div class="choice__name modal-menu__choice-mobile" data-open-modal="#modal-currencies"
+         data-stacked>
         <div class="choice__text">{{ currentCurrency }}</div>
         <svg class="icn choice__icn" width="16" height="16" aria-hidden="true" role="img">
             <use href="#icn-arrow-down"></use>
@@ -21,7 +22,7 @@
                     </svg>
                 </button>
             </div>
-            <div class="choice__list" data-body-toggle="toggle-choice">
+            <div class="choice__list">
                 {% set handler = __SELF__ ~ '::onCurrencyButtonClick' %}
                 {% set dataRequestAttribute = 'data-request=' ~ handler %}
                 {% for currency in currencies %}

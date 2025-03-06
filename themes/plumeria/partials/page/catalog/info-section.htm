@@ -2,7 +2,7 @@
 <section class="info-section">
     <div class="width">
         <div class="info-section__box">
-            <h2 class="info-section__title">{{ category.preview_text|raw }}</h2>
+            <h2 class="info-section__title">{{ category.preview_text|raw }} <svg class="icn" width="44" height="44" aria-hidden="true" role="img"><use href="#icn-decor-8"></use></svg></h2>
             <div class="info-section__content content-section" data-box-toggle="cut-text">
             {% if category.images|length == 2 %}
                 {% set desktopWidth = 928 %}
